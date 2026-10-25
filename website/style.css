@@ -227,9 +227,10 @@ pre code { background: none; padding: 0; font-size: inherit; }
   initial-value: 0deg;
 }
 
-.dl-badge {
+.nav-promo { margin-right: auto; display: flex; align-items: center; gap: 8px; }
+
+.glow-pill {
   --dl-angle: 0deg;
-  margin-right: auto;
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
@@ -245,13 +246,43 @@ pre code { background: none; padding: 0; font-size: inherit; }
   white-space: nowrap;
   animation: dl-spin 3s linear infinite, dl-glow 3s ease-in-out infinite;
 }
-.dl-badge[hidden] { display: none; }
+.glow-pill[hidden] { display: none; }
 .dl-badge::before { content: "↓"; color: var(--signal); font-weight: 700; }
-.dl-badge:hover {
+.kofi-pill { align-items: center; gap: 0.4em; animation-delay: -1.5s; }
+.kofi-pill .cup { color: var(--signal); }
+.glow-pill:hover {
   background: linear-gradient(var(--navy-2), var(--navy-2)) padding-box, linear-gradient(var(--signal), var(--signal)) border-box;
 }
 .dl-count { font-family: var(--font-mono); font-weight: 500; color: var(--signal); }
 
+/* Floating Ko-fi button, bottom-right */
+.kofi-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.28);
+  animation: kofi-ring 2.4s ease-out infinite;
+  transition: transform 0.2s ease;
+}
+.kofi-float:hover { transform: translateY(-2px) scale(1.03); }
+.kofi-float:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.kofi-float .cup { width: 1.25em; height: 1.25em; }
+
+@keyframes kofi-ring {
+  0% { box-shadow: 0 6px 20px rgb(0 0 0 / 0.28), 0 0 0 0 rgb(255 197 48 / 0.7); }
+  70%, 100% { box-shadow: 0 6px 20px rgb(0 0 0 / 0.28), 0 0 0 14px rgb(255 197 48 / 0); }
+}
 @keyframes dl-spin { to { --dl-angle: 360deg; } }
 @keyframes dl-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgb(255 197 48 / 0); }
@@ -300,16 +331,23 @@ pre code { background: none; padding: 0; font-size: inherit; }
 }
 
 @media (max-width: 960px) {
-  /* no room in the bar: the downloads badge hangs below it, in the hero's top padding, until the page scrolls */
+  /* no room in the bar: badge and Ko-fi button hang below it, in the hero's top padding, until the page scrolls */
   .nav-inner { position: relative; }
-  .dl-badge { position: absolute; top: calc(100% + 6px); right: var(--gutter); transition: opacity 0.2s; }
-  .nav.scrolled .dl-badge { opacity: 0; pointer-events: none; }
+  .nav-promo { position: absolute; top: calc(100% + 6px); right: var(--gutter); transition: opacity 0.2s; }
+  .nav.scrolled .nav-promo { opacity: 0; pointer-events: none; }
+}
+
+@media (max-width: 560px) {
+  /* the floating button turns into a round icon */
+  .kofi-float { padding: 13px; }
+  .kofi-float .kofi-label { display: none; }
 }
 
 @media (max-width: 400px) {
   .nav-links { gap: 12px; font-size: 0.88rem; }
   .nav-links a[aria-current="page"] { display: none; }
   .lang-menu summary { padding: 5px 10px; }
+  .kofi-pill .kofi-label { display: none; }
 }
 
 /* Hero */
@@ -997,5 +1035,5 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .dl-badge { background: linear-gradient(var(--navy), var(--navy)) padding-box, linear-gradient(var(--signal), var(--signal)) border-box; }
+  .glow-pill { background: linear-gradient(var(--navy), var(--navy)) padding-box, linear-gradient(var(--signal), var(--signal)) border-box; }
 }

@@ -147,17 +147,21 @@
     es: 'descargas', pt: 'downloads', de: 'Downloads', ko: '다운로드',
   };
   const brand = document.querySelector('.nav .brand');
+  const lang = document.documentElement.lang;
+  // Badge and Ko-fi button share one group next to the logo, so CSS can move them together.
+  const promo = document.createElement('div');
+  promo.className = 'nav-promo';
+  brand?.after(promo);
   if (brand) {
-    const lang = document.documentElement.lang;
     const badge = document.createElement('a');
-    badge.className = 'dl-badge';
+    badge.className = 'glow-pill dl-badge';
     badge.href = 'https://www.npmjs.com/package/appship-ai';
     badge.target = '_blank';
     badge.rel = 'noopener';
     badge.hidden = true;
     badge.innerHTML = '<span class="dl-count"></span> <span class="dl-label"></span>';
     badge.querySelector('.dl-label').textContent = DL_LABELS[lang.split('-')[0]] ?? DL_LABELS.en;
-    brand.after(badge);
+    promo.append(badge);
     const fmt = new Intl.NumberFormat(lang);
     const refresh = async () => {
       const today = new Date().toISOString().slice(0, 10);
@@ -176,6 +180,29 @@
     refresh();
     setInterval(() => { if (!document.hidden) refresh(); }, 60_000);
   }
+
+  // ---------- Ko-fi buttons ----------
+  // One next to the downloads badge, one pinned to the bottom-right corner of the viewport.
+  const KOFI_URL = 'https://ko-fi.com/jackty101';
+  const KOFI_LABELS = {
+    en: 'Buy me a coffee', vi: 'Mời cà phê', ja: 'コーヒーをおごる', fr: 'Offrir un café',
+    es: 'Invítame un café', pt: 'Pague um café', de: 'Kaffee spendieren', ko: '커피 사 주기',
+  };
+  const CUP = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const kofiLabel = KOFI_LABELS[lang.split('-')[0]] ?? KOFI_LABELS.en;
+  const kofiLink = (className) => {
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = KOFI_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', `${kofiLabel} (Ko-fi)`);
+    a.innerHTML = `${CUP}<span class="kofi-label"></span>`;
+    a.querySelector('.kofi-label').textContent = kofiLabel;
+    return a;
+  };
+  if (brand) promo.append(kofiLink('glow-pill kofi-pill'));
+  document.body.append(kofiLink('kofi-float'));
 
   // ---------- Nav shadow ----------
   const nav = document.getElementById('nav');
