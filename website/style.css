@@ -220,6 +220,25 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 .mark { width: 26px; height: 26px; color: var(--signal); flex: none; }
 
+.dl-badge {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: 4px 10px;
+  border: 1px solid var(--navy-line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--on-navy-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+.dl-badge[hidden] { display: none; }
+.dl-badge::before { content: "↓"; color: var(--signal); }
+.dl-badge:hover { border-color: var(--signal); color: var(--on-navy); }
+.dl-count { font-family: var(--font-mono); font-weight: 500; color: var(--on-navy); }
+
 .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); font-size: 0.93rem; }
 .nav-links a { text-decoration: none; color: var(--on-navy-muted); transition: color 0.2s; }
 .nav-links a:hover { color: var(--on-navy); }
@@ -259,6 +278,13 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (max-width: 720px) {
   /* keep page links (Guide, Overview), drop in-page anchors */
   .nav-links a[href^="#"] { display: none; }
+}
+
+@media (max-width: 960px) {
+  /* no room in the bar: the downloads badge hangs below it, in the hero's top padding, until the page scrolls */
+  .nav-inner { position: relative; }
+  .dl-badge { position: absolute; top: calc(100% + 6px); right: var(--gutter); background: var(--navy); transition: opacity 0.2s; }
+  .nav.scrolled .dl-badge { opacity: 0; pointer-events: none; }
 }
 
 @media (max-width: 400px) {

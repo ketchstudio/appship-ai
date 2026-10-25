@@ -139,6 +139,44 @@
     });
   }
 
+  // ---------- npm downloads badge ----------
+  // Total downloads of appship-ai from the npm API (CORS-enabled), refreshed every minute.
+  // The API caps a range at 18 months, so an early start date just means "as far back as allowed".
+  const DL_LABELS = {
+    en: 'downloads', vi: 'lượt tải', ja: 'ダウンロード', fr: 'téléchargements',
+    es: 'descargas', pt: 'downloads', de: 'Downloads', ko: '다운로드',
+  };
+  const brand = document.querySelector('.nav .brand');
+  if (brand) {
+    const lang = document.documentElement.lang;
+    const badge = document.createElement('a');
+    badge.className = 'dl-badge';
+    badge.href = 'https://www.npmjs.com/package/appship-ai';
+    badge.target = '_blank';
+    badge.rel = 'noopener';
+    badge.hidden = true;
+    badge.innerHTML = '<span class="dl-count"></span> <span class="dl-label"></span>';
+    badge.querySelector('.dl-label').textContent = DL_LABELS[lang.split('-')[0]] ?? DL_LABELS.en;
+    brand.after(badge);
+    const fmt = new Intl.NumberFormat(lang);
+    const refresh = async () => {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const res = await fetch(`https://api.npmjs.org/downloads/range/2024-01-01:${today}/appship-ai`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const { downloads = [] } = await res.json();
+        const total = downloads.reduce((sum, d) => sum + d.downloads, 0);
+        badge.querySelector('.dl-count').textContent = fmt.format(total);
+        badge.title = `appship-ai on npm: ${fmt.format(total)} ${DL_LABELS.en}`;
+        badge.hidden = false;
+      } catch {
+        // Keep the last value (or stay hidden) when offline or rate-limited.
+      }
+    };
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 60_000);
+  }
+
   // ---------- Nav shadow ----------
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);

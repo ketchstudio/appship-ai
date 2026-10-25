@@ -1,5 +1,9 @@
 # Changelog
 
+## Chưa phát hành
+
+- Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang (8 ngôn ngữ), lấy từ API downloads của npm khi tải trang và mỗi 60 giây. Màn từ 960px trở xuống thì badge nằm ngay dưới thanh nav và ẩn khi cuộn. CLI không đổi.
+
 ## 0.3.0 — 2026-10-16
 
 - Lệnh mới `appship header --file <ảnh> [--app-version] [--locale] [--dry-run|--yes]` (iOS): upload ảnh lên App Asset Library của App Store Connect và gắn vào **Product Page Header** của phiên bản iOS đang sửa được (`PREPARE_FOR_SUBMISSION`, các trạng thái bị reject). Ảnh phải là PNG/JPEG 3840×1646 hoặc PNG 5244×2950, không có alpha; lệnh kiểm tra trước khi gọi Apple. Nếu locale đã có header thì thay placement cũ; tạo placement mới lỗi thì gắn lại ảnh cũ. Hỏi xác nhận trước khi ghi, chế độ không tương tác phải có `--yes`. Chưa hỗ trợ video header và phiên bản đã phát hành.
