@@ -77,7 +77,7 @@ Cập nhật lần cuối: 2026-10-16
 - [ ] Chuyển tài khoản/org npm sang tên Ketchsoft (hiện đứng tên cá nhân `jackty`), thu hồi các access token đã dùng để publish (token publish `0.2.0` đã revoke; token publish `0.3.0` cũng bị dán vào chat, phải revoke).
 - Dịch các tài liệu chính (`getting-started`, `credentials`) sang tiếng Anh nếu có người dùng nước ngoài.
 - Homebrew tap (tuỳ chọn).
-- [x] Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang, tự cập nhật mỗi phút (`docs/development.md`, mục Badge lượt tải npm). Chưa deploy.
+- [x] Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang, tự cập nhật mỗi phút (`docs/development.md`, mục Badge lượt tải npm). Đã deploy 2026-10-25.
 - [x] Website 8 ngôn ngữ (en, vi, ja, fr, es, pt-BR, de, ko) với menu dropdown chọn ngôn ngữ; cách thêm ngôn ngữ ở `docs/development.md`. Bản dịch do máy dịch, chưa có người bản ngữ rà soát.
 - [x] Trang giấy phép mã nguồn mở `license.html` (8 ngôn ngữ): tóm tắt MIT, toàn văn, giấy phép của fastlane và 4 dependency npm (đối chiếu `node_modules` và fastlane 2.232.2), nhãn hiệu Apple/Google. Link ở footer. Bản dịch chưa có người bản ngữ rà soát, và phần tóm tắt "In plain words" chưa qua luật sư.
 - [x] SEO cho website: `canonical`, `hreflang` tuyệt đối, Open Graph, Twitter Card, JSON-LD, `robots`, `sitemap.xml`, `robots.txt`, ảnh `og.png`; title trang chủ có mô tả thay vì chỉ "appship". Chưa làm: đăng ký sitemap trong Google Search Console / Bing Webmaster, kiểm tra bằng công cụ Rich Results sau khi deploy.
