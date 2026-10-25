@@ -133,6 +133,22 @@
     </svg>
   </section>
 
+  <!-- Video -->
+  <section class="section section-video" id="video">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">Vídeo</p>
+        <h2 class="h2">O appship em 30 segundos.</h2>
+        <p class="section-lede">Seu app roda bem localmente. Aí você clica em publicar. É nessa hora que o appship assume: init, o questionário das lojas, doctor e o envio para as duas lojas.</p>
+      </header>
+      <a class="video reveal" href="https://www.youtube.com/watch?v=2xf084XyVv0" data-yt="2xf084XyVv0" target="_blank" rel="noopener" aria-label="Reproduzir o vídeo de apresentação de 30 segundos">
+        <img src="../video-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-len" aria-hidden="true">0:30</span>
+      </a>
+    </div>
+  </section>
+
   <!-- Workflow -->
   <section class="section" id="loop">
     <div class="wrap">
@@ -323,6 +339,58 @@
 <span class="t-step">▸ Codex + Antigravity: .agents/skills/</span>
   <span class="t-ok">✓</span> store-screenshots  installed
     Run: $store-screenshots (Codex)</code></pre>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="skill-tag">skill · store-screenshots</p>
+          <h3 class="h3">Capturas de tela para as lojas em todos os idiomas, no tamanho exato</h3>
+          <p>A skill <code>store-screenshots</code> planeja as telas com você, captura no Simulador do iOS ou em um emulador Android, traduz os títulos para cada idioma e gera cada imagem no tamanho que cada loja aceita: iPhone 1320×2868, iPad 2064×2752, Play 1080×1920, além do gráfico de recursos e do ícone de 512 px. Depois roda <code>appship doctor</code> para conferir.</p>
+        </div>
+        <div class="shot-board" aria-hidden="true">
+          <div class="shots">
+            <figure class="shot">
+              <div class="shot-frame"><span class="shot-cap" lang="en">Words that stick</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>en-US</b> 1320×2868</figcaption>
+            </figure>
+            <figure class="shot shot-b">
+              <div class="shot-frame"><span class="shot-cap" lang="ja">単語が身につく</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>ja</b> 1320×2868</figcaption>
+            </figure>
+            <figure class="shot shot-c">
+              <div class="shot-frame"><span class="shot-cap" lang="vi">Học từ nhớ lâu</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>vi</b> 1080×1920</figcaption>
+            </figure>
+          </div>
+          <p class="shot-extra"><span class="t-ok">✓</span> iPad 2064×2752 <span class="t-ok">✓</span> featureGraphic 1024×500 <span class="t-ok">✓</span> icon 512×512</p>
+        </div>
+      </article>
+
+      <article class="feature feature-flip reveal">
+        <div class="feature-text">
+          <p class="skill-tag">skill · app-content</p>
+          <h3 class="h3">Os questionários das lojas, respondidos a partir do seu código</h3>
+          <p>A skill <code>app-content</code> lê suas dependências, o <code>Info.plist</code>, o <code>AndroidManifest.xml</code> e o código, e preenche classificação etária, App Privacy, conformidade de exportação, segurança dos dados, classificação do conteúdo e anúncios em <code>release/questionnaire.yml</code>, com a evidência de cada resposta. Mantém as respostas de iOS e Android coerentes e só pergunta o que o código não mostra.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-name">release/questionnaire.yml</div>
+<pre><code><span class="y-k">ios</span>:
+  <span class="y-k">age_rating</span>:
+    <span class="y-k">advertising</span>: true      <span class="y-c"># google_mobile_ads</span>
+  <span class="y-k">privacy</span>:
+    <span class="y-k">collects_data</span>: true
+    <span class="y-k">data</span>:
+      - <span class="y-k">category</span>: DEVICE_ID   <span class="y-c"># AdMob</span>
+        <span class="y-k">purposes</span>: [THIRD_PARTY_ADVERTISING]
+        <span class="y-k">used_for_tracking</span>: true  <span class="y-c"># ATT prompt</span>
+      - <span class="y-k">category</span>: CRASH_DATA  <span class="y-c"># Crashlytics</span>
+        <span class="y-k">purposes</span>: [APP_FUNCTIONALITY]
+<span class="y-k">android</span>:
+  <span class="y-k">contains_ads</span>: true       <span class="y-c"># same as iOS</span>
+  <span class="y-k">data_safety</span>:
+    <span class="y-k">collects_data</span>: true
+    <span class="y-k">shares_data</span>: true      <span class="y-c"># ad network</span></code></pre>
         </div>
       </article>
 

@@ -6,6 +6,8 @@ Release **Android (Google Play)** and **iOS (App Store)** apps from a single con
 
 Each project only gets a `release/` folder with its config, store listing and questionnaire answers. All release logic lives in the tool, so updating appship updates every project that uses it.
 
+▶ [Watch the 30-second intro on YouTube](https://www.youtube.com/watch?v=2xf084XyVv0)
+
 ```bash
 # install (Node 22+ and fastlane required, see Install below)
 npm i -g appship-ai

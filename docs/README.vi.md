@@ -6,6 +6,8 @@ Tự động release app **Android (Google Play)** và **iOS (App Store)** từ 
 
 Mỗi dự án chỉ cần thư mục `release/` (config, metadata, câu trả lời cho store). Toàn bộ logic nằm trong tool, nên khi cập nhật tool thì mọi dự án đều được cập nhật.
 
+▶ [Xem video giới thiệu 30 giây trên YouTube](https://www.youtube.com/watch?v=2xf084XyVv0) (video tiếng Anh)
+
 ```
 appship init            # một lần mỗi dự án
 appship doctor          # kiểm tra trước khi release

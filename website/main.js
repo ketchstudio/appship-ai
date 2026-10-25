@@ -204,6 +204,26 @@
   if (brand) promo.append(kofiLink('glow-pill kofi-pill'));
   document.body.append(kofiLink('kofi-float'));
 
+  // ---------- Intro video ----------
+  // The poster links to YouTube; on click it becomes the privacy-enhanced embed, so nothing loads from YouTube before that.
+  document.querySelectorAll('.video[data-yt]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+      frame.title = link.getAttribute('aria-label');
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = link.className;
+      box.append(frame);
+      link.replaceWith(box);
+      frame.focus();
+    });
+  });
+
   // ---------- Nav shadow ----------
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);

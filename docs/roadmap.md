@@ -77,6 +77,7 @@ Cập nhật lần cuối: 2026-10-16
 - [ ] Chuyển tài khoản/org npm sang tên Ketchsoft (hiện đứng tên cá nhân `jackty`), thu hồi các access token đã dùng để publish (token publish `0.2.0` đã revoke; token publish `0.3.0` cũng bị dán vào chat, phải revoke).
 - Dịch các tài liệu chính (`getting-started`, `credentials`) sang tiếng Anh nếu có người dùng nước ngoài.
 - Homebrew tap (tuỳ chọn).
+- [x] Trang chủ (8 ngôn ngữ): mục video giới thiệu 30 giây (YouTube `2xf084XyVv0`, chỉ tải player khi bấm) ngay dưới hero, và hai thẻ feature riêng cho skill `store-screenshots` và `app-content`. Link video trong README EN/VI. Bản dịch phần chữ mới chưa có người bản ngữ rà soát.
 - [x] Ủng hộ qua Ko-fi (`ko-fi.com/jackty101`): nút có viền nhấp nháy cạnh badge lượt tải, nút nổi ở góc phải dưới mọi trang, link ở footer 24 trang và cuối trang chủ 8 ngôn ngữ, mục Support trong README EN/VI, `.github/FUNDING.yml`, `funding` trong `package.json` (hiện trong `npm fund` từ lần publish sau). Câu kêu gọi ủng hộ ở các bản dịch chưa có người bản ngữ rà soát.
 - [x] Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang, tự cập nhật mỗi phút (`docs/development.md`, mục Badge lượt tải npm). Đã deploy 2026-10-25.
 - [x] Website 8 ngôn ngữ (en, vi, ja, fr, es, pt-BR, de, ko) với menu dropdown chọn ngôn ngữ; cách thêm ngôn ngữ ở `docs/development.md`. Bản dịch do máy dịch, chưa có người bản ngữ rà soát.

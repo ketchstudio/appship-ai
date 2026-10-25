@@ -2,6 +2,7 @@
 
 ## Chưa phát hành
 
+- Website: mục video giới thiệu 30 giây ngay dưới phần đầu trang chủ (8 ngôn ngữ). Trang chỉ hiện ảnh thumbnail host trên site, bấm vào mới tải player `youtube-nocookie.com`. Hai thẻ feature mới giới thiệu riêng skill `store-screenshots` (kèm khung minh hoạ ảnh store nhiều ngôn ngữ, đúng kích thước) và `app-content` (kèm đoạn `questionnaire.yml` được điền từ code). README EN/VI có link video.
 - Website: nút "Buy me a coffee" (Ko-fi) đặt cạnh badge lượt tải với cùng kiểu viền nhấp nháy, và một nút nổi cố định ở góc phải dưới mọi trang (màn từ 560px trở xuống chỉ còn biểu tượng ly cà phê).
 - Ủng hộ qua Ko-fi (https://ko-fi.com/jackty101): link ở footer mọi trang website và một khối "Buy me a coffee" cuối trang chủ (8 ngôn ngữ), mục Support/Ủng hộ trong README EN/VI, `.github/FUNDING.yml` để GitHub hiện nút Sponsor, trường `funding` trong `package.json` cho `npm fund`.
 - Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang (8 ngôn ngữ), lấy từ API downloads của npm khi tải trang và mỗi 60 giây. Viền badge có vệt sáng vàng chạy vòng quanh và phát sáng nhẹ (đứng yên khi bật giảm chuyển động). Màn từ 960px trở xuống thì badge nằm ngay dưới thanh nav và ẩn khi cuộn. CLI không đổi.

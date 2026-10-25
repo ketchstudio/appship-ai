@@ -133,6 +133,22 @@
     </svg>
   </section>
 
+  <!-- Video -->
+  <section class="section section-video" id="video">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">영상</p>
+        <h2 class="h2">30초 만에 보는 appship.</h2>
+        <p class="section-lede">앱은 내 컴퓨터에서 잘 돌아갑니다. 그런데 게시 버튼을 누르면… 그다음은 appship이 맡습니다: init, 스토어 설문, doctor, 두 스토어 업로드까지.</p>
+      </header>
+      <a class="video reveal" href="https://www.youtube.com/watch?v=2xf084XyVv0" data-yt="2xf084XyVv0" target="_blank" rel="noopener" aria-label="30초 소개 영상 재생">
+        <img src="../video-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-len" aria-hidden="true">0:30</span>
+      </a>
+    </div>
+  </section>
+
   <!-- Workflow -->
   <section class="section" id="loop">
     <div class="wrap">
@@ -323,6 +339,58 @@
 <span class="t-step">▸ Codex + Antigravity: .agents/skills/</span>
   <span class="t-ok">✓</span> store-screenshots  installed
     Run: $store-screenshots (Codex)</code></pre>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="skill-tag">skill · store-screenshots</p>
+          <h3 class="h3">모든 언어의 스토어 스크린샷을 정확한 크기로</h3>
+          <p><code>store-screenshots</code> 스킬은 찍을 화면을 함께 정하고, iOS 시뮬레이터나 Android 에뮬레이터에서 캡처한 뒤, 언어별로 제목을 번역해 각 스토어가 받는 크기로 이미지를 렌더링합니다: iPhone 1320×2868, iPad 2064×2752, Play 1080×1920, 그리고 피처 그래픽과 512px 아이콘. 마지막으로 <code>appship doctor</code>로 검사합니다.</p>
+        </div>
+        <div class="shot-board" aria-hidden="true">
+          <div class="shots">
+            <figure class="shot">
+              <div class="shot-frame"><span class="shot-cap" lang="en">Words that stick</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>en-US</b> 1320×2868</figcaption>
+            </figure>
+            <figure class="shot shot-b">
+              <div class="shot-frame"><span class="shot-cap" lang="ja">単語が身につく</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>ja</b> 1320×2868</figcaption>
+            </figure>
+            <figure class="shot shot-c">
+              <div class="shot-frame"><span class="shot-cap" lang="vi">Học từ nhớ lâu</span><span class="shot-screen"><i></i><i></i><i></i><i></i></span></div>
+              <figcaption><b>vi</b> 1080×1920</figcaption>
+            </figure>
+          </div>
+          <p class="shot-extra"><span class="t-ok">✓</span> iPad 2064×2752 <span class="t-ok">✓</span> featureGraphic 1024×500 <span class="t-ok">✓</span> icon 512×512</p>
+        </div>
+      </article>
+
+      <article class="feature feature-flip reveal">
+        <div class="feature-text">
+          <p class="skill-tag">skill · app-content</p>
+          <h3 class="h3">스토어 설문을 코드에서 답합니다</h3>
+          <p><code>app-content</code> 스킬은 의존성, <code>Info.plist</code>, <code>AndroidManifest.xml</code>, 코드를 읽고 연령 등급, App Privacy, 수출 규정 준수, 데이터 보안, 콘텐츠 등급, 광고 답변을 근거와 함께 <code>release/questionnaire.yml</code>에 채웁니다. iOS와 Android 답변을 일치시키고, 코드로 알 수 없는 것만 묻습니다.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-name">release/questionnaire.yml</div>
+<pre><code><span class="y-k">ios</span>:
+  <span class="y-k">age_rating</span>:
+    <span class="y-k">advertising</span>: true      <span class="y-c"># google_mobile_ads</span>
+  <span class="y-k">privacy</span>:
+    <span class="y-k">collects_data</span>: true
+    <span class="y-k">data</span>:
+      - <span class="y-k">category</span>: DEVICE_ID   <span class="y-c"># AdMob</span>
+        <span class="y-k">purposes</span>: [THIRD_PARTY_ADVERTISING]
+        <span class="y-k">used_for_tracking</span>: true  <span class="y-c"># ATT prompt</span>
+      - <span class="y-k">category</span>: CRASH_DATA  <span class="y-c"># Crashlytics</span>
+        <span class="y-k">purposes</span>: [APP_FUNCTIONALITY]
+<span class="y-k">android</span>:
+  <span class="y-k">contains_ads</span>: true       <span class="y-c"># same as iOS</span>
+  <span class="y-k">data_safety</span>:
+    <span class="y-k">collects_data</span>: true
+    <span class="y-k">shares_data</span>: true      <span class="y-c"># ad network</span></code></pre>
         </div>
       </article>
 
