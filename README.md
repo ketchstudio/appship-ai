@@ -269,6 +269,10 @@ npm install
 npm test
 ```
 
+## Support
+
+appship is free and MIT-licensed. If it saves you time, you can [buy the maintainer a coffee on Ko-fi](https://ko-fi.com/jackty101).
+
 ## License
 
 [MIT](LICENSE) © Ketchsoft. appship is a product powered by Ketchsoft.

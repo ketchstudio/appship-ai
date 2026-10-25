@@ -36,6 +36,7 @@
     "url": "git+https://github.com/ketchstudio/appship-ai.git"
   },
   "homepage": "https://appship.ketchsoft.com",
+  "funding": "https://ko-fi.com/jackty101",
   "bugs": {
     "url": "https://github.com/ketchstudio/appship-ai/issues"
   },

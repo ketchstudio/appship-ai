@@ -220,24 +220,43 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 .mark { width: 26px; height: 26px; color: var(--signal); flex: none; }
 
+/* A spot of signal yellow runs around the border; @property lets the angle animate */
+@property --dl-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .dl-badge {
+  --dl-angle: 0deg;
   margin-right: auto;
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
-  padding: 4px 10px;
-  border: 1px solid var(--navy-line);
+  padding: 4px 11px;
+  border: 2px solid transparent;
   border-radius: 999px;
+  background:
+    linear-gradient(var(--navy), var(--navy)) padding-box,
+    conic-gradient(from var(--dl-angle), rgb(255 197 48 / 0.3) 0 45%, var(--signal) 75%, #fff8dc 85%, rgb(255 197 48 / 0.3) 100%) border-box;
   font-size: 0.82rem;
-  color: var(--on-navy-muted);
+  color: var(--on-navy);
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.2s, color 0.2s;
+  animation: dl-spin 3s linear infinite, dl-glow 3s ease-in-out infinite;
 }
 .dl-badge[hidden] { display: none; }
-.dl-badge::before { content: "↓"; color: var(--signal); }
-.dl-badge:hover { border-color: var(--signal); color: var(--on-navy); }
-.dl-count { font-family: var(--font-mono); font-weight: 500; color: var(--on-navy); }
+.dl-badge::before { content: "↓"; color: var(--signal); font-weight: 700; }
+.dl-badge:hover {
+  background: linear-gradient(var(--navy-2), var(--navy-2)) padding-box, linear-gradient(var(--signal), var(--signal)) border-box;
+}
+.dl-count { font-family: var(--font-mono); font-weight: 500; color: var(--signal); }
+
+@keyframes dl-spin { to { --dl-angle: 360deg; } }
+@keyframes dl-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 197 48 / 0); }
+  50% { box-shadow: 0 0 16px 2px rgb(255 197 48 / 0.45); }
+}
 
 .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); font-size: 0.93rem; }
 .nav-links a { text-decoration: none; color: var(--on-navy-muted); transition: color 0.2s; }
@@ -283,7 +302,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (max-width: 960px) {
   /* no room in the bar: the downloads badge hangs below it, in the hero's top padding, until the page scrolls */
   .nav-inner { position: relative; }
-  .dl-badge { position: absolute; top: calc(100% + 6px); right: var(--gutter); background: var(--navy); transition: opacity 0.2s; }
+  .dl-badge { position: absolute; top: calc(100% + 6px); right: var(--gutter); transition: opacity 0.2s; }
   .nav.scrolled .dl-badge { opacity: 0; pointer-events: none; }
 }
 
@@ -729,6 +748,21 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 .status-note { font-size: 0.92rem; opacity: 0.8; }
 
+/* Ko-fi support line, above the status note */
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  max-width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid rgb(28 21 0 / 0.18);
+}
+.support p { margin: 0; max-width: 34em; flex: 1 1 18em; }
+.btn-kofi { gap: 0.5em; color: var(--signal-ink); border: 1.5px solid var(--signal-ink); }
+.btn-kofi:hover { background: var(--signal-ink); color: #fff4d6; }
+.cup { width: 1.15em; height: 1.15em; flex: none; }
+
 /* Footer */
 
 .footer { background: var(--navy); color: var(--on-navy-muted); padding-block: 36px; font-size: 0.9rem; }
@@ -738,6 +772,8 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { color: var(--on-navy); }
+.footer-links .kofi-link { display: inline-flex; align-items: center; gap: 0.4em; color: var(--signal); }
+.footer-links .kofi-link:hover { color: #fff3c4; }
 
 .btn-ink { background: var(--signal-ink); color: #fff4d6; }
 .closing-inner a:not(.btn) { color: inherit; text-underline-offset: 3px; }
@@ -961,4 +997,5 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .dl-badge { background: linear-gradient(var(--navy), var(--navy)) padding-box, linear-gradient(var(--signal), var(--signal)) border-box; }
 }

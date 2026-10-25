@@ -204,6 +204,10 @@ Cùng một file chạy được ở cả ba agent, chỉ khác thư mục và c
 - [Xử lý lỗi thường gặp](troubleshooting.md)
 - [Phát triển và phát hành tool](development.md)
 
+## Ủng hộ
+
+appship miễn phí, giấy phép MIT. Nếu nó giúp bạn tiết kiệm thời gian, bạn có thể [mời người làm ra nó một ly cà phê qua Ko-fi](https://ko-fi.com/jackty101).
+
 ## License
 
 [MIT](../LICENSE) © Ketchsoft. appship là sản phẩm powered by Ketchsoft.

@@ -2,7 +2,8 @@
 
 ## Chưa phát hành
 
-- Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang (8 ngôn ngữ), lấy từ API downloads của npm khi tải trang và mỗi 60 giây. Màn từ 960px trở xuống thì badge nằm ngay dưới thanh nav và ẩn khi cuộn. CLI không đổi.
+- Ủng hộ qua Ko-fi (https://ko-fi.com/jackty101): link ở footer mọi trang website và một khối "Buy me a coffee" cuối trang chủ (8 ngôn ngữ), mục Support/Ủng hộ trong README EN/VI, `.github/FUNDING.yml` để GitHub hiện nút Sponsor, trường `funding` trong `package.json` cho `npm fund`.
+- Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang (8 ngôn ngữ), lấy từ API downloads của npm khi tải trang và mỗi 60 giây. Viền badge có vệt sáng vàng chạy vòng quanh và phát sáng nhẹ (đứng yên khi bật giảm chuyển động). Màn từ 960px trở xuống thì badge nằm ngay dưới thanh nav và ẩn khi cuộn. CLI không đổi.
 
 ## 0.3.0 — 2026-10-16
 
