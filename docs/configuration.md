@@ -21,6 +21,7 @@ ios:                              # bỏ cả khối nếu không release iOS
   build_command: "flutter build ipa --release"
   metadata_path: release/ios/metadata
   screenshots_path: release/ios/screenshots
+  previews_path: release/ios/previews   # video App Preview, xem "App Preview" bên dưới
   locales: [en-US, vi, ja]        # tuỳ chọn: các ngôn ngữ trên App Store, xem "Khai báo ngôn ngữ" bên dưới
   signing:                        # tuỳ chọn: ký từ file owner đưa, xem signing.md
     style: manual                 # automatic (mặc định) | manual
@@ -28,6 +29,7 @@ ios:                              # bỏ cả khối nếu không release iOS
     certificate: release/keys/AppleDistribution.p12
     profiles: [release/keys/AppStore.mobileprovision]
   upload_screenshots: true
+  upload_previews: true           # false = metadata không đẩy video App Preview
   submit:
     automatic_release: false      # true = tự lên store khi Apple duyệt
     phased_release: false         # true = phát hành dần trong 7 ngày
@@ -190,6 +192,17 @@ Game có subcategory, ví dụ `GAMES_PUZZLE` hoặc `GAMES_CASUAL`. Đặt vào
 - Không đặt `_framed` trong tên file: khi thư mục có file `*_framed.png`, deliver chỉ upload các file đó và bỏ qua phần còn lại. `doctor` cảnh báo trường hợp này.
 - Ảnh phải là RGB phẳng, không trong suốt. `doctor` cảnh báo PNG có kênh alpha.
 - Muốn AI agent chụp và dàn ảnh đúng kích thước: skill `store-screenshots` (xem [skills.md](skills.md)).
+
+**App Preview (video):** `release/ios/previews/<locale>/*.mp4|.mov|.m4v`, không bắt buộc. `appship metadata` (và `first-release`) đẩy video bằng deliver khi thư mục có video, và **thay toàn bộ** App Preview đang có trên App Store Connect của locale đó (`overwrite_preview_videos: true`). `--no-previews` để bỏ qua; `submit` không đẩy video. Luật (đối chiếu fastlane 2.234.0, `Deliver::SyncAppPreviews`; deliver chỉ cảnh báo rồi bỏ qua video sai, nên `doctor` báo lỗi trước):
+
+- Cần fastlane **2.234.0** trở lên. Bản cũ hơn thì `doctor` báo lỗi và lane dừng với hướng dẫn cập nhật.
+- Tên file phải chứa loại thiết bị: `IPHONE_67` (iPhone 6.9", 886×1920) hoặc `IPAD_PRO_3GEN_129` (iPad 13", 1200×1600); các loại khác: `IPHONE_65`, `IPHONE_61`, `IPHONE_58` (886×1920), `IPHONE_55` (1080×1920), `IPHONE_47` (750×1334), `IPAD_PRO_3GEN_11`, `IPAD_105` (1200×1600), `IPAD_PRO_129` (1200×1600 hoặc 900×1200), `IPAD_97` (900×1200). Dọc hoặc ngang đều được.
+- Dài 15–30 giây, tối đa 500 MB, `.mp4`/`.mov`/`.m4v`. `doctor` đọc độ dài và kích thước từ header của file (không cần ffprobe).
+- Tối đa 3 video cho mỗi loại thiết bị và locale, thứ tự theo tên file.
+- Tên thư mục là mã locale iOS và nên có listing ở `release/ios/metadata/` (deliver bỏ qua locale mà phiên bản không có).
+- Khung hình ở giây thứ 5 được dùng làm ảnh poster.
+- Google Play không nhận file video, chỉ nhận link YouTube trong `release/android/metadata/<locale>/video.txt`.
+- Muốn AI agent quay và dựng video: skill `store-video` (xem [skills.md](skills.md)).
 
 ## Metadata Android: `release/android/metadata/`
 

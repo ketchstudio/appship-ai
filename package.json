@@ -16,7 +16,8 @@
     "docs"
   ],
   "scripts": {
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "website": "node scripts/website-blog.mjs && node scripts/website-langs.mjs"
   },
   "engines": {
     "node": ">=22"

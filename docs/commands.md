@@ -49,7 +49,7 @@ appship doctor --skip-artifacts --skip-screenshots
 
 ## `appship skills`
 
-Cài và cập nhật các skill đi kèm (`release-notes`, `store-screenshots`, `app-content`) cho AI agent: `.claude/skills/` (Claude Code) hoặc `.agents/skills/` (Codex, Antigravity). Chi tiết và cách chạy với từng agent: [skills.md](skills.md).
+Cài và cập nhật các skill đi kèm (`release-notes`, `store-screenshots`, `store-video`, `app-content`) cho AI agent: `.claude/skills/` (Claude Code) hoặc `.agents/skills/` (Codex, Antigravity). Chi tiết và cách chạy với từng agent: [skills.md](skills.md).
 
 ```bash
 appship skills                       # = skills list: theo từng agent, skill nào đã có, khác bản đi kèm, hay còn thiếu
@@ -106,12 +106,13 @@ appship upload --ios --artifact ~/Desktop/App.ipa
 ```bash
 appship metadata                  # push: text + screenshots (hỏi xác nhận vì ghi đè listing trên store)
 appship metadata --no-screenshots
+appship metadata --no-previews     # không đẩy video App Preview (release/ios/previews)
 appship metadata pull             # tải listing hiện tại về release/ (dùng cho app đã có)
 ```
 
 Nếu validate lỗi thì lệnh push dừng lại. Dùng `--force` để bỏ qua.
 
-Push đẩy mọi thư mục locale trong `release/*/metadata/`, gồm cả release notes của từng ngôn ngữ. Cách thêm ngôn ngữ mới: xem "Release notes nhiều ngôn ngữ" trong [configuration.md](configuration.md).
+Push đẩy mọi thư mục locale trong `release/*/metadata/`, gồm cả release notes của từng ngôn ngữ. iOS: nếu `release/ios/previews/` có video thì đẩy luôn video App Preview (cần fastlane 2.234.0+) và thay các video đang có trên App Store Connect của locale đó; xem "App Preview" trong [configuration.md](configuration.md). Cách thêm ngôn ngữ mới: xem "Release notes nhiều ngôn ngữ" trong [configuration.md](configuration.md).
 
 ## `appship header` (iOS)
 

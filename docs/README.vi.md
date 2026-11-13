@@ -171,12 +171,13 @@ appship doctor                                    # loại/hạn/team/bundle id 
 
 ## Skill cho AI agent (Claude Code, Codex, Antigravity)
 
-appship đi kèm 3 skill: các file hướng dẫn `SKILL.md` để một AI coding agent làm theo. appship không tự gọi AI nào: bạn mở agent ở thư mục gốc dự án, đăng nhập bằng tài khoản của bạn, rồi nhờ nó. Skill chỉ ghi file trong `release/`, chạy `appship doctor` rồi trả lại cho bạn; không skill nào đẩy lên store.
+appship đi kèm 4 skill: các file hướng dẫn `SKILL.md` để một AI coding agent làm theo. appship không tự gọi AI nào: bạn mở agent ở thư mục gốc dự án, đăng nhập bằng tài khoản của bạn, rồi nhờ nó. Skill chỉ ghi file trong `release/`, chạy `appship doctor` rồi trả lại cho bạn; không skill nào đẩy lên store.
 
 | Skill | Nhờ agent | Việc nó làm |
 |---|---|---|
 | `release-notes` | "viết release notes" | Release notes từ `git log` cho mọi locale, vừa giới hạn của store |
 | `store-screenshots` | "làm screenshots cho store" | Chụp màn hình từ iOS Simulator hoặc Android emulator, thêm tiêu đề dịch theo từng ngôn ngữ, xuất đúng kích thước store (iPhone 6.9", iPad 13", Play 1080x1920), kèm icon và feature graphic của Play |
+| `store-video` | "làm video App Preview" | Quay màn hình từ Simulator hoặc emulator, thêm tiêu đề dịch theo từng ngôn ngữ, dựng bằng ffmpeg thành App Preview 15–30 giây đúng kích thước (iPhone 886x1920, iPad 1200x1600); `appship metadata` upload video (fastlane 2.234.0+). Với Play: chuẩn bị file để bạn đưa lên YouTube và ghi link vào `video.txt` |
 | `app-content` | "điền questionnaire cho store" | Điền `questionnaire.yml` (age rating, App Privacy, export compliance, Data safety, content rating, target audience, quảng cáo) từ dependency, quyền và code của app, hỏi phần code không cho biết, giữ hai store trả lời khớp nhau |
 
 Cùng một file chạy được ở cả ba agent, chỉ khác thư mục và cách gọi:

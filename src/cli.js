@@ -82,7 +82,7 @@ export function buildProgram() {
 
   const skills = program
     .command('skills')
-    .description('AI agent skills (Claude Code, Codex, Antigravity): release-notes, store-screenshots, app-content');
+    .description('AI agent skills (Claude Code, Codex, Antigravity): release-notes, store-screenshots, store-video, app-content');
   skills
     .command('list', { isDefault: true })
     .description('show the bundled skills and whether this project has them, per agent')
@@ -119,6 +119,7 @@ export function buildProgram() {
         .command('metadata [action]')
         .description('push (default) or pull store listing text and screenshots')
         .option('--no-screenshots', 'text only')
+        .option('--no-previews', 'iOS: do not push App Preview videos (release/ios/previews)')
         .option('--app-version <version>', 'iOS App Store version to edit')
         .option('-f, --force', 'push even if validation fails'),
     ),
@@ -167,6 +168,7 @@ export function buildProgram() {
         .option('--create-app', 'iOS: create the app record (needs apple_id, may ask for 2FA)')
         .option('--skip-privacy', 'iOS: do not upload App Privacy answers')
         .option('--no-screenshots', 'text only')
+        .option('--no-previews', 'iOS: do not push App Preview videos')
         .option('-f, --force', 'continue even if validation fails'),
     ),
   ).action(firstReleaseCommand);

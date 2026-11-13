@@ -5,7 +5,8 @@ import { AppshipError, log } from '../log.js';
 import { ANDROID_TRACKS, loadProject, selectPlatforms } from '../config.js';
 import { requireArtifact, runBuild } from '../artifacts.js';
 import { androidContext, iosContext, requireCredentials } from '../context.js';
-import { runLane, runTool, writeAscApiKeyJson } from '../fastlane.js';
+import { fastlaneVersion, runLane, runTool, writeAscApiKeyJson } from '../fastlane.js';
+import { hasPreviews, validatePreviews } from '../video.js';
 import { validateAndroidMetadata, validateIosMetadata } from '../metadata.js';
 import {
   androidManualChecklist,
@@ -30,13 +31,16 @@ async function confirmAction(message, opts) {
   if (!(await confirm({ message, default: false }))) throw new AppshipError('Cancelled', { exitCode: 130 });
 }
 
-function assertMetadata(project, platform, { force, checkScreenshots }) {
+function assertMetadata(project, platform, { force, checkScreenshots, checkPreviews = false }) {
   const cfg = project.config[platform];
   const opts = { primaryLocale: project.config.app.primary_locale, checkScreenshots, declaredLocales: cfg.locales };
-  const { issues } =
+  const { issues, locales } =
     platform === 'ios'
       ? validateIosMetadata(project.resolve(cfg.metadata_path), project.resolve(cfg.screenshots_path), opts)
       : validateAndroidMetadata(project.resolve(cfg.metadata_path), opts);
+  if (checkPreviews && platform === 'ios' && cfg.upload_previews !== false) {
+    issues.push(...validatePreviews(project.resolve(cfg.previews_path), { metadataLocales: locales, fastlaneVersion: fastlaneVersion() }).issues);
+  }
   const errors = issues.filter((i) => i.level === 'error');
   if (!errors.length) return;
   errors.forEach((e) => log.fail(e.msg));
@@ -101,9 +105,11 @@ export async function metadataCommand(action = 'push', opts) {
 
     // commander sets screenshots=true unless --no-screenshots, so only `false` overrides the config.
     const screenshots = opts.screenshots === false ? false : cfg.upload_screenshots;
-    assertMetadata(project, platform, { force: opts.force, checkScreenshots: screenshots });
-    await confirmAction(`Overwrite the live ${platform} store listing with local metadata${screenshots ? ' and screenshots' : ''}?`, opts);
-    const context = platform === 'ios' ? iosContext(project, { screenshots, version: opts.appVersion }) : androidContext(project, { screenshots });
+    const previews = platform === 'ios' && opts.previews !== false && cfg.upload_previews !== false && hasPreviews(project.resolve(cfg.previews_path));
+    assertMetadata(project, platform, { force: opts.force, checkScreenshots: screenshots, checkPreviews: previews });
+    const what = [screenshots && 'screenshots', previews && 'App Preview videos (replaces the ones on App Store Connect)'].filter(Boolean).join(' and ');
+    await confirmAction(`Overwrite the live ${platform} store listing with local metadata${what ? ` and ${what}` : ''}?`, opts);
+    const context = platform === 'ios' ? iosContext(project, { screenshots, previews, version: opts.appVersion }) : androidContext(project, { screenshots });
     runLane(project, platform, 'metadata', context, opts);
   }
 }

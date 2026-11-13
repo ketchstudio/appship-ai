@@ -1,6 +1,6 @@
 # Trạng thái và lộ trình
 
-Cập nhật lần cuối: 2026-10-16
+Cập nhật lần cuối: 2026-11-11
 
 ## Trạng thái hiện tại (v0.3.0)
 
@@ -22,7 +22,9 @@ Cập nhật lần cuối: 2026-10-16
 - [x] `doctor` kiểm tra thêm ảnh: Play tối đa 8 ảnh, tỉ lệ ≤ 2:1 và cạnh 320–3840 px (lỗi); PNG có alpha ở screenshot iOS, `phoneScreenshots`, `featureGraphic` (cảnh báo); thư mục iOS trộn file `*_framed` với file thường (cảnh báo)
 - [x] `appship header` (iOS): upload ảnh Product Page Header lên App Asset Library và gắn vào phiên bản đang sửa, gọi thẳng App Store Connect API vì fastlane chưa hỗ trợ (quyết định 10 trong `design.md`)
 - [x] Prompt dựng sẵn cho AI agent (`docs/prompts.md`, README, website 8 ngôn ngữ): setup dự án, CI, mỗi lần release, ký iOS
-- [x] 38 test (`npm test`): unit (kể cả đọc `.mobileprovision` giả và certificate tạo bằng openssl) và luồng CLI end-to-end ở chế độ dry-run
+- [x] Video App Preview: `release/ios/previews/<locale>/NN_<LOẠI_MÁY>.mp4` được `metadata`/`first-release` đẩy qua deliver (fastlane 2.234.0+, `--no-previews`, `ios.upload_previews`); `doctor` kiểm tra tên file, độ dài 15–30 giây, kích thước, dung lượng, số video và phiên bản fastlane (`src/video.js`). Skill `store-video` quay, dịch tiêu đề và dựng bằng ffmpeg. Chưa chạy upload thật lên App Store Connect
+- [x] `APPSHIP_JSON=1`: output NDJSON cho GUI/CI/AI agent (`docs/development.md`, mục "Output JSON")
+- [x] 45 test (`npm test`): unit (kể cả đọc `.mobileprovision` giả và certificate tạo bằng openssl) và luồng CLI end-to-end ở chế độ dry-run
 - [x] Tài liệu tiếng Việt và mẫu GitHub Actions
 - [x] License MIT; `package.json` có `author`, `repository`, `homepage`, `bugs`
 - [x] README tiếng Anh cho npm/GitHub (bản tiếng Việt ở `docs/README.vi.md`)
@@ -82,6 +84,7 @@ Cập nhật lần cuối: 2026-10-16
 - [x] Website: badge tổng lượt tải npm của `appship-ai` ở góc trên mọi trang, tự cập nhật mỗi phút (`docs/development.md`, mục Badge lượt tải npm). Đã deploy 2026-10-25.
 - [x] Website 8 ngôn ngữ (en, vi, ja, fr, es, pt-BR, de, ko) với menu dropdown chọn ngôn ngữ; cách thêm ngôn ngữ ở `docs/development.md`. Bản dịch do máy dịch, chưa có người bản ngữ rà soát.
 - [x] Trang giấy phép mã nguồn mở `license.html` (8 ngôn ngữ): tóm tắt MIT, toàn văn, giấy phép của fastlane và 4 dependency npm (đối chiếu `node_modules` và fastlane 2.232.2), nhãn hiệu Apple/Google. Link ở footer. Bản dịch chưa có người bản ngữ rà soát, và phần tóm tắt "In plain words" chưa qua luật sư.
+- [x] Blog tiếng Anh `/blog/` có RSS, sinh từ Markdown trong `blog/` (`docs/development.md`, mục Blog). Chưa deploy. Chưa làm: bản dịch bài viết, ảnh OG riêng từng bài, đăng ký feed/sitemap với Google Search Console.
 - [x] SEO cho website: `canonical`, `hreflang` tuyệt đối, Open Graph, Twitter Card, JSON-LD, `robots`, `sitemap.xml`, `robots.txt`, ảnh `og.png`; title trang chủ có mô tả thay vì chỉ "appship". Chưa làm: đăng ký sitemap trong Google Search Console / Bing Webmaster, kiểm tra bằng công cụ Rich Results sau khi deploy.
 - [x] Trang giới thiệu tĩnh trong `website/` (tiếng Anh), gồm trang chủ và hướng dẫn tích hợp (`docs.html`). Đã deploy tại https://appship.ketchsoft.com (cách cập nhật: `docs/development.md`). Khi sửa `docs/getting-started.md`, `credentials.md` hoặc `ci.md`, nhớ sửa cả `website/docs.html`.
 - [ ] Repo công khai và liên kết với website: code và tài liệu đã sửa (URL `ketchstudio/appship-ai`, `homepage` = website, footer có link GitHub, README có link website). Đã xong (kiểm tra 2026-10-01): repo `ketchstudio/appship-ai` đã Public, `git remote` trỏ đúng, website đã deploy. **Còn lại:** kiểm tra ô Website trong Settings của repo. Push cần tài khoản GitHub `ketchsoft` (tài khoản `leoHN` bị 403): `gh auth switch -u ketchsoft`. Lịch sử git đã quét, không có key.

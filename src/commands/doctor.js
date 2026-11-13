@@ -8,6 +8,7 @@ import { findArtifact } from '../artifacts.js';
 import { fastlaneVersion } from '../fastlane.js';
 import { presetLocales } from '../locales.js';
 import { validateAndroidMetadata, validateIosMetadata } from '../metadata.js';
+import { validatePreviews } from '../video.js';
 import { validateAndroidQuestionnaire, validateIosQuestionnaire } from '../questionnaire.js';
 import { auditProfile, bundleMatches, codesignIdentities, installedCertFor, readIpaProfile, readProfileFile, signingConfig } from '../signing.js';
 
@@ -213,6 +214,11 @@ export async function doctorCommand(opts) {
         : validateAndroidMetadata(project.resolve(cfg.metadata_path), metaOpts);
     r.issues(issues);
     if (!issues.some((i) => i.level === 'error')) r.ok(`Metadata OK for ${locales.join(', ')}`);
+    if (platform === 'ios' && cfg.upload_previews !== false) {
+      const previews = validatePreviews(project.resolve(cfg.previews_path), { metadataLocales: locales, fastlaneVersion: fl });
+      r.issues(previews.issues);
+      if (previews.locales.length && !previews.issues.some((i) => i.level === 'error')) r.ok(`App Preview videos OK for ${previews.locales.join(', ')}`);
+    }
     if (locales.length === 1) {
       const codes = presetLocales(platform).join(', ');
       log.hint(`Only one store language. Popular markets to add: ${codes} (see "Store languages" in docs/configuration.md).`);

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="generator" content="appship-blog">
+  <title>App Preview videos: length, size and how to upload them with fastlane · appship blog</title>
+  <meta name="description" content="The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.">
+  <link rel="canonical" href="https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#5b4bf5">
+  <link rel="alternate" type="application/rss+xml" title="appship blog" href="https://appship.ketchsoft.com/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="appship">
+  <meta property="og:title" content="App Preview videos: length, size and how to upload them with fastlane · appship blog">
+  <meta property="og:description" content="The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.">
+  <meta property="og:url" content="https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="og:image:alt" content="App Preview videos: length, size and how to upload them with fastlane · appship blog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Preview videos: length, size and how to upload them with fastlane · appship blog">
+  <meta name="twitter:description" content="The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.">
+  <meta name="twitter:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="article:published_time" content="2026-11-12">
+  <meta property="article:modified_time" content="2026-11-12">
+  <meta property="article:tag" content="App Preview">
+  <meta property="article:tag" content="video">
+  <meta property="article:tag" content="App Store">
+  <meta property="article:tag" content="fastlane">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"appship","item":"https://appship.ketchsoft.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://appship.ketchsoft.com/blog/"},{"@type":"ListItem","position":3,"name":"App Preview videos: length, size and how to upload them with fastlane","item":"https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"App Preview videos: length, size and how to upload them with fastlane","description":"The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.","datePublished":"2026-11-12","dateModified":"2026-11-12","url":"https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/","mainEntityOfPage":"https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/","inLanguage":"en","image":"https://appship.ketchsoft.com/og.png","keywords":"App Preview, video, App Store, fastlane","author":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"publisher":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"isPartOf":{"@type":"Blog","name":"appship blog","url":"https://appship.ketchsoft.com/blog/"}}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%235b4bf5' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%235b4bf5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../studio/studio.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../blog/"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="2" y="14.3" width="28" height="3.4" fill="currentColor"/></svg></span>appship blog</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../../">CLI (free)</a>
+      <a href="../../studio/">Studio</a>
+      <a href="../../docs.html">Docs</a>
+      <a href="../../blog/">Blog</a>
+    </nav>
+    <a class="btn btn-soft btn-sm nav-cta rss-link" href="../../blog/feed.xml"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="15" r="2" fill="currentColor"/><path d="M3 9a8 8 0 018 8M3 3a14 14 0 0114 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>RSS</a>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Blog</a><span aria-hidden="true">/</span></nav>
+  <header class="post-head">
+    <h1>App Preview videos: length, size and how to upload them with fastlane</h1>
+    <p class="post-lede">The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.</p>
+    <p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 2 min read</p>
+    <ul class="tags"><li>App Preview</li><li>video</li><li>App Store</li><li>fastlane</li></ul>
+  </header>
+  
+  <div class="post-grid">
+    <div class="post-side"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-rules">The rules</a></li><li><a href="#what-to-show">What to show</a></li><li><a href="#recording-and-editing">Recording and editing</a></li><li><a href="#uploading-with-fastlane">Uploading with fastlane</a></li><li><a href="#uploading-with-appship">Uploading with appship</a></li><li><a href="#google-play">Google Play</a></li></ol></nav></div>
+    <div class="prose">
+<p>An App Preview is the short video that autoplays, muted, at the top of your App Store page. It is also easy to get wrong: a video that breaks one rule is simply not uploaded, and some tools only print a warning.</p>
+<h2 id="the-rules"><a class="anchor" href="#the-rules" aria-hidden="true" tabindex="-1">#</a>The rules</h2>
+<div class="table"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>Format</td><td><code>.mov</code>, <code>.m4v</code> or <code>.mp4</code>, H.264 is the safe choice</td></tr><tr><td>Length</td><td>15 to 30 seconds</td></tr><tr><td>File size</td><td>500 MB or less</td></tr><tr><td>Per device size and language</td><td>Up to 3 videos</td></tr><tr><td>iPhone 6.9″ (and 6.5″, 6.1″, 5.8″)</td><td>886 × 1920 portrait, or 1920 × 886</td></tr><tr><td>iPad 13″</td><td>1200 × 1600 portrait, or 1600 × 1200</td></tr><tr><td>Poster frame</td><td>The frame shown before playback. fastlane uses 5 seconds in by default</td></tr></tbody></table></div>
+<p>Add an audio track even if the video is silent: some encoders produce files without one, and a silent stereo AAC track avoids surprises.</p>
+<h2 id="what-to-show"><a class="anchor" href="#what-to-show" aria-hidden="true" tabindex="-1">#</a>What to show</h2>
+<p>Apple's guideline is short: show the app itself. Captions, transitions and music you own are fine. People holding phones, other platforms, prices, &quot;best&quot; or ranking claims and real personal data are not.</p>
+<p>Because the video starts muted, the first three seconds and the captions have to work without sound. A good structure is 3 to 5 shots of 4 to 7 seconds, best feature first, with one short caption each.</p>
+<h2 id="recording-and-editing"><a class="anchor" href="#recording-and-editing" aria-hidden="true" tabindex="-1">#</a>Recording and editing</h2>
+<p>On the iOS Simulator you can record a clean capture with:</p>
+<pre><code class="language-sh">xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100
+xcrun simctl io booted recordVideo --codec=h264 --force shot.mov</code></pre>
+<p>Stop the recording with Ctrl-C (not a hard kill, which leaves a broken file). Then fit the capture into 886 × 1920 with ffmpeg, add captions, join the shots and add a silent track:</p>
+<pre><code class="language-sh">ffmpeg -i shot.mov -vf &quot;scale=886:1920:force_original_aspect_ratio=decrease,pad=886:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p&quot; \
+  -c:v libx264 -crf 18 part.mp4</code></pre>
+<h2 id="uploading-with-fastlane"><a class="anchor" href="#uploading-with-fastlane" aria-hidden="true" tabindex="-1">#</a>Uploading with fastlane</h2>
+<p>Since <strong>fastlane 2.234.0</strong>, <code>deliver</code> uploads App Previews. Put the videos in one folder per language and include the device type in the file name, because that is how deliver knows which slot a video belongs to:</p>
+<pre><code>previews/
+  en-US/01_IPHONE_67.mp4
+  ja/01_IPHONE_67.mp4
+  en-US/01_IPAD_PRO_3GEN_129.mp4</code></pre>
+<p>The relevant <code>deliver</code> options are <code>app_previews_path</code>, <code>overwrite_preview_videos</code> and <code>preview_frame_time_code</code> (default <code>00:00:05:00</code>). Note that a video that breaks the rules is skipped with only a warning, so check them yourself first.</p>
+<h2 id="uploading-with-appship"><a class="anchor" href="#uploading-with-appship" aria-hidden="true" tabindex="-1">#</a>Uploading with appship</h2>
+<p>The free appship CLI wraps this for you. Put the videos in <code>release/ios/previews/&lt;language&gt;/</code> and run:</p>
+<pre><code class="language-sh">appship doctor --skip-artifacts   # length, size, resolution, file names, fastlane version
+appship metadata                  # uploads the listing, screenshots and previews, after confirmation
+appship metadata --no-previews    # the same, without videos</code></pre>
+<p><code>doctor</code> reports every rule above as an error before anything is sent, including a fastlane that is too old. The <code>store-video</code> skill lets Claude Code or Codex plan the shots with you, record the Simulator, add translated captions and edit the final video to the right size.</p>
+<p>If you prefer a desktop app, <strong>AppShip Studio</strong> has a Preview video tab: play and scrub your videos, add one you already have (it is named for the right device automatically), and see the problems in plain words.</p>
+<h2 id="google-play"><a class="anchor" href="#google-play" aria-hidden="true" tabindex="-1">#</a>Google Play</h2>
+<p>Play does not take video files. It takes one YouTube link per language, shown over your feature graphic. The video must be public or unlisted, embeddable, without ads and not age restricted. A landscape 16:9 version reads best there. With appship, write the link in <code>release/android/metadata/&lt;language&gt;/video.txt</code>.</p>
+<blockquote><p>Apple's <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/" rel="noopener">App preview specifications</a> are the final word on sizes and lengths.</p></blockquote>
+    </div>
+  </div>
+  <aside class="post-cta"><p class="kicker">appship CLI · free, MIT</p><h2>Release both stores from one config file.</h2><p>Store listing, screenshots, questionnaires, builds and review from your terminal or CI.</p><pre><code>npm i -g appship-ai
+appship init</code></pre><a class="btn btn-primary" href="../../">Get started</a></aside>
+  <section class="more"><h2>More from the blog</h2><div class="post-list"><a class="post-card" href="../app-store-google-play-screenshot-sizes/"><p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 3 min read</p><h3>App Store and Google Play screenshot sizes: the exact pixels that pass</h3><p>The screenshot, feature graphic and icon sizes Apple and Google accept, which ones you actually need, and the mistakes that get uploads rejected.</p><ul class="tags"><li>screenshots</li><li>App Store</li><li>Google Play</li><li>ASO</li></ul></a><a class="post-card" href="../introducing-appship-studio/"><p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 2 min read</p><h3>Introducing AppShip Studio: release iOS and Android apps without the terminal</h3><p>AppShip Studio is a desktop app that guides you from your project to the App Store and Google Play in six steps, built on the open-source appship CLI.</p><ul class="tags"><li>AppShip Studio</li><li>announcement</li><li>no-code</li></ul></a></div></section>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>appship is MIT-licensed. Powered by Ketchsoft.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../">appship CLI</a>
+      <a href="../../studio/">AppShip Studio</a>
+      <a href="../../blog/feed.xml">RSS feed</a>
+      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AppShip Studio — Release iOS and Android apps without the terminal</title>
+  <meta name="description" content="AppShip Studio is a desktop app that takes your iOS and Android app from your project to the App Store and Google Play in six guided steps. Built on the open-source appship-ai CLI.">
+  <link rel="canonical" href="https://appship.ketchsoft.com/studio/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#5b4bf5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="appship">
+  <meta property="og:title" content="AppShip Studio — Release iOS and Android apps without the terminal">
+  <meta property="og:description" content="Six guided steps from your project to the App Store and Google Play. Your store keys never leave your computer. Built on the open-source appship-ai CLI.">
+  <meta property="og:url" content="https://appship.ketchsoft.com/studio/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://appship.ketchsoft.com/studio/app-publish.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="AppShip Studio, the Publish step">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AppShip Studio — Release iOS and Android apps without the terminal">
+  <meta name="twitter:description" content="Six guided steps from your project to the App Store and Google Play. Built on the open-source appship-ai CLI.">
+  <meta name="twitter:image" content="https://appship.ketchsoft.com/studio/app-publish.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AppShip Studio","url":"https://appship.ketchsoft.com/studio/","inLanguage":"en","description":"Desktop app to release iOS and Android apps to the App Store and Google Play in six guided steps. Built on the open-source appship-ai CLI.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 11+","publisher":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"}}</script>
+  <link rel="alternate" type="application/rss+xml" title="appship blog" href="https://appship.ketchsoft.com/blog/feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="AppShip Studio">
+      <span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="2" y="14.3" width="28" height="3.4" fill="currentColor"/></svg></span>
+      AppShip Studio
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#steps">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#video">Video</a>
+      <a href="#pricing">Pricing</a>
+      <a href="../blog/">Blog</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#pricing">See plans</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow-pill"><span class="dot"></span>Desktop app · macOS now · Windows soon</span>
+      <h1>Ship your app to <span class="grad">both stores</span>. No terminal.</h1>
+      <p class="lede">
+        AppShip Studio walks you from your project to the App Store and Google Play in six guided steps:
+        store page, screenshots, store questions, test builds and review. Plain words, a red dot for what is
+        left, and nothing is sent to a store until you confirm.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pricing">See plans</a>
+        <a class="btn btn-soft" href="#steps">How it works</a>
+      </div>
+      <p class="hero-note">Built on <a href="https://github.com/ketchstudio/appship-ai">appship-ai</a>, the open-source release CLI (MIT). The CLI stays free forever.</p>
+      <dl class="platforms" aria-label="Platforms">
+        <div><dt>Runs on</dt><dd>macOS 11 Big Sur or later, Apple Silicon and Intel <span class="pill pill-soon">Windows soon</span></dd></div>
+        <div><dt>Publishes to</dt><dd>App Store (iPhone, iPad) and Google Play</dd></div>
+        <div><dt>Your project</dt><dd>Flutter, React Native, Xcode (Swift) or Gradle (Kotlin, Java)</dd></div>
+      </dl>
+
+      <figure class="window reveal">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AppShip Studio</span></div>
+        <img src="app-publish.jpg" width="1280" height="840" alt="AppShip Studio on the Publish step: send a test version, update the store page, submit for review. The sidebar shows the six steps and a Check my app ring.">
+      </figure>
+
+      <div class="trust">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>Store keys never leave your computer</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg>Works without AI</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg>Flutter, React Native, native iOS and Android</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section" id="steps">
+    <div class="wrap">
+      <header class="head center reveal">
+        <p class="kicker">How it works</p>
+        <h2 class="h2">Six steps. A red dot until each one is done.</h2>
+        <p class="sub">Open your app’s folder. Studio finds the bundle ID and package name, then guides you through everything the stores ask for.</p>
+      </header>
+      <ol class="steps">
+        <li class="reveal done"><div class="num"><b>01</b><i></i></div><h3>App details</h3><p>Name, App Store bundle ID and Play package name, found in your project.</p></li>
+        <li class="reveal done"><div class="num"><b>02</b><i></i></div><h3>Store accounts</h3><p>Connect App Store Connect and Google Play once, with a key file you choose.</p></li>
+        <li class="reveal done"><div class="num"><b>03</b><i></i></div><h3>Store listing</h3><p>Description, keywords and links for every language, with live character counts.</p></li>
+        <li class="reveal"><div class="num"><b>04</b><i></i></div><h3>Screenshots</h3><p>Store-ready images with titles, or your own, at the sizes each store accepts.</p></li>
+        <li class="reveal"><div class="num"><b>05</b><i></i></div><h3>Store questions</h3><p>Age rating, App Privacy, Data safety and the reviewer contact, in plain questions.</p></li>
+        <li class="reveal"><div class="num"><b>06</b><i></i></div><h3>Publish</h3><p>Send a test version, update the store page, submit for review, check the status.</p></li>
+      </ol>
+      <div class="check reveal">
+        <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" pathLength="100" stroke-dasharray="80 100"/></svg>
+        <div>
+          <h3>“Check my app” before every release</h3>
+          <p>One button checks the whole project, the same checks as <code>appship doctor</code>: character limits, image sizes, missing answers, leftover placeholders, keys. Each problem says what to do, in plain words, on the step where you fix it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features bento -->
+  <section class="section section-tint" id="features">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">Keys &amp; agents</p>
+        <h2 class="h2">Safe by default. Faster with an agent.</h2>
+        <p class="sub">Every step works by hand. A few jobs are quicker with an AI agent, and those buttons carry an <span class="agent-tag">Agent</span> label, so you always know which ones need one.</p>
+      </header>
+      <div class="bento">
+        <article class="card span-7 reveal" id="keys">
+          <p class="card-label">Store keys</p>
+          <h3 class="h3">Your store keys stay on your computer.</h3>
+          <p>To upload for you, the stores need a key from your account. You choose how Studio keeps it, per store.</p>
+          <div class="modes">
+            <div class="mode"><b>Ask each time <span class="pill pill-rec">Recommended</span></b><p>Nothing secret is stored. When a step needs the store, Studio asks for the key file, checks it is the same key you connected, and keeps it in memory for 15 minutes. Quitting the app forgets it.</p></div>
+            <div class="mode"><b>Saved on this computer</b><p>Encrypted with your Mac’s Keychain (Windows: DPAPI). Studio won’t ask again.</p></div>
+          </div>
+          <div class="shot"><img src="app-keys.jpg" width="760" height="300" loading="lazy" decoding="async" alt="Two connected store cards. App Store is set to Ask each time; Google Play is set to Saved on this computer."></div>
+        </article>
+
+        <article class="card span-5 agents-card reveal" id="agents">
+          <p class="card-label">Agents</p>
+          <h3 class="h3">Use the agent you already have.</h3>
+          <p>If Claude Code or Codex is installed and signed in, Studio uses it, on your own plan. Or paste your own API key; each provider has a guide to get one and set a spending limit.</p>
+          <div class="providers"><span>Claude Code</span><span>Codex</span><span>Anthropic</span><span>OpenAI</span><span>Google Gemini</span><span>OpenRouter</span></div>
+          <div class="shot"><img src="app-agents.jpg" width="459" height="639" loading="lazy" decoding="async" alt="The Agents panel: Claude Code and Codex ready on this computer, and Add key buttons for Anthropic, OpenAI, Google Gemini and OpenRouter."></div>
+        </article>
+
+        <article class="card span-5 reveal">
+          <p class="card-label">Your rules, always</p>
+          <ul class="checks">
+            <li>Keys are never sent to our servers.</li>
+            <li>No plain-text key next to your project. Each run gets it in a private temp folder that is deleted afterwards.</li>
+            <li>Anything that writes to a store shows what will happen and waits for you to confirm.</li>
+            <li>The agent reads your project, writes only in <code>release/</code>, and never sees key files or <code>.env</code>.</li>
+            <li>API keys are checked, encrypted on your computer and sent only to that provider.</li>
+          </ul>
+        </article>
+
+        <article class="card span-7 reveal">
+          <p class="card-label"><span class="agent-tag">Agent</span> &nbsp;app-content</p>
+          <h3 class="h3">Store questions, answered from your code.</h3>
+          <p>The agent reads your libraries, <code>Info.plist</code> and <code>AndroidManifest.xml</code>, answers age rating, App Privacy, Data safety and ads with the reason for each answer, and asks you only what the code cannot show.</p>
+          <div class="shot"><img src="app-questions.jpg" width="760" height="300" loading="lazy" decoding="async" alt="Store questions step with an Answer from my app button labelled Agent, above the questions that are not answered yet."></div>
+        </article>
+
+        <article class="card span-12 reveal">
+          <p class="card-label"><span class="agent-tag">Agent</span> &nbsp;release-notes</p>
+          <h3 class="h3">“What’s new” in every language.</h3>
+          <p>Written from your git history, translated for each store language, within each store’s character limit. The floating <b>Agents</b> button is on every screen: a green dot when an agent is ready, and setup right there.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshot maker -->
+  <section class="section band" id="screenshots">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">Screenshot maker · no AI needed</p>
+        <h2 class="h2">Store screenshots that pass on the first try.</h2>
+        <p class="sub">Drop in plain captures of your app, write a short headline for each, pick a look. Studio renders every image at the exact size each store accepts, in every language.</p>
+      </header>
+      <div class="maker">
+        <div class="maker-main">
+          <figure class="window reveal">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Screenshots</span></div>
+            <img src="app-screenshots.jpg" width="1280" height="840" loading="lazy" decoding="async" alt="Screenshot maker: app screens with headlines, a Look panel with layouts, color presets and fonts, and a Save to App Store panel.">
+          </figure>
+          <ul class="checks reveal" style="margin-top:28px">
+            <li>Title on top, title below, or no title. Six color presets or your own, three fonts, text size.</li>
+            <li>A headline per screen and per language. Japanese, Korean and Chinese wrap correctly.</li>
+            <li>PNG without transparency, as Apple and Google require.</li>
+            <li>The same files the free CLI uploads, so <code>appship doctor</code> and the CLI agree.</li>
+            <li><span class="agent-tag">Agent</span> Write and translate the headlines, or capture the screens from the iOS Simulator.</li>
+          </ul>
+        </div>
+        <div class="maker-side">
+          <div class="samples reveal">
+            <figure>
+              <img src="shot-ja.jpg" width="414" height="900" loading="lazy" decoding="async" alt="An exported iPhone screenshot with the Japanese headline 旅の計画を数秒で on a purple gradient.">
+              <figcaption>ja · 1320 × 2868</figcaption>
+            </figure>
+            <figure>
+              <img src="feature-graphic.jpg" width="1024" height="500" loading="lazy" decoding="async" alt="An exported Google Play feature graphic with the app name TripMate and the tagline Plan your trips in seconds.">
+              <figcaption>Play feature graphic · 1024 × 500</figcaption>
+            </figure>
+          </div>
+          <div class="panel reveal">
+            <h3>Exact store sizes</h3>
+            <table class="sizes">
+              <tbody>
+                <tr><th scope="row">iPhone 6.9″</th><td>1320 × 2868</td></tr>
+                <tr><th scope="row">iPad 13″<small>if your app runs on iPad</small></th><td>2064 × 2752</td></tr>
+                <tr><th scope="row">Android phone</th><td>1080 × 1920</td></tr>
+                <tr><th scope="row">Play feature graphic</th><td>1024 × 500</td></tr>
+                <tr><th scope="row">Play icon</th><td>512 × 512</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote reveal">Sample images from a demo project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Preview video -->
+  <section class="section" id="video">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">App Preview video</p>
+        <h2 class="h2">A store video, at the size Apple accepts.</h2>
+        <p class="sub">An App Preview plays muted at the top of your App Store page. Studio checks it against the store rules before you publish, and sends it with your store page.</p>
+      </header>
+      <div class="video-grid">
+        <article class="card reveal">
+          <p class="card-label">Make it</p>
+          <ul class="checks">
+            <li><span class="agent-tag">Agent</span> Plans 3–5 shots with you, records your app in the iOS Simulator or on Android while you tap through, adds captions in every language and edits it to 15–30 seconds.</li>
+            <li>Or add a video you already have. Studio names it for the right device and tells you in plain words if the length or size is wrong.</li>
+            <li>Play it back and scrub through it in Studio before it goes anywhere.</li>
+            <li>Google Play takes a YouTube link instead of a file: paste it once per language.</li>
+            <li>Same folder and checks as the free CLI (<code>release/ios/previews</code>, <code>appship doctor</code>); the agent uses the open-source <code>store-video</code> skill.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <p class="card-label">App Store rules, checked</p>
+          <div class="timeline" aria-hidden="true">
+            <div class="timeline-bar"><span class="ok"></span><span class="poster"></span></div>
+            <div class="timeline-scale"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span><span>40 s</span></div>
+            <div class="timeline-legend"><span>Accepted length: 15–30 s</span><span class="p">Poster frame at 5 s</span></div>
+          </div>
+          <table class="sizes">
+            <tbody>
+              <tr><th scope="row">iPhone 6.9″</th><td>886 × 1920</td></tr>
+              <tr><th scope="row">iPad 13″</th><td>1200 × 1600</td></tr>
+              <tr><th scope="row">Length</th><td>15–30 s</td></tr>
+              <tr><th scope="row">Per device and language</th><td>up to 3</td></tr>
+              <tr><th scope="row">File size</th><td>≤ 500 MB</td></tr>
+            </tbody>
+          </table>
+          <p class="footnote">Uploading previews needs fastlane 2.234.0 or newer. Studio tells you if yours is older.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming soon -->
+  <section class="section section-tint" id="soon">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker">Coming soon</p>
+        <h2 class="h2">Next on the list.</h2>
+        <p class="sub">Planned, not shipped yet. Open-source parts land in the free CLI first.</p>
+      </header>
+      <div class="soon">
+        <article class="card reveal"><span><span class="pill pill-soon">Coming soon</span></span><h3 class="h3">ASO check from a store link</h3><p>Paste a public App Store or Google Play link, no keys needed. Studio reads the page and scores the title, subtitle, keywords, screenshots and ratings, with what to fix first.</p></article>
+        <article class="card reveal"><span><span class="pill pill-soon">Coming soon</span></span><h3 class="h3">MCP server for coding agents</h3><p>Let Claude Code, Codex or any MCP client check and release your app through appship, with a confirmation before anything is sent to a store.</p></article>
+        <article class="card reveal"><span><span class="pill pill-soon">Coming soon</span></span><h3 class="h3">Windows and the web</h3><p>A signed Windows app, and a web dashboard where uploaded keys live only for your session and are never stored by the browser.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <header class="head center reveal">
+        <p class="kicker">Pricing</p>
+        <h2 class="h2">Free to ship your first app.</h2>
+        <p class="sub">Prices are coming soon. The free plan has all six steps, so you can see your app reach the store before you pay.</p>
+      </header>
+      <div class="plans">
+        <article class="card plan reveal">
+          <h3 class="h3">Free</h3>
+          <p class="price">$0</p>
+          <p class="for">For your first app</p>
+          <ul class="checks">
+            <li>1 app</li>
+            <li>All six steps, including publish</li>
+            <li>Screenshot maker and preview video checks</li>
+            <li>Store keys: ask each time or saved</li>
+          </ul>
+        </article>
+        <article class="card plan plan-pro reveal">
+          <h3 class="h3">Pro</h3>
+          <p class="price tbd">Price coming soon</p>
+          <p class="for">For indie developers and studios</p>
+          <ul class="checks">
+            <li>Unlimited apps</li>
+            <li>Agents: store answers, release notes, screenshots</li>
+            <li>Device frames and premium screenshot templates <span class="pill pill-soon">Planned</span></li>
+            <li>Review inbox and review status alerts <span class="pill pill-soon">Planned</span></li>
+            <li>Hosted AI, no agent or key to set up <span class="pill pill-soon">Planned</span></li>
+          </ul>
+        </article>
+        <article class="card plan reveal">
+          <h3 class="h3">Team</h3>
+          <p class="price tbd">Price coming soon</p>
+          <p class="for">For teams that release together</p>
+          <ul class="checks">
+            <li>Everything in Pro</li>
+            <li>Several members, approve before submit <span class="pill pill-soon">Planned</span></li>
+            <li>Web dashboard <span class="pill pill-soon">Planned</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="free-cli reveal">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="2" y="14.3" width="28" height="3.4" fill="currentColor"/></svg>
+        <p><b>The CLI stays free forever.</b> Everything Studio sends to the stores goes through <a href="https://github.com/ketchstudio/appship-ai">appship-ai</a>, MIT-licensed. No CLI feature will ever be locked behind Studio. <a href="../">Use the CLI →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-tint" id="faq">
+    <div class="wrap">
+      <header class="head center reveal">
+        <p class="kicker">FAQ</p>
+        <h2 class="h2">Questions.</h2>
+      </header>
+      <div class="faq">
+        <details class="reveal">
+          <summary>Is my store key safe?</summary>
+          <p>Your App Store Connect and Google Play keys stay on your computer and are never sent to our servers. With “Ask each time”, nothing secret is stored at all: Studio reads the file when it needs it and forgets it after 15 minutes or when you quit. With “Saved on this computer”, the key is encrypted by macOS Keychain or Windows DPAPI. Agents never get access to key files.</p>
+        </details>
+        <details class="reveal">
+          <summary>Do I need AI?</summary>
+          <p>No. All six steps, the checks and the screenshot maker work without AI. Buttons labelled <span class="agent-tag">Agent</span> need one: Claude Code or Codex on your computer, or your own API key from Anthropic, OpenAI, Google Gemini or OpenRouter. You pay the provider directly for what you use.</p>
+        </details>
+        <details class="reveal">
+          <summary>What is the difference from the free CLI?</summary>
+          <p>The CLI is for people who like the terminal and config files, and for CI. Studio is the same engine with forms, plain-language checks, a key vault, the screenshot maker and built-in agents. Studio writes the same <code>release/</code> folder, so you can switch between them at any time.</p>
+        </details>
+        <details class="reveal">
+          <summary>What do I need on my Mac?</summary>
+          <p>macOS 11 or later. Studio installs the store upload tool (fastlane) for you. To build an iPhone app you need Xcode from the Mac App Store; to build an Android app here you need Java (JDK 17). Agents are optional: an app such as Claude Code or Codex, or an API key from Anthropic, OpenAI, Google Gemini or OpenRouter.</p>
+        </details>
+        <details class="reveal">
+          <summary>Does it run on Windows?</summary>
+          <p>A Windows version is coming. Android releases will work there; iOS builds need a Mac, because Apple’s build tools only run on macOS.</p>
+        </details>
+        <details class="reveal">
+          <summary>Which frameworks does it support?</summary>
+          <p>The same as the CLI: Flutter, React Native, native iOS (Xcode) and native Android (Gradle) projects.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can I make an App Preview video without editing skills?</summary>
+          <p>Yes. The <span class="agent-tag">Agent</span> plans the shots with you, records while you tap through your app and does the editing. If you already have a video, add it and Studio checks the length and size and names it for the right device.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing section-tint">
+    <div class="wrap">
+      <div class="closing-card reveal">
+        <h2>Ship without the terminal.</h2>
+        <p>AppShip Studio is in early access for macOS. Until it opens, the free CLI does everything Studio does from the terminal.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="https://github.com/ketchstudio/appship-ai">appship-ai on GitHub →</a>
+          <a class="btn btn-glass" href="../docs.html">Integration guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>AppShip Studio is built on appship-ai (MIT). Powered by Ketchsoft.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../">appship CLI</a>
+      <a href="../docs.html">Integration guide</a>
+      <a href="../blog/">Blog</a>
+      <a href="../blog/feed.xml">RSS</a>
+      <a href="../license.html">License</a>
+      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(() => {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+})();
+</script>
+</body>
+</html>

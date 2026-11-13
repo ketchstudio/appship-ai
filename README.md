@@ -226,12 +226,13 @@ Run `appship <command> --help` for all options.
 
 ## AI agent skills (Claude Code, Codex, Antigravity)
 
-appship ships three skills, plain `SKILL.md` instruction files that an AI coding agent follows. appship never calls an AI itself: open your agent at the project root, signed in with your own account, and ask. Each skill only writes files under `release/`, runs `appship doctor`, and hands back to you; none of them pushes to a store.
+appship ships four skills, plain `SKILL.md` instruction files that an AI coding agent follows. appship never calls an AI itself: open your agent at the project root, signed in with your own account, and ask. Each skill only writes files under `release/`, runs `appship doctor`, and hands back to you; none of them pushes to a store.
 
 | Skill | Ask the agent | What it does |
 |---|---|---|
 | `release-notes` | "write the release notes" | Notes from `git log` in every locale, within the store limits |
 | `store-screenshots` | "make the store screenshots" | Captures screens from the iOS Simulator or an Android emulator, adds a translated headline per language, renders exact store sizes (iPhone 6.9", iPad 13", Play 1080x1920), plus the Play icon and feature graphic |
+| `store-video` | "make the App Store preview video" | Records the app from the Simulator or an emulator, adds translated captions, edits with ffmpeg to an App Preview of 15–30 s at the exact size (iPhone 886x1920, iPad 1200x1600); `appship metadata` uploads it (fastlane 2.234.0+). For Play it prepares the file for YouTube and writes the link to `video.txt` |
 | `app-content` | "fill in the store questionnaire" | Fills `questionnaire.yml` (age rating, App Privacy, export compliance, Data safety, content rating, target audience, ads) from your dependencies, permissions and code, asks what code cannot show, keeps both stores consistent |
 
 The same files work in each agent; only the folder and the way to call them differ:

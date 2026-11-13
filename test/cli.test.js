@@ -19,7 +19,7 @@ test('init → credentials → doctor → dry-run release on a Flutter project',
   assert.match(fs.readFileSync(path.join(root, '.gitignore'), 'utf8'), /release\/keys\/\*/);
   assert.ok(fs.existsSync(path.join(root, 'release/ios/metadata/en-US/description.txt')));
   assert.ok(fs.existsSync(path.join(root, 'release/android/metadata/en-US/title.txt')));
-  for (const skill of ['release-notes', 'store-screenshots', 'app-content']) {
+  for (const skill of ['release-notes', 'store-screenshots', 'store-video', 'app-content']) {
     assert.match(fs.readFileSync(path.join(root, `.claude/skills/${skill}/SKILL.md`), 'utf8'), new RegExp(`^---\\nname: ${skill}\\n`));
   }
 
@@ -236,4 +236,57 @@ test('init --agents picks the skill folders', () => {
   assert.equal(appship(['init', '--yes', '--name', 'Demo', '--agents', 'none'], { cwd: root, env }).code, 0);
   assert.ok(!fs.existsSync(path.join(root, '.claude')));
   assert.ok(!fs.existsSync(path.join(root, '.agents')));
+});
+
+test('APPSHIP_JSON=1 prints one JSON event per line, including fatal errors', () => {
+  const { root } = fakeFlutterProject();
+  const env = { APPSHIP_HOME: tmpDir(), APPSHIP_JSON: '1' };
+  let r = appship(['init', '--yes', '--name', 'Word Bank'], { cwd: root, env });
+  assert.equal(r.code, 0, r.out);
+  r = appship(['doctor', '--skip-artifacts'], { cwd: root, env });
+  const events = r.out.trim().split('\n').filter((l) => l.startsWith('{')).map((l) => JSON.parse(l));
+  assert.ok(events.length > 5, r.out);
+  for (const e of events) assert.ok(['step', 'ok', 'warn', 'fail', 'hint', 'info', 'dim', 'error'].includes(e.type), JSON.stringify(e));
+  assert.ok(events.some((e) => e.type === 'fail' && /TODO/.test(e.msg)));
+
+  r = appship(['init', '--yes'], { cwd: root, env });
+  assert.notEqual(r.code, 0);
+  const last = JSON.parse(r.out.trim().split('\n').at(-1));
+  assert.equal(last.type, 'error');
+  assert.equal(last.exitCode, r.code);
+});
+
+test('metadata push sends App Preview videos only when the folder has some, and --no-previews skips them', () => {
+  const { root, write } = fakeFlutterProject();
+  const env = { APPSHIP_HOME: tmpDir(), APPSHIP_ASC_KEY: FAKE_P8, APPSHIP_ASC_KEY_ID: 'ABC123', APPSHIP_ASC_ISSUER_ID: 'issuer' };
+  appship(['init', '--yes', '--platforms', 'ios'], { cwd: root, env });
+  let r = appship(['metadata', '--ios', '--dry-run', '--force', '--yes'], { cwd: root, env });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /"previews_path": null/);
+
+  // 20 s, 886×1920: a valid iPhone 6.9" preview as far as the container headers go
+  const box = (type, ...parts) => {
+    const body = Buffer.concat(parts);
+    const b = Buffer.alloc(8);
+    b.writeUInt32BE(body.length + 8);
+    b.write(type, 4, 'latin1');
+    return Buffer.concat([b, body]);
+  };
+  const mvhd = Buffer.alloc(100);
+  mvhd.writeUInt32BE(600, 12);
+  mvhd.writeUInt32BE(12000, 16);
+  const tkhd = Buffer.alloc(84);
+  tkhd.writeUInt32BE(886 * 65536, 76);
+  tkhd.writeUInt32BE(1920 * 65536, 80);
+  write('release/ios/previews/en-US/01_IPHONE_67.mp4', Buffer.concat([box('ftyp', Buffer.from('isom')), box('moov', box('mvhd', mvhd), box('trak', box('tkhd', tkhd)))]));
+  r = appship(['metadata', '--ios', '--dry-run', '--force', '--yes'], { cwd: root, env });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /"previews_path": ".*release\/ios\/previews"/);
+  r = appship(['metadata', '--ios', '--dry-run', '--force', '--yes', '--no-previews'], { cwd: root, env });
+  assert.match(r.out, /"previews_path": null/);
+
+  // a broken video is reported before anything is pushed
+  write('release/ios/previews/en-US/promo.mp4', 'x');
+  r = appship(['doctor', '--skip-artifacts', '--ios'], { cwd: root, env });
+  assert.match(r.out, /promo.mp4: the file name must say which device it is for/);
 });

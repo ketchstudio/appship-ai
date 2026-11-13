@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="generator" content="appship-blog">
+  <title>Release a Flutter or React Native app to both stores from one config file · appship blog</title>
+  <meta name="description" content="A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.">
+  <link rel="canonical" href="https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#5b4bf5">
+  <link rel="alternate" type="application/rss+xml" title="appship blog" href="https://appship.ketchsoft.com/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="appship">
+  <meta property="og:title" content="Release a Flutter or React Native app to both stores from one config file · appship blog">
+  <meta property="og:description" content="A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.">
+  <meta property="og:url" content="https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="og:image:alt" content="Release a Flutter or React Native app to both stores from one config file · appship blog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Release a Flutter or React Native app to both stores from one config file · appship blog">
+  <meta name="twitter:description" content="A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.">
+  <meta name="twitter:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="article:published_time" content="2026-11-12">
+  <meta property="article:modified_time" content="2026-11-12">
+  <meta property="article:tag" content="fastlane">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="React Native">
+  <meta property="article:tag" content="CI">
+  <meta property="article:tag" content="release">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"appship","item":"https://appship.ketchsoft.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://appship.ketchsoft.com/blog/"},{"@type":"ListItem","position":3,"name":"Release a Flutter or React Native app to both stores from one config file","item":"https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Release a Flutter or React Native app to both stores from one config file","description":"A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.","datePublished":"2026-11-12","dateModified":"2026-11-12","url":"https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/","mainEntityOfPage":"https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/","inLanguage":"en","image":"https://appship.ketchsoft.com/og.png","keywords":"fastlane, Flutter, React Native, CI, release","author":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"publisher":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"isPartOf":{"@type":"Blog","name":"appship blog","url":"https://appship.ketchsoft.com/blog/"}}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%235b4bf5' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%235b4bf5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../studio/studio.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../blog/"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="2" y="14.3" width="28" height="3.4" fill="currentColor"/></svg></span>appship blog</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../../">CLI (free)</a>
+      <a href="../../studio/">Studio</a>
+      <a href="../../docs.html">Docs</a>
+      <a href="../../blog/">Blog</a>
+    </nav>
+    <a class="btn btn-soft btn-sm nav-cta rss-link" href="../../blog/feed.xml"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="15" r="2" fill="currentColor"/><path d="M3 9a8 8 0 018 8M3 3a14 14 0 0114 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>RSS</a>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Blog</a><span aria-hidden="true">/</span></nav>
+  <header class="post-head">
+    <h1>Release a Flutter or React Native app to both stores from one config file</h1>
+    <p class="post-lede">A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.</p>
+    <p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 2 min read</p>
+    <ul class="tags"><li>fastlane</li><li>Flutter</li><li>React Native</li><li>CI</li><li>release</li></ul>
+  </header>
+  
+  <div class="post-grid">
+    <div class="post-side"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#install">Install</a></li><li><a href="#1-add-your-store-keys-once">1. Add your store keys once</a></li><li><a href="#2-set-up-the-project">2. Set up the project</a></li><li><a href="#3-fill-in-the-listing-and-answers">3. Fill in the listing and answers</a></li><li><a href="#4-check-everything">4. Check everything</a></li><li><a href="#5-release">5. Release</a></li><li><a href="#in-ci">In CI</a></li><li><a href="#prefer-a-window-to-a-terminal">Prefer a window to a terminal?</a></li></ol></nav></div>
+    <div class="prose">
+<p>Shipping a mobile app is more than uploading a binary. There is the store listing in every language, screenshots, the age rating, privacy labels, export compliance, review contacts, test tracks and staged rollouts, across two consoles. fastlane can do most of it, but every project ends up with its own copy-pasted Fastfile.</p>
+<p><a href="https://github.com/ketchstudio/appship-ai" rel="noopener">appship</a> is a small, MIT-licensed CLI that wraps fastlane so each project only keeps a <code>release/</code> folder: config, listing text and questionnaire answers. There is no Fastfile in your repo.</p>
+<h2 id="install"><a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
+<p>You need Node.js 22+, fastlane and, for iOS, a Mac.</p>
+<pre><code class="language-sh">brew install fastlane
+npm i -g appship-ai</code></pre>
+<h2 id="1-add-your-store-keys-once"><a class="anchor" href="#1-add-your-store-keys-once" aria-hidden="true" tabindex="-1">#</a>1. Add your store keys once</h2>
+<p>appship uses an App Store Connect API key (<code>.p8</code>) and a Google Play service account JSON. Save them once per developer account under a profile name:</p>
+<pre><code class="language-sh">appship credentials add my-company</code></pre>
+<p>Keys stay in <code>~/.appship</code> or a gitignored <code>release/keys/</code>. For CI, use environment variables. <code>appship doctor</code> also warns you if a key ends up committed to git.</p>
+<h2 id="2-set-up-the-project"><a class="anchor" href="#2-set-up-the-project" aria-hidden="true" tabindex="-1">#</a>2. Set up the project</h2>
+<pre><code class="language-sh">cd my-app
+appship init</code></pre>
+<p><code>init</code> detects the framework (Flutter, React Native, Cocos Creator or native), the bundle ID and package name, and writes <code>release/release.yml</code>, the store listing files and <code>release/questionnaire.yml</code>. Add languages with <code>--locales es,ja</code> or <code>--locales preset</code>.</p>
+<h2 id="3-fill-in-the-listing-and-answers"><a class="anchor" href="#3-fill-in-the-listing-and-answers" aria-hidden="true" tabindex="-1">#</a>3. Fill in the listing and answers</h2>
+<p>The listing is plain text files per language under <code>release/ios/metadata/</code> and <code>release/android/metadata/</code>. The questionnaire covers age rating, App Privacy, Data safety, ads and the reviewer contact. appship sends what the store APIs allow and writes a <code>CHECKLIST.md</code> with ready-to-copy answers for the rest.</p>
+<p>If you use Claude Code or Codex, the <code>app-content</code> skill reads your code and libraries to fill in the questionnaire with a reason for each answer, and <code>store-screenshots</code> makes the store images.</p>
+<h2 id="4-check-everything"><a class="anchor" href="#4-check-everything" aria-hidden="true" tabindex="-1">#</a>4. Check everything</h2>
+<pre><code class="language-sh">appship doctor</code></pre>
+<p><code>doctor</code> catches what the stores would reject: character limits, placeholder text, image sizes, App Preview video rules, missing answers, malformed or missing keys.</p>
+<h2 id="5-release"><a class="anchor" href="#5-release" aria-hidden="true" tabindex="-1">#</a>5. Release</h2>
+<pre><code class="language-sh">appship first-release     # the first time an app goes to the stores
+appship upload --build    # build, then TestFlight / a Google Play track
+appship metadata          # push listing, screenshots and previews
+appship submit            # iOS: App Review · Android: promote to production
+appship status            # where each store is at</code></pre>
+<p>Everything that writes to a store shows what will happen and asks for confirmation (<code>--yes</code> for CI, <code>--dry-run</code> to preview). Staged rollouts work as you would expect:</p>
+<pre><code class="language-sh">appship submit --android --from alpha --rollout 10%
+appship promote --from production --to production --rollout 50%</code></pre>
+<h2 id="in-ci"><a class="anchor" href="#in-ci" aria-hidden="true" tabindex="-1">#</a>In CI</h2>
+<p>Because the whole release lives in <code>release/</code> and a few commands, CI is a short job: install fastlane and appship, provide the keys as environment variables, run <code>appship doctor</code> and <code>appship upload --build --yes</code>. See the <a href="/docs.html">integration guide</a> for a complete GitHub Actions example.</p>
+<h2 id="prefer-a-window-to-a-terminal"><a class="anchor" href="#prefer-a-window-to-a-terminal" aria-hidden="true" tabindex="-1">#</a>Prefer a window to a terminal?</h2>
+<p><strong>AppShip Studio</strong> is a desktop app built on the same engine: six guided steps, a red dot for what is left, a screenshot maker, store keys that never leave your computer. It writes the same <code>release/</code> folder, so you can switch between Studio and the CLI at any time.</p>
+    </div>
+  </div>
+  <aside class="post-cta"><p class="kicker">appship CLI · free, MIT</p><h2>Release both stores from one config file.</h2><p>Store listing, screenshots, questionnaires, builds and review from your terminal or CI.</p><pre><code>npm i -g appship-ai
+appship init</code></pre><a class="btn btn-primary" href="../../">Get started</a></aside>
+  <section class="more"><h2>More from the blog</h2><div class="post-list"><a class="post-card" href="../app-store-app-preview-video-rules/"><p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 2 min read</p><h3>App Preview videos: length, size and how to upload them with fastlane</h3><p>The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.</p><ul class="tags"><li>App Preview</li><li>video</li><li>App Store</li><li>fastlane</li></ul></a><a class="post-card" href="../app-store-google-play-screenshot-sizes/"><p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 3 min read</p><h3>App Store and Google Play screenshot sizes: the exact pixels that pass</h3><p>The screenshot, feature graphic and icon sizes Apple and Google accept, which ones you actually need, and the mistakes that get uploads rejected.</p><ul class="tags"><li>screenshots</li><li>App Store</li><li>Google Play</li><li>ASO</li></ul></a></div></section>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>appship is MIT-licensed. Powered by Ketchsoft.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../">appship CLI</a>
+      <a href="../../studio/">AppShip Studio</a>
+      <a href="../../blog/feed.xml">RSS feed</a>
+      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

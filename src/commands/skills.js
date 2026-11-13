@@ -7,6 +7,7 @@ import { AGENTS, agentDirs, bundledSkills, detectAgents, installSkills, parseAge
 export const SKILL_USAGE = {
   'release-notes': 'write the release notes for this version',
   'store-screenshots': 'make the store screenshots',
+  'store-video': 'make the App Store preview video',
   'app-content': 'fill in the store questionnaire (age rating, App Privacy, Data safety)',
 };
 

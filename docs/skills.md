@@ -18,6 +18,7 @@ Skill **chỉ ghi file** trong `release/`, chạy `appship doctor` để tự ki
 |---|---|---|
 | `release-notes` | "viết release notes cho bản này" | `release_notes.txt` (iOS), `changelogs/default.txt` (Android) |
 | `store-screenshots` | "làm screenshots cho store" | `release/ios/screenshots/<locale>/`, `release/android/metadata/<locale>/images/` |
+| `store-video` | "làm video App Preview" | `release/ios/previews/<locale>/`, `release/android/metadata/<locale>/video.txt` |
 | `app-content` | "điền questionnaire cho store" | `release/questionnaire.yml`, `release/CHECKLIST.md` |
 
 ## Cài đặt và cập nhật: `appship skills`
@@ -98,6 +99,22 @@ Yêu cầu: macOS (dùng `sips`), Xcode cho iOS Simulator, Android SDK (`adb`) c
 Lưu ý: `appship metadata` thay **toàn bộ** screenshot trên App Store Connect của mọi locale được đẩy (`overwrite_screenshots: true`). Chỉ muốn đẩy chữ thì dùng `appship metadata --no-screenshots`.
 
 Kích thước và luật ảnh mà `doctor` kiểm tra: xem [configuration.md](configuration.md) (phần Screenshots iOS và Metadata Android).
+
+## `store-video`
+
+Làm video **App Preview** cho App Store (và chuẩn bị link video cho Google Play). Agent sẽ:
+
+1. Đọc `release.yml`, các locale iOS, xem app có chạy trên iPad không, kiểm tra `ffmpeg`, `ffprobe` và `fastlane --version` (cần 2.234.0 trở lên để upload video).
+2. Đề xuất kịch bản 3–5 cảnh, mỗi cảnh 4–7 giây, tổng 15–30 giây, kèm tiêu đề ngắn cho từng cảnh (dùng lại tiêu đề screenshot nếu hợp).
+3. Quay màn hình thô vào `release/video-src/raw/`: iOS Simulator (`xcrun simctl io booted recordVideo --codec=h264`, dừng bằng `kill -INT`) hoặc Android (`adb shell screenrecord`). Agent không tự bấm qua app được nên sẽ nhờ bạn thao tác từng cảnh.
+4. Dịch tiêu đề sang mọi locale (`release/video-src/captions.yml`), render ảnh tiêu đề trong suốt bằng Chrome headless.
+5. Dựng video bằng `ffmpeg`: cắt, đặt màn hình vào khung, chồng tiêu đề, nối các cảnh, thêm track âm thanh stereo AAC (im lặng nếu không có nhạc). Kích thước: iPhone 6.9" `IPHONE_67` 886×1920, iPad 13" `IPAD_PRO_3GEN_129` 1200×1600.
+6. Kiểm tra bằng `ffprobe`, xuất khung hình ở giây thứ 5 (ảnh poster mà deliver dùng) để bạn xem, rồi chạy `appship doctor`.
+7. Google Play chỉ nhận link YouTube: agent đưa file để bạn tự upload YouTube, rồi ghi link vào `video.txt`.
+
+Tên file phải chứa loại thiết bị, ví dụ `release/ios/previews/en-US/01_IPHONE_67.mp4`. Luật mà `doctor` kiểm tra: xem "App Preview" trong [configuration.md](configuration.md).
+
+Yêu cầu: macOS, Xcode (Simulator), `ffmpeg` (`brew install ffmpeg`), Google Chrome, fastlane 2.234.0+ để upload.
 
 ## `app-content`
 

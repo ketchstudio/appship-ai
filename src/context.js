@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AppshipError } from './log.js';
 import { checkCredentialFiles, resolveCredentials } from './credentials.js';
+import { hasPreviews } from './video.js';
 import { iosAgeRating, iosPrivacyDetails, iosReviewInformation, iosSubmissionInformation } from './questionnaire.js';
 
 function writeJson(project, name, data) {
@@ -42,6 +43,8 @@ export function iosContext(project, extra = {}) {
       metadata_path: project.resolve(ios.metadata_path),
       screenshots_path: project.resolve(ios.screenshots_path),
       upload_screenshots: extra.screenshots ?? ios.upload_screenshots,
+      // App Preview videos: only for `metadata` / `first-release`, and only when the folder has videos.
+      previews_path: extra.previews && ios.upload_previews !== false && hasPreviews(project.resolve(ios.previews_path)) ? project.resolve(ios.previews_path) : null,
       skip_metadata: extra.skipMetadata ?? false,
       age_rating_path: Object.keys(ageRating).length ? writeJson(project, 'age_rating.json', ageRating) : null,
       privacy_path: q.privacy ? writeJson(project, 'app_privacy_details.json', iosPrivacyDetails(q)) : null,

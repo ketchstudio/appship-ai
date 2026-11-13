@@ -55,6 +55,16 @@ def deliver_base
   }
 end
 
+# App Preview videos (release/ios/previews/<locale>/NN_IPHONE_67.mp4). Options exist since fastlane 2.234.0.
+def preview_options
+  return {} if blank?(ios_ctx['previews_path'])
+  if Gem::Version.new(Fastlane::VERSION) < Gem::Version.new('2.234.0')
+    UI.user_error!("App Preview videos need fastlane 2.234.0 or newer (you have #{Fastlane::VERSION}). " \
+                   'Update fastlane, or run again with --no-previews.')
+  end
+  { app_previews_path: ios_ctx['previews_path'], overwrite_preview_videos: true }
+end
+
 platform :ios do
   desc 'Create the app record in App Store Connect (and the App ID in the Developer Portal)'
   lane :create_app do
@@ -109,7 +119,7 @@ platform :ios do
         skip_screenshots: ios_ctx['upload_screenshots'] != true,
         overwrite_screenshots: true,
         submit_for_review: false
-      ).compact
+      ).merge(preview_options).compact
     )
   end
 

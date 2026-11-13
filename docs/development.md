@@ -18,7 +18,7 @@ src/fastlane.js         chạy fastlane trong release/.appship/fastlane-run
 src/commands/*.js       từng lệnh (signing.js: `appship signing import|export-options`; skills.js: `appship skills list|add`)
 fastlane/Fastfile       lane dùng chung; chỉ đọc context JSON, không tự parse YAML
 templates/              release.yml, questionnaire.yml cho init
-skills/                 skill đi kèm cho AI agent (release-notes, store-screenshots, app-content); init và `appship skills add` copy vào .claude/skills/ (Claude Code) hoặc .agents/skills/ (Codex, Antigravity) của dự án (xem skills.md)
+skills/                 skill đi kèm cho AI agent (release-notes, store-screenshots, store-video, app-content); init và `appship skills add` copy vào .claude/skills/ (Claude Code) hoặc .agents/skills/ (Codex, Antigravity) của dự án (xem skills.md)
 website/                trang giới thiệu tĩnh (HTML/CSS/JS, không cần build, không nằm trong gói npm)
 scripts/deploy-website.sh   đẩy website/ lên server
 deploy/nginx/           server block nginx của trang giới thiệu
@@ -27,6 +27,21 @@ deploy/nginx/           server block nginx của trang giới thiệu
 Luồng một lệnh: CLI đọc config, resolve key, validate, rồi ghi `context.json` với quyền 600. Tiếp theo nó copy `Fastfile` vào `release/.appship/fastlane-run/` và chạy `fastlane <platform> <lane>`. Chạy xong thì xoá `context.json`.
 
 Dự án không chứa Fastfile riêng, nên khi sửa `fastlane/Fastfile` trong repo này, mọi dự án nhận thay đổi ở lần chạy tiếp theo.
+
+## Output JSON (cho GUI, CI, AI agent)
+
+Đặt `APPSHIP_JSON=1` thì `log.*` in mỗi thông báo thành một dòng JSON trên stdout:
+
+```
+{"type":"step","msg":"Doctor"}
+{"type":"fail","msg":"en-US/description.txt still contains a TODO"}
+{"type":"error","message":"release/ already exists","exitCode":1}
+```
+
+- `type`: `step`, `ok`, `warn`, `fail`, `hint`, `info`, `dim`; `error` chỉ xuất hiện một lần, ở cuối, khi lệnh dừng vì lỗi.
+- Output của fastlane và `build_command` không bị bọc, nên dòng nào không parse được JSON thì coi là output thô.
+- Không có TTY nên các lệnh ghi lên store sẽ báo lỗi nếu thiếu `--yes`. Chương trình gọi phải tự hỏi người dùng (hoặc chạy `--dry-run` trước) rồi mới truyền `--yes`, đúng quyết định 6 trong `design.md`.
+- Code mới phải in qua `log.*`, không gọi `console.log` trực tiếp, để chế độ này luôn đúng.
 
 ## Chạy local
 
@@ -139,6 +154,8 @@ Script chỉ đồng bộ thư mục `/var/www/html/appship`, không đụng và
 - Sửa nội dung: sửa bản tiếng Anh trước, rồi sửa các bản dịch tương ứng. Các bản dịch phải giữ nguyên class, id, anchor `#...` và SVG; chỉ đổi chữ. Nhãn nút Copy của từng ngôn ngữ nằm trong `LABELS` ở `website/main.js`.
 - Thêm ngôn ngữ: thêm dòng vào `LANGS` trong `scripts/website-langs.mjs` (thư mục, mã `lang` HTML, mã `og:locale`, tên hiển thị, title trang chủ), thêm nhãn vào `LABELS`, `DL_LABELS` và `KOFI_LABELS` trong `main.js`, tạo `index.html`, `docs.html` và `license.html` trong thư mục mới (trong bản dịch: `../style.css`, `../main.js`, chép nguyên hai khối marker), rồi chạy `node scripts/website-langs.mjs` để cập nhật menu, `hreflang`, thẻ SEO và sitemap của mọi trang.
 - Footer của mọi trang có link GitHub và link Ko-fi (`https://github.com/ketchstudio/appship-ai`, mỗi trang đúng một link). Nếu đổi tên repo thì sửa ở 24 trang; kiểm tra bằng `grep -rc 'ketchstudio/appship-ai' website/`. Chỉ deploy website sau khi repo đã public, nếu không link sẽ 404.
+
+**Blog** (`/blog/`, chỉ tiếng Anh): mỗi bài là một file `blog/<slug>.md` (tên file là URL, chữ thường và gạch ngang) với front matter YAML: `title`, `description` (một câu, dùng cho SEO và RSS), `date` (YYYY-MM-DD); tuỳ chọn `updated`, `tags`, `image` (đường dẫn trong site, ví dụ `/studio/shot-ja.jpg`), `image_alt`, `product` (`cli` hoặc `studio`: khối kêu gọi cuối bài), `draft: true` (chưa đăng). Markdown chỉ hỗ trợ: `##`/`###` tiêu đề, đoạn văn, danh sách `-` và `1.`, khối code ```, `>` trích dẫn, bảng `|`, **đậm**, *nghiêng*, `code`, link và ảnh. Link nội bộ viết dạng `/studio/`. Chạy `npm run website` (= `scripts/website-blog.mjs` rồi `website-langs.mjs`) để sinh `website/blog/<slug>/index.html`, `website/blog/index.html`, `website/blog/feed.xml` và cập nhật sitemap; thư mục bài đã xoá được dọn (chỉ thư mục do script sinh). Đừng sửa tay các file sinh ra; CSS riêng của blog là `website/blog/blog.css` (dùng chung token và nav của `website/studio/studio.css`). Chỉ viết điều đã kiểm chứng (luật store kèm link nguồn của Apple/Google), không viết số liệu hay lời quảng cáo không có căn cứ.
 
 **Khi sửa config nginx:** server đang chạy nhiều site khác. Chỉ sửa file của appship, luôn chạy `nginx -t` trước và chỉ `systemctl reload nginx` khi test đạt.
 

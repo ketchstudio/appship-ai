@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>appship blog</title>
+    <link>https://appship.ketchsoft.com/blog/</link>
+    <description>Guides for releasing iOS and Android apps: App Store and Google Play rules, screenshots, preview videos, store questions, and news about appship and AppShip Studio.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 12 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <atom:link href="https://appship.ketchsoft.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>App Preview videos: length, size and how to upload them with fastlane</title>
+      <link>https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/</link>
+      <guid isPermaLink="true">https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
+      <description>The rules Apple checks on App Preview videos, the exact resolutions for iPhone and iPad, and how to upload previews with fastlane 2.234 or appship.</description>
+      <category>App Preview</category>
+      <category>video</category>
+      <category>App Store</category>
+      <category>fastlane</category>
+      <content:encoded><![CDATA[<p>An App Preview is the short video that autoplays, muted, at the top of your App Store page. It is also easy to get wrong: a video that breaks one rule is simply not uploaded, and some tools only print a warning.</p>
+<h2 id="the-rules">The rules</h2>
+<div class="table"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>Format</td><td><code>.mov</code>, <code>.m4v</code> or <code>.mp4</code>, H.264 is the safe choice</td></tr><tr><td>Length</td><td>15 to 30 seconds</td></tr><tr><td>File size</td><td>500 MB or less</td></tr><tr><td>Per device size and language</td><td>Up to 3 videos</td></tr><tr><td>iPhone 6.9″ (and 6.5″, 6.1″, 5.8″)</td><td>886 × 1920 portrait, or 1920 × 886</td></tr><tr><td>iPad 13″</td><td>1200 × 1600 portrait, or 1600 × 1200</td></tr><tr><td>Poster frame</td><td>The frame shown before playback. fastlane uses 5 seconds in by default</td></tr></tbody></table></div>
+<p>Add an audio track even if the video is silent: some encoders produce files without one, and a silent stereo AAC track avoids surprises.</p>
+<h2 id="what-to-show">What to show</h2>
+<p>Apple's guideline is short: show the app itself. Captions, transitions and music you own are fine. People holding phones, other platforms, prices, &quot;best&quot; or ranking claims and real personal data are not.</p>
+<p>Because the video starts muted, the first three seconds and the captions have to work without sound. A good structure is 3 to 5 shots of 4 to 7 seconds, best feature first, with one short caption each.</p>
+<h2 id="recording-and-editing">Recording and editing</h2>
+<p>On the iOS Simulator you can record a clean capture with:</p>
+<pre><code class="language-sh">xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100
+xcrun simctl io booted recordVideo --codec=h264 --force shot.mov</code></pre>
+<p>Stop the recording with Ctrl-C (not a hard kill, which leaves a broken file). Then fit the capture into 886 × 1920 with ffmpeg, add captions, join the shots and add a silent track:</p>
+<pre><code class="language-sh">ffmpeg -i shot.mov -vf &quot;scale=886:1920:force_original_aspect_ratio=decrease,pad=886:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p&quot; \
+  -c:v libx264 -crf 18 part.mp4</code></pre>
+<h2 id="uploading-with-fastlane">Uploading with fastlane</h2>
+<p>Since <strong>fastlane 2.234.0</strong>, <code>deliver</code> uploads App Previews. Put the videos in one folder per language and include the device type in the file name, because that is how deliver knows which slot a video belongs to:</p>
+<pre><code>previews/
+  en-US/01_IPHONE_67.mp4
+  ja/01_IPHONE_67.mp4
+  en-US/01_IPAD_PRO_3GEN_129.mp4</code></pre>
+<p>The relevant <code>deliver</code> options are <code>app_previews_path</code>, <code>overwrite_preview_videos</code> and <code>preview_frame_time_code</code> (default <code>00:00:05:00</code>). Note that a video that breaks the rules is skipped with only a warning, so check them yourself first.</p>
+<h2 id="uploading-with-appship">Uploading with appship</h2>
+<p>The free appship CLI wraps this for you. Put the videos in <code>release/ios/previews/&lt;language&gt;/</code> and run:</p>
+<pre><code class="language-sh">appship doctor --skip-artifacts   # length, size, resolution, file names, fastlane version
+appship metadata                  # uploads the listing, screenshots and previews, after confirmation
+appship metadata --no-previews    # the same, without videos</code></pre>
+<p><code>doctor</code> reports every rule above as an error before anything is sent, including a fastlane that is too old. The <code>store-video</code> skill lets Claude Code or Codex plan the shots with you, record the Simulator, add translated captions and edit the final video to the right size.</p>
+<p>If you prefer a desktop app, <strong>AppShip Studio</strong> has a Preview video tab: play and scrub your videos, add one you already have (it is named for the right device automatically), and see the problems in plain words.</p>
+<h2 id="google-play">Google Play</h2>
+<p>Play does not take video files. It takes one YouTube link per language, shown over your feature graphic. The video must be public or unlisted, embeddable, without ads and not age restricted. A landscape 16:9 version reads best there. With appship, write the link in <code>release/android/metadata/&lt;language&gt;/video.txt</code>.</p>
+<blockquote><p>Apple's <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/" rel="noopener">App preview specifications</a> are the final word on sizes and lengths.</p></blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>App Store and Google Play screenshot sizes: the exact pixels that pass</title>
+      <link>https://appship.ketchsoft.com/blog/app-store-google-play-screenshot-sizes/</link>
+      <guid isPermaLink="true">https://appship.ketchsoft.com/blog/app-store-google-play-screenshot-sizes/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
+      <description>The screenshot, feature graphic and icon sizes Apple and Google accept, which ones you actually need, and the mistakes that get uploads rejected.</description>
+      <category>screenshots</category>
+      <category>App Store</category>
+      <category>Google Play</category>
+      <category>ASO</category>
+      <content:encoded><![CDATA[<p>Store screenshots are the first thing people see on your store page, and the first thing that fails when you upload. Both stores check sizes and formats strictly, and the error messages rarely say which file is wrong. This is the short list of sizes that work, and the rules behind them.</p>
+<h2 id="the-sizes-to-make">The sizes to make</h2>
+<div class="table"><table><thead><tr><th>Store</th><th>Slot</th><th>Size (portrait)</th><th>Notes</th></tr></thead><tbody><tr><td>App Store</td><td>iPhone 6.9″</td><td>1320 × 2868</td><td>Scaled down by Apple for smaller iPhones</td></tr><tr><td>App Store</td><td>iPad 13″</td><td>2064 × 2752</td><td>Also accepted: 2048 × 2732. Needed only if your app runs on iPad</td></tr><tr><td>Google Play</td><td>Phone</td><td>1080 × 1920</td><td>Any size from 320 to 3840 px works if the long side is at most twice the short side</td></tr><tr><td>Google Play</td><td>Feature graphic</td><td>1024 × 500</td><td>Exact size, required to publish</td></tr><tr><td>Google Play</td><td>App icon</td><td>512 × 512</td><td>32-bit PNG, the only image here that may have transparency</td></tr></tbody></table></div>
+<p>Landscape works too: turn the iPhone and iPad sizes around (2868 × 1320, for example).</p>
+<h2 id="apple-one-set-is-enough">Apple: one set is enough</h2>
+<p>You do not need a screenshot for every iPhone. Upload the 6.9″ set and App Store Connect scales it down for the smaller iPhones. Add the 13″ iPad set only if your app runs on iPad; in Xcode that is when <code>TARGETED_DEVICE_FAMILY</code> includes <code>2</code>.</p>
+<ul><li>PNG or JPEG, <strong>no transparency</strong>. An alpha channel is the most common reason a PNG is refused.</li><li>Up to 10 screenshots per device size and language. Put your strongest screens first: the first ones are what people see in search results.</li><li>Show your real app. Text and backgrounds around the screen are fine; screens of features you don't have are not.</li></ul>
+<h2 id="google-flexible-with-a-few-hard-limits">Google: flexible, with a few hard limits</h2>
+<p>Play is looser on sizes but has its own rules:</p>
+<ul><li>JPEG or 24-bit PNG with <strong>no alpha</strong>, 320 to 3840 px per side, long side no more than twice the short side.</li><li>At least 2 screenshots to publish, up to 8 per device type. Google recommends at least 4 at 1080 px or more so your app can appear in screenshot-based recommendations.</li><li>The <strong>feature graphic</strong> (1024 × 500) is required. It also covers your promo video if you add one, so keep important text away from the center, where the play button sits.</li><li>The <strong>icon</strong> is 512 × 512, 32-bit PNG, at most 1 MB, with no badges like &quot;#1&quot; or &quot;Free&quot;.</li></ul>
+<h2 id="make-one-design-export-every-size">Make one design, export every size</h2>
+<p>The fastest way to stay inside the rules is to design each screenshot once (a short headline plus a real capture of your app) and render it at each size from the same source. That also makes translations simple: change the headline, keep the layout.</p>
+<p><img src="https://appship.ketchsoft.com/studio/shot-ja.jpg" alt="An exported iPhone screenshot with a Japanese headline on a purple gradient" loading="lazy" decoding="async"></p>
+<p>Two tools that do exactly this:</p>
+<ul><li><strong>AppShip Studio</strong> has a screenshot maker: drop in raw captures, write a headline per screen and per language, pick a look, and it writes every size as PNG without transparency. No AI needed.</li><li><strong>The free appship CLI</strong> includes a <code>store-screenshots</code> skill for Claude Code or Codex that captures and frames screenshots for you, and <code>appship doctor</code> checks every image before you upload.</li></ul>
+<h2 id="check-before-you-upload">Check before you upload</h2>
+<p>Whatever tool you use, check the files before the store does:</p>
+<pre><code class="language-sh">npm i -g appship-ai
+appship doctor --skip-artifacts</code></pre>
+<p><code>doctor</code> reports wrong sizes, transparency, missing languages and too many screenshots per slot, with the file name and what to change. Then <code>appship metadata</code> uploads the listing and screenshots together, after showing what will be replaced.</p>
+<blockquote><p>Store rules change from time to time. Apple's <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/" rel="noopener">screenshot specifications</a> and Google's <a href="https://support.google.com/googleplay/android-developer/answer/9866151" rel="noopener">preview assets guide</a> are the final word.</p></blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Introducing AppShip Studio: release iOS and Android apps without the terminal</title>
+      <link>https://appship.ketchsoft.com/blog/introducing-appship-studio/</link>
+      <guid isPermaLink="true">https://appship.ketchsoft.com/blog/introducing-appship-studio/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
+      <description>AppShip Studio is a desktop app that guides you from your project to the App Store and Google Play in six steps, built on the open-source appship CLI.</description>
+      <category>AppShip Studio</category>
+      <category>announcement</category>
+      <category>no-code</category>
+      <content:encoded><![CDATA[<p>appship started as a command-line tool: one config file, the store listing as plain files, and fastlane doing the uploads. It works well if you live in the terminal. Many people who build apps don't, and the hardest part of a release for them is not the build. It is the store forms.</p>
+<p>AppShip Studio is a desktop app for them. It is in early access for macOS.</p>
+<h2 id="six-steps-a-red-dot-until-each-is-done">Six steps, a red dot until each is done</h2>
+<p>Open your app's folder. Studio finds the bundle ID and package name and walks you through:</p>
+<ol><li><strong>App details</strong>: name, bundle ID and package name, read from your project.</li><li><strong>Store accounts</strong>: connect App Store Connect and Google Play once.</li><li><strong>Store listing</strong>: description, keywords and links for every language, with live character counts.</li><li><strong>Screenshots</strong>: make store-ready images, or add your own.</li><li><strong>Store questions</strong>: age rating, App Privacy, Data safety and the reviewer contact, as plain questions.</li><li><strong>Publish</strong>: send a test version, update the store page, submit for review, check the status.</li></ol>
+<p>A <strong>Check my app</strong> button runs the same checks as <code>appship doctor</code> and puts each problem, in plain words, on the step where you fix it.</p>
+<h2 id="your-store-keys-stay-on-your-computer">Your store keys stay on your computer</h2>
+<p>To upload for you, the stores need a key from your account. Studio never sends it to our servers. You choose, per store, between <strong>Ask each time</strong> (nothing secret is stored; Studio asks for the file when needed and forgets it after 15 minutes) and <strong>Saved on this computer</strong> (encrypted with the macOS Keychain).</p>
+<h2 id="works-without-ai-faster-with-an-agent">Works without AI, faster with an agent</h2>
+<p>Every step works by hand. A few jobs are quicker with an AI agent, and those buttons carry an <strong>Agent</strong> label:</p>
+<ul><li>Answer the store questions from your code.</li><li>Write &quot;What's new&quot; in every language from your git history.</li><li>Write and translate screenshot headlines, or capture screens from the Simulator.</li><li>Plan, record and edit an App Preview video.</li></ul>
+<p>Studio uses Claude Code or Codex if you have them, or your own API key from Anthropic, OpenAI, Google Gemini or OpenRouter. You pay the provider directly.</p>
+<h2 id="screenshots-and-preview-videos">Screenshots and preview videos</h2>
+<p>The screenshot maker turns plain captures into store images at the exact sizes each store accepts, with a headline per screen and per language, and no transparency. The Preview video tab checks App Preview videos against Apple's rules before you publish (see <a href="https://appship.ketchsoft.com/blog/app-store-app-preview-video-rules/">the rules</a>).</p>
+<h2 id="the-cli-stays-free">The CLI stays free</h2>
+<p>Everything Studio sends to the stores goes through <a href="https://github.com/ketchstudio/appship-ai" rel="noopener">appship-ai</a>, which stays MIT-licensed. No CLI feature will be locked behind Studio, and both write the same <code>release/</code> folder.</p>
+<p><a href="https://appship.ketchsoft.com/studio/">See AppShip Studio</a> for the full feature list and plans.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Release a Flutter or React Native app to both stores from one config file</title>
+      <link>https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/</link>
+      <guid isPermaLink="true">https://appship.ketchsoft.com/blog/release-ios-android-app-one-config/</guid>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
+      <description>A practical walkthrough for shipping iOS and Android from the terminal or CI with appship and fastlane: one release.yml, store listing as files, checks before every upload.</description>
+      <category>fastlane</category>
+      <category>Flutter</category>
+      <category>React Native</category>
+      <category>CI</category>
+      <category>release</category>
+      <content:encoded><![CDATA[<p>Shipping a mobile app is more than uploading a binary. There is the store listing in every language, screenshots, the age rating, privacy labels, export compliance, review contacts, test tracks and staged rollouts, across two consoles. fastlane can do most of it, but every project ends up with its own copy-pasted Fastfile.</p>
+<p><a href="https://github.com/ketchstudio/appship-ai" rel="noopener">appship</a> is a small, MIT-licensed CLI that wraps fastlane so each project only keeps a <code>release/</code> folder: config, listing text and questionnaire answers. There is no Fastfile in your repo.</p>
+<h2 id="install">Install</h2>
+<p>You need Node.js 22+, fastlane and, for iOS, a Mac.</p>
+<pre><code class="language-sh">brew install fastlane
+npm i -g appship-ai</code></pre>
+<h2 id="1-add-your-store-keys-once">1. Add your store keys once</h2>
+<p>appship uses an App Store Connect API key (<code>.p8</code>) and a Google Play service account JSON. Save them once per developer account under a profile name:</p>
+<pre><code class="language-sh">appship credentials add my-company</code></pre>
+<p>Keys stay in <code>~/.appship</code> or a gitignored <code>release/keys/</code>. For CI, use environment variables. <code>appship doctor</code> also warns you if a key ends up committed to git.</p>
+<h2 id="2-set-up-the-project">2. Set up the project</h2>
+<pre><code class="language-sh">cd my-app
+appship init</code></pre>
+<p><code>init</code> detects the framework (Flutter, React Native, Cocos Creator or native), the bundle ID and package name, and writes <code>release/release.yml</code>, the store listing files and <code>release/questionnaire.yml</code>. Add languages with <code>--locales es,ja</code> or <code>--locales preset</code>.</p>
+<h2 id="3-fill-in-the-listing-and-answers">3. Fill in the listing and answers</h2>
+<p>The listing is plain text files per language under <code>release/ios/metadata/</code> and <code>release/android/metadata/</code>. The questionnaire covers age rating, App Privacy, Data safety, ads and the reviewer contact. appship sends what the store APIs allow and writes a <code>CHECKLIST.md</code> with ready-to-copy answers for the rest.</p>
+<p>If you use Claude Code or Codex, the <code>app-content</code> skill reads your code and libraries to fill in the questionnaire with a reason for each answer, and <code>store-screenshots</code> makes the store images.</p>
+<h2 id="4-check-everything">4. Check everything</h2>
+<pre><code class="language-sh">appship doctor</code></pre>
+<p><code>doctor</code> catches what the stores would reject: character limits, placeholder text, image sizes, App Preview video rules, missing answers, malformed or missing keys.</p>
+<h2 id="5-release">5. Release</h2>
+<pre><code class="language-sh">appship first-release     # the first time an app goes to the stores
+appship upload --build    # build, then TestFlight / a Google Play track
+appship metadata          # push listing, screenshots and previews
+appship submit            # iOS: App Review · Android: promote to production
+appship status            # where each store is at</code></pre>
+<p>Everything that writes to a store shows what will happen and asks for confirmation (<code>--yes</code> for CI, <code>--dry-run</code> to preview). Staged rollouts work as you would expect:</p>
+<pre><code class="language-sh">appship submit --android --from alpha --rollout 10%
+appship promote --from production --to production --rollout 50%</code></pre>
+<h2 id="in-ci">In CI</h2>
+<p>Because the whole release lives in <code>release/</code> and a few commands, CI is a short job: install fastlane and appship, provide the keys as environment variables, run <code>appship doctor</code> and <code>appship upload --build --yes</code>. See the <a href="https://appship.ketchsoft.com/docs.html">integration guide</a> for a complete GitHub Actions example.</p>
+<h2 id="prefer-a-window-to-a-terminal">Prefer a window to a terminal?</h2>
+<p><strong>AppShip Studio</strong> is a desktop app built on the same engine: six guided steps, a red dot for what is left, a screenshot maker, store keys that never leave your computer. It writes the same <code>release/</code> folder, so you can switch between Studio and the CLI at any time.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -18,6 +18,8 @@ const DEFAULTS = {
     metadata_path: 'release/ios/metadata',
     screenshots_path: 'release/ios/screenshots',
     upload_screenshots: true,
+    previews_path: 'release/ios/previews',
+    upload_previews: true,
     submit: { automatic_release: false, phased_release: false, reset_ratings: false },
   },
   android: {
