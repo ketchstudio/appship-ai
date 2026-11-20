@@ -2,6 +2,8 @@
 
 ## Chưa phát hành
 
+- Website: trang `/studio/`: kiểm tra trang store (ASO) chuyển từ "Coming soon" sang gói Free; Pro thêm lịch sử release; bỏ Hosted AI (agent luôn dùng tài khoản AI của người dùng). CLI không đổi.
+- Website: trang `/studio/` cập nhật gói Pro: khung máy và bố cục Big screen cho screenshot, hộp thư review cho cả hai store (đã có trong Studio, không còn ghi "Planned"). CLI không đổi.
 - Video **App Preview** cho App Store: đặt video ở `release/ios/previews/<locale>/`, tên file chứa loại thiết bị (ví dụ `01_IPHONE_67.mp4`). `appship metadata` và `first-release` đẩy video qua deliver (`app_previews_path`, `overwrite_preview_videos: true`) khi thư mục có video, và hỏi xác nhận vì thay các video đang có. Cần fastlane 2.234.0+ (bản cũ hơn thì lane dừng với hướng dẫn). Tắt bằng `--no-previews` hoặc `ios.upload_previews: false`; đổi thư mục bằng `ios.previews_path`. `submit` không đẩy video.
 - `doctor` (và `metadata` trước khi push) kiểm tra video App Preview theo luật của fastlane 2.234.0, vì deliver chỉ cảnh báo rồi bỏ qua video sai: tên thư mục là locale iOS, tên file có loại thiết bị, dài 15–30 giây, đúng kích thước theo loại (iPhone 886×1920, iPad 1200×1600…), tối đa 500 MB, tối đa 3 video mỗi loại, fastlane đủ mới. Độ dài và kích thước đọc từ header MP4/QuickTime, không cần ffprobe.
 - Skill mới `store-video`: lên kịch bản, quay từ iOS Simulator (`simctl recordVideo`) hoặc Android (`screenrecord`), dịch tiêu đề, dựng bằng ffmpeg đúng kích thước và độ dài App Preview, xuất ảnh poster để duyệt, chạy `doctor`. Với Google Play: chuẩn bị file để người dùng đưa lên YouTube rồi ghi link vào `video.txt`.
