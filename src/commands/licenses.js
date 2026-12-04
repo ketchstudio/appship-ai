@@ -65,8 +65,11 @@ export function licensesCommand(opts) {
   log.step('Show the licenses to your users');
   for (const h of hints) log.hint(h);
   log.dim('\n  This is a first look, not legal advice. Check the licenses that matter with the package authors or a lawyer.');
-  log.result('licenses', { ...strip(report), appName, framework, hints, notice: notice && { html: path.relative(root, notice.html), md: path.relative(root, notice.md) } });
+  log.result('licenses', { ...strip(report), appName, framework, hints, notice: notice && { html: rel(root, notice.html), md: rel(root, notice.md) } });
 }
+
+/** Relative path with forward slashes on every OS (GUIs show it and join it with the project folder). */
+const rel = (root, p) => path.relative(root, p).split(path.sep).join('/');
 
 /** The report without the license texts (they go into the notice page, not into events). */
 const strip = (report) => ({ ...report, packages: report.packages.map(({ text, ...p }) => ({ ...p, hasText: !!text })) });

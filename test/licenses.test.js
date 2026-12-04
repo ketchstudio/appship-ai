@@ -123,6 +123,6 @@ test('licenses: CLI writes the notice page and emits a result in JSON mode', () 
   assert.equal(result.command, 'licenses');
   assert.equal(result.data.counts.strong, 1);
   assert.equal(result.data.packages[0].text, undefined, 'license texts stay out of events');
-  assert.equal(result.data.notice.html, path.join('release', 'licenses', 'open-source-licenses.html'));
+  assert.equal(result.data.notice.html, 'release/licenses/open-source-licenses.html');
   assert.ok(fs.existsSync(path.join(root, 'release', 'licenses', 'open-source-licenses.md')));
 });
