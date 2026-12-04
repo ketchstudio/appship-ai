@@ -8,6 +8,7 @@ import { signingExportOptionsCommand, signingImportCommand } from './commands/si
 import { skillsAddCommand, skillsListCommand } from './commands/skills.js';
 import { credentialsAddCommand, credentialsListCommand, credentialsRemoveCommand } from './commands/credentials.js';
 import { headerCommand } from './commands/header.js';
+import { licensesCommand } from './commands/licenses.js';
 import {
   buildCommand,
   checklistCommand,
@@ -54,8 +55,17 @@ export function buildProgram() {
       .command('doctor')
       .description('check tools, config, keys, artifacts, metadata and questionnaire before releasing')
       .option('--skip-artifacts', 'do not look for build outputs')
-      .option('--skip-screenshots', 'do not check screenshots'),
+      .option('--skip-screenshots', 'do not check screenshots')
+      .option('--skip-licenses', 'do not check open source licenses'),
   ).action(doctorCommand);
+
+  program
+    .command('licenses')
+    .description('list the open source packages the app ships and their licenses; --write makes an "Open source licenses" page')
+    .option('--write', 'write release/licenses/open-source-licenses.html and .md')
+    .option('--out <dir>', 'folder for the page (default: release/licenses)')
+    .option('--dir <path>', 'project directory (default: the one containing release/, else current)')
+    .action(licensesCommand);
 
   const credentials = program.command('credentials').description('manage credential profiles stored in ~/.appship');
   credentials

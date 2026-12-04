@@ -95,6 +95,7 @@ Các prompt khác (CI, mỗi lần release, ký iOS khi không phải owner) và
 | Câu hỏi của store | Age rating, export compliance, content rights, review info, App Privacy | Checklist có sẵn câu trả lời (content rating, data safety, target audience, ads…) |
 | Submit | Gửi App Review | Promote lên production |
 | Trạng thái | Live / in review / editable, TestFlight build | Version code theo từng track |
+| Giấy phép mã nguồn mở | `licenses`: package của Flutter, npm, CocoaPods, Swift package; cảnh báo copyleft; trang "Open source licenses" | như iOS, thêm thư viện trong file Gradle |
 | Kiểm tra trước | `doctor`: key, key lỡ commit, giới hạn ký tự, kích thước ảnh, TODO, file signing (profile, certificate, `.ipa`) | như iOS, trừ signing |
 
 ## Cấu trúc trong dự án

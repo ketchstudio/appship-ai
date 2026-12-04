@@ -44,6 +44,7 @@ appship wraps fastlane in a small CLI:
 | Store questionnaires | Age rating, export compliance, content rights, review contact, App Privacy | Checklist pre-filled with your answers (content rating, data safety, target audience, ads, app access) |
 | Submit | App Review | Promote a track to production |
 | Status | Live / in review / pending / editable, latest TestFlight build | Version codes per track |
+| Open source licenses | `licenses`: packages from Flutter, npm, CocoaPods, Swift packages; copyleft warnings; an "Open source licenses" page | same, plus libraries in your Gradle files |
 
 ## Requirements
 
@@ -220,6 +221,7 @@ appship doctor                                    # profile type/expiry/team/bun
 | `status` | Review state and versions on both stores |
 | `first-release` | Create the iOS app, push the listing and App Privacy, write the checklist |
 | `checklist` | Regenerate `release/CHECKLIST.md` |
+| `licenses [--write]` | List the open source packages the app ships and their licenses, flag copyleft ones, write an "Open source licenses" page (HTML and Markdown) |
 | `skills [list\|add]` | Install or update the bundled AI agent skills (`.claude/skills/` for Claude Code, `.agents/skills/` for Codex and Antigravity) |
 
 Run `appship <command> --help` for all options.

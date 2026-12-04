@@ -24,7 +24,8 @@ Cập nhật lần cuối: 2026-11-11
 - [x] Prompt dựng sẵn cho AI agent (`docs/prompts.md`, README, website 8 ngôn ngữ): setup dự án, CI, mỗi lần release, ký iOS
 - [x] Video App Preview: `release/ios/previews/<locale>/NN_<LOẠI_MÁY>.mp4` được `metadata`/`first-release` đẩy qua deliver (fastlane 2.234.0+, `--no-previews`, `ios.upload_previews`); `doctor` kiểm tra tên file, độ dài 15–30 giây, kích thước, dung lượng, số video và phiên bản fastlane (`src/video.js`). Skill `store-video` quay, dịch tiêu đề và dựng bằng ffmpeg. Chưa chạy upload thật lên App Store Connect
 - [x] `APPSHIP_JSON=1`: output NDJSON cho GUI/CI/AI agent (`docs/development.md`, mục "Output JSON")
-- [x] 45 test (`npm test`): unit (kể cả đọc `.mobileprovision` giả và certificate tạo bằng openssl) và luồng CLI end-to-end ở chế độ dry-run
+- [x] `appship licenses`: quét giấy phép mã nguồn mở (Flutter, npm/yarn/pnpm, CocoaPods, Swift Package Manager, Gradle trực tiếp) chỉ từ file trên máy, phân mức permissive / conditions / copyleft / unknown, ghi trang "Open source licenses" HTML + Markdown; `doctor` cảnh báo copyleft và khi chưa có trang (`src/licenses.js`)
+- [x] 49 test (`npm test`): unit (kể cả đọc `.mobileprovision` giả và certificate tạo bằng openssl) và luồng CLI end-to-end ở chế độ dry-run
 - [x] Tài liệu tiếng Việt và mẫu GitHub Actions
 - [x] License MIT; `package.json` có `author`, `repository`, `homepage`, `bugs`
 - [x] README tiếng Anh cho npm/GitHub (bản tiếng Việt ở `docs/README.vi.md`)
@@ -48,6 +49,7 @@ Cập nhật lần cuối: 2026-11-11
 - [ ] Gói ngôn ngữ gợi ý với store thật: push metadata `es-419`, `ja-JP`, `ko-KR` lên Play và `es-MX`, `ja`, `ko` lên App Store Connect; chất lượng bản dịch của skill `release-notes` do người bản ngữ kiểm tra
 - [ ] Prompt dựng sẵn chạy thật trong Claude Code, Codex, Antigravity và Cursor: agent có làm đúng thứ tự, có dừng trước lệnh ghi lên store, có tránh đụng file key, `init --yes --agents <agent>` có nhận đúng agent không; agent có chạy được lệnh cài global (`brew`, `npm i -g`) trong sandbox không. Bản dịch phần chữ quanh prompt trên website chưa có người bản ngữ rà soát
 - [ ] `appship header` với store thật: tên endpoint và trường của Asset Library (`appAssetLibraryImages`, `appAssetLibraryPlacements`, `placementType`, `placementGroup`, các trạng thái xử lý ảnh) mới được test bằng API giả, chưa gọi App Store Connect thật; API key cá nhân (không Issuer ID) có quyền với Asset Library không; Apple có từ chối JPEG baseline/progressive nào không
+- [ ] `appship licenses` trên dự án React Native thật (yarn, pnpm), dự án Swift Package Manager thật, và Gradle có BOM; Gradle chưa có thư viện bắc cầu (cần chạy Gradle, chưa làm). Bảng nhận diện tên giấy phép cần đối chiếu thêm với POM thực tế
 - [ ] Đường dẫn artifact mặc định cho Cocos và React Native
 - [ ] Danh sách category App Privacy trong `docs/questionnaire.md` có còn khớp tên hiện hành của Apple không
 

@@ -9,6 +9,8 @@ import { fastlaneVersion } from '../fastlane.js';
 import { presetLocales } from '../locales.js';
 import { validateAndroidMetadata, validateIosMetadata } from '../metadata.js';
 import { validatePreviews } from '../video.js';
+import { scanLicenses } from '../licenses.js';
+import { NOTICE_DIR } from './licenses.js';
 import { validateAndroidQuestionnaire, validateIosQuestionnaire } from '../questionnaire.js';
 import { auditProfile, bundleMatches, codesignIdentities, installedCertFor, readIpaProfile, readProfileFile, signingConfig } from '../signing.js';
 
@@ -234,7 +236,37 @@ export async function doctorCommand(opts) {
     }
   }
 
+  if (!opts.skipLicenses) auditLicenses(project, r);
+
   return finish(r);
+}
+
+/** Open source licenses: copyleft packages, and whether the notice page exists (see "appship licenses"). */
+function auditLicenses(project, r) {
+  let report;
+  try {
+    report = scanLicenses(project.root);
+  } catch (err) {
+    log.hint(`Open source licenses not checked: ${err.message}`);
+    return;
+  }
+  if (!report.packages.length) return;
+  r.section('Open source licenses');
+  const strong = report.packages.filter((p) => p.risk === 'strong');
+  for (const p of strong) r.warn(`${p.name}${p.version ? ` ${p.version}` : ''} uses ${p.license} (copyleft)`, 'Copyleft can require publishing your app’s source code. Check it, or replace the package. See: appship licenses');
+  if (report.counts.unknown) log.hint(`${report.counts.unknown} package(s) with no license found. See: appship licenses`);
+  const notice = path.join(project.root, NOTICE_DIR, 'open-source-licenses.html');
+  if (!fs.existsSync(notice)) r.warn(`No "Open source licenses" page yet for ${report.packages.length} package(s)`, 'Most licenses ask you to show their notice. Make the page: appship licenses --write');
+  else {
+    r.ok(`Open source licenses page: ${NOTICE_DIR}/open-source-licenses.html`);
+    if (fs.statSync(notice).mtimeMs < newestLock(project.root)) r.warn('Packages changed since the licenses page was made', 'Update it: appship licenses --write');
+  }
+  if (!strong.length) r.ok(`${report.packages.length} package(s), no copyleft licenses found`);
+}
+
+function newestLock(root) {
+  const files = ['pubspec.lock', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'ios/Podfile.lock', 'Podfile.lock'];
+  return Math.max(0, ...files.map((f) => path.join(root, f)).filter((f) => fs.existsSync(f)).map((f) => fs.statSync(f).mtimeMs));
 }
 
 function finish(r) {

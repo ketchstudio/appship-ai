@@ -38,6 +38,7 @@ Kiểm tra mọi thứ mà không gọi store:
 - Signing iOS (khi có `ios.signing` hoặc `.ipa`): profile còn hạn, đúng loại App Store, đúng bundle id và team, certificate có trong keychain, `.ipa` được ký bằng profile nào (xem [signing.md](signing.md))
 - Metadata: giới hạn ký tự, URL, `TODO`, kích thước ảnh, tên locale (iOS sai = lỗi, mã Android không có trong danh sách của Play = cảnh báo kèm gợi ý, ví dụ `ja` → `ja-JP`)
 - Questionnaire đã đủ chưa
+- Giấy phép mã nguồn mở: package copyleft, đã có trang "Open source licenses" chưa (xem `appship licenses`; tắt bằng `--skip-licenses`)
 
 Thoát với mã 1 nếu có lỗi, nên dùng được làm bước đầu tiên trong CI.
 
@@ -158,6 +159,37 @@ appship first-release --create-app
    - Upload App Privacy nếu có `apple_id`.
 2. Android: in hướng dẫn các bước bắt buộc làm tay.
 3. Ghi `release/CHECKLIST.md`.
+
+## `appship licenses`
+
+Liệt kê các thư viện mã nguồn mở mà app mang theo, giấy phép của từng cái, và tạo trang "Open source licenses" để hiện cho người dùng. Chỉ đọc file trong dự án và cache trên máy, không gọi mạng, không gửi code đi đâu.
+
+```bash
+appship licenses                 # xem danh sách và cảnh báo
+appship licenses --write         # ghi release/licenses/open-source-licenses.html và .md
+appship licenses --out docs/legal --dir path/to/app
+```
+
+| Loại dự án | Đọc gì |
+|---|---|
+| Flutter | `pubspec.lock`, đi theo `dependencies` của `pubspec.yaml` qua pub cache (`~/.pub-cache`, hoặc `PUB_CACHE`); bỏ `dev_dependencies` và package `path:` nằm trong dự án |
+| npm / yarn / pnpm | `node_modules`, đi theo `dependencies` của `package.json` (bỏ `devDependencies`); thiếu `node_modules` thì chỉ lấy tên giấy phép từ `package-lock.json` |
+| CocoaPods | `Podfile.lock`, `Pods/<tên>/LICENSE`, và `Pods-<target>-acknowledgements.plist` khi pod không có file LICENSE; bỏ pod lấy từ đường dẫn local (plugin Flutter, module React Native) |
+| Swift Package Manager | `Package.resolved` trong `.xcodeproj`/`.xcworkspace`, file LICENSE trong checkout của Xcode (`~/Library/Developer/Xcode/DerivedData/*/SourcePackages/checkouts`) |
+| Gradle | thư viện viết trong `build.gradle(.kts)` và `gradle/libs.versions.toml`, chỉ thư viện trực tiếp; tên giấy phép lấy từ file POM trong `~/.gradle/caches/modules-2` (đi lên POM cha tối đa 3 tầng) |
+
+Mức cảnh báo:
+
+- **permissive** (MIT, Apache, BSD, ISC…): chỉ cần giữ thông báo bản quyền.
+- **conditions** (LGPL, MPL, EPL…): có điều kiện, ví dụ giữ thư viện thay được, chia sẻ phần sửa trong file của thư viện.
+- **copyleft** (GPL, AGPL…): có thể buộc công bố mã nguồn app, thường xung đột với điều khoản App Store.
+- **unknown**: không tìm thấy giấy phép, cần xem tay.
+
+Biểu thức SPDX: `A OR B` lấy lựa chọn dễ nhất, `A AND B` lấy cái chặt nhất. Đây là gợi ý ban đầu, không phải tư vấn pháp lý.
+
+Cuối output là gợi ý cách hiện trang trong app theo loại dự án (Flutter `showLicensePage`, plugin oss-licenses của Google cho Android, `acknowledgements.plist` cho Settings.bundle, WebView, hoặc đặt trên website cạnh trang privacy). Ở chế độ `APPSHIP_JSON=1`, lệnh in thêm một dòng `{"type":"result","command":"licenses","data":{…}}` (không kèm toàn văn giấy phép).
+
+`doctor` cũng chạy phần quét này (tắt bằng `--skip-licenses`): cảnh báo package copyleft, cảnh báo khi chưa có trang `release/licenses/open-source-licenses.html` hoặc trang cũ hơn file lock.
 
 ## `appship checklist`
 

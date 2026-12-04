@@ -2,6 +2,11 @@
 
 ## Chưa phát hành
 
+- Lệnh mới `appship licenses [--write] [--out <thư mục>] [--dir <dự án>]`: liệt kê thư viện mã nguồn mở app mang theo và giấy phép của từng cái, đọc từ `pubspec.lock` + pub cache, `node_modules` (hoặc `package-lock.json`), `Podfile.lock` + `Pods/`, `Package.resolved` + checkout của Xcode, và thư viện trực tiếp trong file Gradle + POM trong cache Gradle. Không gọi mạng. Phân mức permissive / conditions / copyleft / unknown; `--write` ghi `release/licenses/open-source-licenses.html` và `.md` kèm toàn văn giấy phép; gợi ý cách hiện trong app theo loại dự án. Không phải tư vấn pháp lý.
+- `doctor` có mục "Open source licenses": cảnh báo package copyleft, chưa có trang licenses, hoặc trang cũ hơn file lock. Tắt bằng `--skip-licenses`.
+- `APPSHIP_JSON=1`: loại sự kiện mới `result` (`{"type":"result","command":"licenses","data":{…}}`) cho dữ liệu có cấu trúc.
+- 4 test mới (tổng 49).
+
 - Website: trang `/studio/`: kiểm tra trang store (ASO) chuyển từ "Coming soon" sang gói Free; Pro thêm lịch sử release; bỏ Hosted AI (agent luôn dùng tài khoản AI của người dùng). CLI không đổi.
 - Website: trang `/studio/` cập nhật gói Pro: khung máy và bố cục Big screen cho screenshot, hộp thư review cho cả hai store (đã có trong Studio, không còn ghi "Planned"). CLI không đổi.
 - Video **App Preview** cho App Store: đặt video ở `release/ios/previews/<locale>/`, tên file chứa loại thiết bị (ví dụ `01_IPHONE_67.mp4`). `appship metadata` và `first-release` đẩy video qua deliver (`app_previews_path`, `overwrite_preview_videos: true`) khi thư mục có video, và hỏi xác nhận vì thay các video đang có. Cần fastlane 2.234.0+ (bản cũ hơn thì lane dừng với hướng dẫn). Tắt bằng `--no-previews` hoặc `ios.upload_previews: false`; đổi thư mục bằng `ios.previews_path`. `submit` không đẩy video.

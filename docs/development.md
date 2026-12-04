@@ -39,6 +39,7 @@ Dự án không chứa Fastfile riêng, nên khi sửa `fastlane/Fastfile` trong
 ```
 
 - `type`: `step`, `ok`, `warn`, `fail`, `hint`, `info`, `dim`; `error` chỉ xuất hiện một lần, ở cuối, khi lệnh dừng vì lỗi.
+- `result`: dữ liệu có cấu trúc của lệnh, dạng `{"type":"result","command":"licenses","data":{…}}` (`log.result`). Hiện chỉ `licenses` dùng.
 - Output của fastlane và `build_command` không bị bọc, nên dòng nào không parse được JSON thì coi là output thô.
 - Không có TTY nên các lệnh ghi lên store sẽ báo lỗi nếu thiếu `--yes`. Chương trình gọi phải tự hỏi người dùng (hoặc chạy `--dry-run` trước) rồi mới truyền `--yes`, đúng quyết định 6 trong `design.md`.
 - Code mới phải in qua `log.*`, không gọi `console.log` trực tiếp, để chế độ này luôn đúng.

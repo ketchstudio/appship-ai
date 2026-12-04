@@ -21,6 +21,8 @@ export const log = {
   fail: emit('fail', (msg) => `  ${pc.red('✗')} ${msg}`),
   hint: emit('hint', (msg) => `    ${pc.dim(msg)}`),
   dim: emit('dim', (msg) => pc.dim(msg)),
+  /** Structured data for GUIs and agents (JSON mode only): {"type":"result","command":"…","data":{…}}. */
+  result: (command, data) => jsonMode() && process.stdout.write(`${JSON.stringify({ type: 'result', command, data })}\n`),
 };
 
 export class AppshipError extends Error {
