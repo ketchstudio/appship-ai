@@ -23,7 +23,7 @@ Dùng một lần cho mỗi dự án, kể cả khi máy chưa cài fastlane hay
 
 ```text
 Set up appship-ai in this project so I can release it to the App Store and Google Play.
-appship is a CLI that wraps fastlane. Guide: https://appship.ketchsoft.com/docs.html
+appship is a CLI that wraps fastlane. Guide: https://cli.bestaso.app/docs.html
 
 1. Check node (22+), fastlane and appship (`appship --version`). Tell me what is missing and ask before installing anything globally (`brew install fastlane`, `npm i -g appship-ai`).
 2. Run `appship init --yes --agents <you>` at the project root, where <you> is claude, codex or antigravity (the agent you are; use claude if none fits). Compare release/release.yml with the project (build_command, artifact paths, bundle id, package name), fix what is wrong and tell me what you changed.
@@ -45,9 +45,9 @@ Dùng sau khi dự án đã có `release/release.yml`. Chi tiết về CI: [ci.m
 
 ```text
 Set up GitHub Actions to release this project with appship-ai. The project already has release/release.yml.
-Guide: https://appship.ketchsoft.com/docs.html#ci
+Guide: https://cli.bestaso.app/docs.html#ci
 
-1. Start from https://raw.githubusercontent.com/ketchstudio/appship-ai/main/examples/github-actions.yml. Save it as .github/workflows/release.yml and adapt it to this project: platforms, toolchain setup, build steps, Android keystore, and the iOS signing method in use (fastlane match, files from the account owner with `appship signing import --keychain`, or automatic signing).
+1. Start from https://raw.githubusercontent.com/W-Geeks/appship-ai/main/examples/github-actions.yml. Save it as .github/workflows/release.yml and adapt it to this project: platforms, toolchain setup, build steps, Android keystore, and the iOS signing method in use (fastlane match, files from the account owner with `appship signing import --keychain`, or automatic signing).
 2. Keep `appship doctor` as the first appship step. Store-writing steps need --yes in CI; keep submit behind the manual `submit` input.
 3. List every secret I must add in Settings → Secrets and variables → Actions, with the command that produces each value (for example `base64 -i AuthKey_XXXX.p8 | pbcopy`). I add the secrets myself. Never read or print key files and never write a key value into a file.
 4. Creating the iOS app and uploading App Privacy need an Apple ID with 2FA and cannot run in CI. If this project still needs them, tell me to run them locally once.
@@ -77,7 +77,7 @@ Dùng khi bạn không phải Account Holder hay Admin và owner đưa cho bạn
 
 ```text
 Set up iOS code signing for this project with appship-ai. I am not the account owner; the owner gave me a .p12 (Apple Distribution certificate) and App Store .mobileprovision files.
-Guide: https://appship.ketchsoft.com/docs.html#not-owner
+Guide: https://cli.bestaso.app/docs.html#not-owner
 
 1. Ask me where the files are. They must be inside release/keys/ (gitignored); tell me to move them there if they are not. Do not open, print or copy them yourself.
 2. Add an ios.signing block to release/release.yml (style: manual, certificate, profiles: one per bundle id, including extensions).

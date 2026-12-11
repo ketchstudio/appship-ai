@@ -1,6 +1,6 @@
 # appship-ai (tiếng Việt)
 
-[English](../README.md) · **Tiếng Việt** · [Website](https://appship.ketchsoft.com/vi/)
+[English](../README.md) · **Tiếng Việt** · [Website](https://cli.bestaso.app/vi/)
 
 Tự động release app **Android (Google Play)** và **iOS (App Store)** từ một file config, chạy trên nền [fastlane](https://fastlane.tools).
 
@@ -29,10 +29,10 @@ appship doctor
 npx appship-ai doctor          # hoặc chạy không cần cài
 
 # Từ GitHub
-npm i -g git+https://github.com/ketchstudio/appship-ai.git
+npm i -g git+https://github.com/W-Geeks/appship-ai.git
 
 # Khi đang phát triển tool
-git clone https://github.com/ketchstudio/appship-ai.git
+git clone https://github.com/W-Geeks/appship-ai.git
 cd appship-ai && npm install && npm link
 ```
 
@@ -66,7 +66,7 @@ Dán prompt này vào AI coding agent (Claude Code, Codex, Antigravity, Cursor�
 
 ```text
 Set up appship-ai in this project so I can release it to the App Store and Google Play.
-appship is a CLI that wraps fastlane. Guide: https://appship.ketchsoft.com/docs.html
+appship is a CLI that wraps fastlane. Guide: https://cli.bestaso.app/docs.html
 
 1. Check node (22+), fastlane and appship (`appship --version`). Tell me what is missing and ask before installing anything globally (`brew install fastlane`, `npm i -g appship-ai`).
 2. Run `appship init --yes --agents <you>` at the project root, where <you> is claude, codex or antigravity (the agent you are; use claude if none fits). Compare release/release.yml with the project (build_command, artifact paths, bundle id, package name), fix what is wrong and tell me what you changed.
@@ -214,4 +214,4 @@ appship miễn phí, giấy phép MIT. Nếu nó giúp bạn tiết kiệm thờ
 
 ## License
 
-[MIT](../LICENSE) © Ketchsoft. appship là sản phẩm powered by Ketchsoft.
+[MIT](../LICENSE) © W Lab. appship là sản phẩm powered by W Lab.

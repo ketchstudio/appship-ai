@@ -31,15 +31,15 @@
     "deploy"
   ],
   "license": "MIT",
-  "author": "Ketchsoft",
+  "author": "W Lab",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ketchstudio/appship-ai.git"
+    "url": "git+https://github.com/W-Geeks/appship-ai.git"
   },
-  "homepage": "https://appship.ketchsoft.com",
+  "homepage": "https://cli.bestaso.app",
   "funding": "https://ko-fi.com/jackty101",
   "bugs": {
-    "url": "https://github.com/ketchstudio/appship-ai/issues"
+    "url": "https://github.com/W-Geeks/appship-ai/issues"
   },
   "dependencies": {
     "@inquirer/prompts": "^8.7.2",

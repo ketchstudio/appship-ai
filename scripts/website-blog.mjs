@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BASE = 'https://appship.ketchsoft.com';
+export const BASE = 'https://cli.bestaso.app';
 const GENERATOR = 'appship-blog';
 const BLOG_TITLE = 'appship blog';
 const BLOG_DESC = 'Guides for releasing iOS and Android apps: App Store and Google Play rules, screenshots, preview videos, store questions, and news about appship and AppShip Studio.';
@@ -169,7 +169,7 @@ const human = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { ye
 const rfc822 = (d) => new Date(`${d}T08:00:00Z`).toUTCString();
 const abs = (u) => (u.startsWith('/') ? `${BASE}${u}` : u);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const PUBLISHER = { '@type': 'Organization', name: 'Ketchsoft', url: 'https://ketchsoft.com' };
+const PUBLISHER = { '@type': 'Organization', name: 'W Lab', url: 'https://w-lab.app' };
 
 const FONTS =
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;600;700&display=swap">';
@@ -230,12 +230,12 @@ ${body}
 </main>
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>appship is MIT-licensed. Powered by Ketchsoft.</p>
+    <p>appship is MIT-licensed. Powered by W Lab.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="${up}">appship CLI</a>
       <a href="${up}studio/">AppShip Studio</a>
       <a href="${up}blog/feed.xml">RSS feed</a>
-      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+      <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
     </nav>
   </div>
 </footer>

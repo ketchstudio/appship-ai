@@ -175,7 +175,7 @@ Scene 1..5 (0.0–3.0s, 0.6s each): each phrase lands centered at `h1`/`h2` scal
 - type: cta
 - status: animated
 - src: compositions/frames/09-cta.html
-- onscreen: "ship app của bạn." · install block "$ npm i -g appship-ai" · "appship.ketchsoft.com" · "mã nguồn mở · MIT · v0.2.0"
+- onscreen: "ship app của bạn." · install block "$ npm i -g appship-ai" · "cli.bestaso.app" · "mã nguồn mở · MIT · v0.2.0"
 - blueprint: prompt-type-submit-generate (Adapt)
 - focal: install command block
 - roles: command block = cutout · headline = supporting
@@ -183,5 +183,5 @@ Scene 1..5 (0.0–3.0s, 0.6s each): each phrase lands centered at `h1`/`h2` scal
 Adapt: the install-command CTA end card variant: the ask itself is the show — the command types into an ink block and the clip holds at the submit.
 Scene 1 (0.0–0.8s): YELLOW field. `h1` "ship app của bạn." lands left-anchored at upper third (per-word, fast).
 Scene 2 (0.8–2.0s): an ink-black block (0 radius) slides up beneath; inside, "$ npm i -g appship-ai" types on in yellow mono with a caret (`discrete-text-sequence`, `context-sensitive-cursor`).
-Scene 3 (2.0–2.8s): mono "appship.ketchsoft.com" (ink, uppercase not required for URL) and sub-line "mã nguồn mở · MIT · v0.2.0" (55% ink) reveal beneath.
+Scene 3 (2.0–2.8s): mono "cli.bestaso.app" (ink, uppercase not required for URL) and sub-line "mã nguồn mở · MIT · v0.2.0" (55% ink) reveal beneath.
 Scene 4 (2.8–3.5s): caret keeps a deterministic blink (finite steps) — everything else still. Final hold.

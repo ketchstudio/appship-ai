@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>appship — 1つの設定ファイルで iOS/Android アプリをリリース</title>
   <!-- langs:head -->
-  <link rel="canonical" href="https://appship.ketchsoft.com/ja/">
-  <link rel="alternate" hreflang="en" href="https://appship.ketchsoft.com/">
-  <link rel="alternate" hreflang="vi" href="https://appship.ketchsoft.com/vi/">
-  <link rel="alternate" hreflang="ja" href="https://appship.ketchsoft.com/ja/">
-  <link rel="alternate" hreflang="fr" href="https://appship.ketchsoft.com/fr/">
-  <link rel="alternate" hreflang="es" href="https://appship.ketchsoft.com/es/">
-  <link rel="alternate" hreflang="pt-BR" href="https://appship.ketchsoft.com/pt/">
-  <link rel="alternate" hreflang="de" href="https://appship.ketchsoft.com/de/">
-  <link rel="alternate" hreflang="ko" href="https://appship.ketchsoft.com/ko/">
-  <link rel="alternate" hreflang="x-default" href="https://appship.ketchsoft.com/">
+  <link rel="canonical" href="https://cli.bestaso.app/ja/">
+  <link rel="alternate" hreflang="en" href="https://cli.bestaso.app/">
+  <link rel="alternate" hreflang="vi" href="https://cli.bestaso.app/vi/">
+  <link rel="alternate" hreflang="ja" href="https://cli.bestaso.app/ja/">
+  <link rel="alternate" hreflang="fr" href="https://cli.bestaso.app/fr/">
+  <link rel="alternate" hreflang="es" href="https://cli.bestaso.app/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cli.bestaso.app/pt/">
+  <link rel="alternate" hreflang="de" href="https://cli.bestaso.app/de/">
+  <link rel="alternate" hreflang="ko" href="https://cli.bestaso.app/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://cli.bestaso.app/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1826">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="appship">
   <meta property="og:title" content="appship — 1つの設定ファイルで iOS/Android アプリをリリース">
   <meta property="og:description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
-  <meta property="og:url" content="https://appship.ketchsoft.com/ja/">
+  <meta property="og:url" content="https://cli.bestaso.app/ja/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="og:image" content="https://cli.bestaso.app/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,8 +38,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="appship — 1つの設定ファイルで iOS/Android アプリをリリース">
   <meta name="twitter:description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
-  <meta name="twitter:image" content="https://appship.ketchsoft.com/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"appship","url":"https://appship.ketchsoft.com/ja/","inLanguage":"ja","description":"1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。","publisher":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <meta name="twitter:image" content="https://cli.bestaso.app/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"appship","url":"https://cli.bestaso.app/ja/","inLanguage":"ja","description":"1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。","publisher":{"@type":"Organization","name":"W Lab","url":"https://w-lab.app"},"applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <!-- /langs:head -->
   <meta name="description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
@@ -276,15 +276,15 @@
   <span class="y-k">name</span>: <span class="y-s">"Word Bank"</span>
   <span class="y-k">primary_locale</span>: en-US
 <span class="y-k">ios</span>:
-  <span class="y-k">bundle_id</span>: com.ketch.wordbank
+  <span class="y-k">bundle_id</span>: com.wlab.wordbank
   <span class="y-k">artifact</span>: <span class="y-s">"build/ios/ipa/*.ipa"</span>
   <span class="y-k">build_command</span>: <span class="y-s">"flutter build ipa --release"</span>
 <span class="y-k">android</span>:
-  <span class="y-k">package_name</span>: com.ketch.wordbank
+  <span class="y-k">package_name</span>: com.wlab.wordbank
   <span class="y-k">track</span>: internal
   <span class="y-k">rollout</span>: 1         <span class="y-c"># 0.2 = 20% staged rollout</span>
 <span class="y-k">credentials</span>:
-  <span class="y-k">profile</span>: ketch-studio</code></pre>
+  <span class="y-k">profile</span>: wlab-studio</code></pre>
         </div>
       </article>
 
@@ -427,7 +427,7 @@
         <div class="code-card prompt-card">
           <div class="code-name">prompt<button class="copy copy-sm" type="button">コピー</button></div>
 <pre><code>Set up appship-ai in this project so I can release it to the App Store and Google Play.
-appship is a CLI that wraps fastlane. Guide: https://appship.ketchsoft.com/docs.html
+appship is a CLI that wraps fastlane. Guide: https://cli.bestaso.app/docs.html
 
 1. Check node (22+), fastlane and appship (`appship --version`). Tell me what is missing and ask before installing anything globally (`brew install fastlane`, `npm i -g appship-ai`).
 2. Run `appship init --yes --agents &lt;you&gt;` at the project root, where &lt;you&gt; is claude, codex or antigravity (the agent you are; use claude if none fits). Compare release/release.yml with the project (build_command, artifact paths, bundle id, package name), fix what is wrong and tell me what you changed.
@@ -475,12 +475,12 @@ Rules:
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3.2"/><rect x="1" y="14.4" width="30" height="3.2" fill="currentColor"/></svg>
-      <p>このマークはプリムソル線、船体に描かれた喫水(載貨)の目安線です。<br>Powered by Ketchsoft · MIT License</p>
+      <p>このマークはプリムソル線、船体に描かれた喫水(載貨)の目安線です。<br>Powered by W Lab · MIT License</p>
     </div>
     <nav class="footer-links" aria-label="フッター">
       <a href="docs.html">導入ガイド</a>
       <a href="license.html">ライセンス</a>
-      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+      <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
       <a class="kofi-link" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ko-fi で支援</a>
       <a href="https://fastlane.tools">fastlane</a>
     </nav>

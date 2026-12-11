@@ -81,14 +81,14 @@ Khi đổi tên lệnh, cờ, đường dẫn trong `release/` hoặc anchor c�
 Thông tin package:
 
 - Tên: `appship-ai` (tên `appship` đã có người dùng). Cài ra lệnh `appship`, kèm alias `appship-ai` để `npx appship-ai …` chạy được.
-- License: MIT (`LICENSE`), bản quyền Ketchsoft.
-- Repo (public): https://github.com/ketchstudio/appship-ai. `repository` và `bugs` trong `package.json` trỏ về repo; `homepage` trỏ về website https://appship.ketchsoft.com. Trong Settings của repo, ô Website cũng đặt là URL này, và footer của website có link GitHub nên hai bên trỏ lẫn nhau.
+- License: MIT (`LICENSE`), bản quyền W Lab.
+- Repo (public): https://github.com/W-Geeks/appship-ai. `repository` và `bugs` trong `package.json` trỏ về repo; `homepage` trỏ về website https://cli.bestaso.app. Trong Settings của repo, ô Website cũng đặt là URL này, và footer của website có link GitHub nên hai bên trỏ lẫn nhau.
 - README tiếng Anh ở gốc repo (hiển thị trên npm và GitHub); bản tiếng Việt ở `docs/README.vi.md`.
 
 **Cài từ git** (một phiên bản cụ thể theo tag):
 
 ```bash
-npm i -g git+https://github.com/ketchstudio/appship-ai.git#v0.3.0
+npm i -g git+https://github.com/W-Geeks/appship-ai.git#v0.3.0
 ```
 
 **Đã publish** (tài khoản npm `jackty`, tài khoản cá nhân; chưa kèm bước "chạy thật với store", xem `roadmap.md`):
@@ -117,17 +117,17 @@ git push --follow-tags
 npm publish
 ```
 
-## Trang giới thiệu (appship.ketchsoft.com)
+## Trang giới thiệu (cli.bestaso.app)
 
-Trang tĩnh trong `website/` chạy ở https://appship.ketchsoft.com, trên droplet DigitalOcean của Ketchsoft (dùng chung với các site khác của Ketchsoft).
+Trang tĩnh trong `website/` chạy ở https://cli.bestaso.app, trên VPS của W Lab (139.99.90.203, dùng chung với bestaso.app và các site khác của W Lab). Trước 2026-12 trang chạy ở `appship.ketchsoft.com`.
 
 | Thành phần | Vị trí |
 |---|---|
-| File web | `/var/www/html/appship` (ngang hàng `ketchsoft-lp`) |
-| Config nginx | `/etc/nginx/sites-available/appship.ketchsoft.com`, symlink trong `sites-enabled`. Bản trong repo: `deploy/nginx/appship.ketchsoft.com.conf` (trước khi certbot thêm phần SSL) |
-| HTTPS | Let's Encrypt qua `certbot --nginx`, tự gia hạn bằng timer của certbot |
-| DNS | Bản ghi A `appship` → IP droplet, trong DigitalOcean → Networking → Domains → `ketchsoft.com` |
-| SSH | `root`, key `~/.ssh/id_ed25519_ketchsoft_deploy` (public key nằm trong `/root/.ssh/authorized_keys`) |
+| File web | `/var/www/appship-cli` (chủ sở hữu `www-data`) |
+| Config nginx | `/etc/nginx/sites-available/appship-cli`, symlink trong `sites-enabled`. Bản trong repo: `deploy/nginx/cli.bestaso.app.conf` (đủ cả phần HTTP và HTTPS) |
+| HTTPS | Let's Encrypt: `certbot certonly --webroot -w /var/www/certbot -d cli.bestaso.app`, tự gia hạn bằng timer của certbot |
+| DNS | Bản ghi A `cli` → `139.99.90.203` trong vùng `bestaso.app` |
+| SSH | `wgroup@139.99.90.203`, key `~/.ssh/id_ed25519_wlab` (sudo không cần mật khẩu) |
 
 **Cập nhật trang** sau khi sửa file trong `website/`:
 
@@ -136,7 +136,7 @@ scripts/deploy-website.sh --dry-run   # xem file nào sẽ thay đổi
 scripts/deploy-website.sh
 ```
 
-Script chỉ đồng bộ thư mục `/var/www/html/appship`, không đụng vào nginx. Có thể đổi host, key hoặc thư mục qua `APPSHIP_WEB_HOST`, `APPSHIP_WEB_KEY`, `APPSHIP_WEB_DIR`. CSS/JS được cache 1 giờ, nên trình duyệt có thể cần tải lại cứng để thấy thay đổi ngay.
+Script chỉ đồng bộ thư mục `/var/www/appship-cli` (rsync qua `sudo`, rồi trả quyền cho `www-data`), không đụng vào nginx. Có thể đổi host, key hoặc thư mục qua `APPSHIP_WEB_HOST`, `APPSHIP_WEB_KEY`, `APPSHIP_WEB_DIR`. CSS/JS được cache 1 giờ, nên trình duyệt có thể cần tải lại cứng để thấy thay đổi ngay.
 
 **Nhiều ngôn ngữ:** bản tiếng Anh nằm ở gốc `website/`, mỗi ngôn ngữ khác là một thư mục con có đủ `index.html`, `docs.html` và `license.html` (`vi`, `ja`, `fr`, `es`, `pt` = pt-BR, `de`, `ko`), dùng chung `style.css` và `main.js`. Menu chọn ngôn ngữ là `<details class="lang-menu">` (chạy được khi tắt JS), hiện ngôn ngữ đang xem, cùng các thẻ `hreflang` trong `<head>`. Cả hai nằm giữa cặp comment `langs:head` / `langs:nav` và được sinh bởi `scripts/website-langs.mjs`. Đừng sửa tay hai khối này.
 
@@ -154,10 +154,10 @@ Script chỉ đồng bộ thư mục `/var/www/html/appship`, không đụng và
 
 - Sửa nội dung: sửa bản tiếng Anh trước, rồi sửa các bản dịch tương ứng. Các bản dịch phải giữ nguyên class, id, anchor `#...` và SVG; chỉ đổi chữ. Nhãn nút Copy của từng ngôn ngữ nằm trong `LABELS` ở `website/main.js`.
 - Thêm ngôn ngữ: thêm dòng vào `LANGS` trong `scripts/website-langs.mjs` (thư mục, mã `lang` HTML, mã `og:locale`, tên hiển thị, title trang chủ), thêm nhãn vào `LABELS`, `DL_LABELS` và `KOFI_LABELS` trong `main.js`, tạo `index.html`, `docs.html` và `license.html` trong thư mục mới (trong bản dịch: `../style.css`, `../main.js`, chép nguyên hai khối marker), rồi chạy `node scripts/website-langs.mjs` để cập nhật menu, `hreflang`, thẻ SEO và sitemap của mọi trang.
-- Footer của mọi trang có link GitHub và link Ko-fi (`https://github.com/ketchstudio/appship-ai`, mỗi trang đúng một link). Nếu đổi tên repo thì sửa ở 24 trang; kiểm tra bằng `grep -rc 'ketchstudio/appship-ai' website/`. Chỉ deploy website sau khi repo đã public, nếu không link sẽ 404.
+- Footer của mọi trang có link GitHub và link Ko-fi (`https://github.com/W-Geeks/appship-ai`, mỗi trang đúng một link). Nếu đổi tên repo thì sửa ở 24 trang; kiểm tra bằng `grep -rc 'W-Geeks/appship-ai' website/`. Chỉ deploy website sau khi repo đã public, nếu không link sẽ 404.
 
 **Blog** (`/blog/`, chỉ tiếng Anh): mỗi bài là một file `blog/<slug>.md` (tên file là URL, chữ thường và gạch ngang) với front matter YAML: `title`, `description` (một câu, dùng cho SEO và RSS), `date` (YYYY-MM-DD); tuỳ chọn `updated`, `tags`, `image` (đường dẫn trong site, ví dụ `/studio/shot-ja.jpg`), `image_alt`, `product` (`cli` hoặc `studio`: khối kêu gọi cuối bài), `draft: true` (chưa đăng). Markdown chỉ hỗ trợ: `##`/`###` tiêu đề, đoạn văn, danh sách `-` và `1.`, khối code ```, `>` trích dẫn, bảng `|`, **đậm**, *nghiêng*, `code`, link và ảnh. Link nội bộ viết dạng `/studio/`. Chạy `npm run website` (= `scripts/website-blog.mjs` rồi `website-langs.mjs`) để sinh `website/blog/<slug>/index.html`, `website/blog/index.html`, `website/blog/feed.xml` và cập nhật sitemap; thư mục bài đã xoá được dọn (chỉ thư mục do script sinh). Đừng sửa tay các file sinh ra; CSS riêng của blog là `website/blog/blog.css` (dùng chung token và nav của `website/studio/studio.css`). Chỉ viết điều đã kiểm chứng (luật store kèm link nguồn của Apple/Google), không viết số liệu hay lời quảng cáo không có căn cứ.
 
 **Khi sửa config nginx:** server đang chạy nhiều site khác. Chỉ sửa file của appship, luôn chạy `nginx -t` trước và chỉ `systemctl reload nginx` khi test đạt.
 
-**Homebrew tap (tuỳ chọn):** tạo repo `homebrew-tap` với formula phụ thuộc `node` và `fastlane`, trỏ tới tarball của release trên GitHub. Người dùng cài bằng `brew install ketchstudio/tap/appship`.
+**Homebrew tap (tuỳ chọn):** tạo repo `homebrew-tap` với formula phụ thuộc `node` và `fastlane`, trỏ tới tarball của release trên GitHub. Người dùng cài bằng `brew install W-Geeks/tap/appship`.

@@ -34,12 +34,12 @@ test('buildBlog: pages, feed, drafts and removed posts', () => {
   assert.match(page, /<title>Newer &amp; better · appship blog<\/title>/);
   assert.match(page, /"@type":"BlogPosting"/);
   assert.match(page, /<meta property="article:modified_time" content="2026-03-01">/);
-  assert.match(page, /<link rel="canonical" href="https:\/\/appship.ketchsoft.com\/blog\/newer\/">/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/cli.bestaso.app\/blog\/newer\/">/);
   assert.ok(!fs.existsSync(path.join(site, 'blog/hidden')));
   const feed = fs.readFileSync(path.join(site, 'blog/feed.xml'), 'utf8');
   assert.ok(feed.indexOf('/blog/newer/') < feed.indexOf('/blog/older/'));
-  assert.match(feed, /href="https:\/\/appship.ketchsoft.com\/studio\/"/);
-  assert.match(feed, /<atom:link href="https:\/\/appship.ketchsoft.com\/blog\/feed.xml" rel="self"/);
+  assert.match(feed, /href="https:\/\/cli.bestaso.app\/studio\/"/);
+  assert.match(feed, /<atom:link href="https:\/\/cli.bestaso.app\/blog\/feed.xml" rel="self"/);
   // A removed post loses its page; folders the script did not make are kept.
   fs.mkdirSync(path.join(site, 'blog/hand-made'));
   fs.writeFileSync(path.join(site, 'blog/hand-made/index.html'), '<p>mine</p>');

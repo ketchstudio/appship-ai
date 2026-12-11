@@ -71,4 +71,4 @@ Cần Node 22+ và fastlane. Build iOS cần macOS, còn Android chạy được
 
 > appship đang ở **v0.2.0**, mã nguồn mở (MIT). Code đã có test và dry-run nhưng chưa chạy thật với store. Nên bắt đầu bằng `--dry-run` và các lệnh chỉ đọc như `appship status`.
 
-🌐 https://appship.ketchsoft.com · 📦 `npm i -g appship-ai` · ⭐ github.com/ketchstudio/appship-ai
+🌐 https://cli.bestaso.app · 📦 `npm i -g appship-ai` · ⭐ github.com/W-Geeks/appship-ai

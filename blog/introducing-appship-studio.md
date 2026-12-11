@@ -46,6 +46,6 @@ The screenshot maker turns plain captures into store images at the exact sizes e
 
 ## The CLI stays free
 
-Everything Studio sends to the stores goes through [appship-ai](https://github.com/ketchstudio/appship-ai), which stays MIT-licensed. No CLI feature will be locked behind Studio, and both write the same `release/` folder.
+Everything Studio sends to the stores goes through [appship-ai](https://github.com/W-Geeks/appship-ai), which stays MIT-licensed. No CLI feature will be locked behind Studio, and both write the same `release/` folder.
 
 [See AppShip Studio](/studio/) for the full feature list and plans.

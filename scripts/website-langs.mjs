@@ -12,7 +12,7 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'webs
 const PAGES = ['index.html', 'docs.html', 'license.html'];
 // English-only pages with a hand-written <head>: listed in the sitemap, not rewritten.
 const SINGLE_PAGES = ['studio/'];
-export const BASE = 'https://appship.ketchsoft.com';
+export const BASE = 'https://cli.bestaso.app';
 const OG_IMAGE = `${BASE}/og.png`;
 const THEME_COLOR = '#0b1826';
 export const LANGS = [
@@ -51,7 +51,7 @@ function readMeta(text, file) {
 }
 
 function jsonLd(lang, page, { title, desc }) {
-  const publisher = { '@type': 'Organization', name: 'Ketchsoft', url: 'https://ketchsoft.com' };
+  const publisher = { '@type': 'Organization', name: 'W Lab', url: 'https://w-lab.app' };
   const inPage = { url: absUrl(lang, page), inLanguage: lang.html, description: unesc(desc), publisher };
   const app = { '@type': 'SoftwareApplication', name: 'appship' };
   let data;

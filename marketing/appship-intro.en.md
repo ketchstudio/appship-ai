@@ -71,4 +71,4 @@ Requires Node 22+ and fastlane. iOS builds need macOS; Android also works on Lin
 
 > appship is at **v0.2.0** and open source (MIT). The code is covered by tests and dry-runs but hasn't been run against the live stores yet. Start with `--dry-run` and read-only commands such as `appship status`.
 
-🌐 https://appship.ketchsoft.com · 📦 `npm i -g appship-ai` · ⭐ github.com/ketchstudio/appship-ai
+🌐 https://cli.bestaso.app · 📦 `npm i -g appship-ai` · ⭐ github.com/W-Geeks/appship-ai

@@ -2,6 +2,8 @@
 
 ## Chưa phát hành
 
+- Đổi chủ sở hữu và địa chỉ: repo chuyển về `W-Geeks/appship-ai`; website chuyển từ `appship.ketchsoft.com` sang https://cli.bestaso.app (VPS của W Lab); thương hiệu và bản quyền đổi từ Ketchsoft sang W Lab (`LICENSE`, `author` trong `package.json`, footer và JSON-LD của website, README EN/VI, tài liệu). `scripts/deploy-website.sh` và `deploy/nginx/cli.bestaso.app.conf` dùng VPS mới. Trang npm cập nhật ở lần publish sau. CLI không đổi.
+
 - Lệnh mới `appship licenses [--write] [--out <thư mục>] [--dir <dự án>]`: liệt kê thư viện mã nguồn mở app mang theo và giấy phép của từng cái, đọc từ `pubspec.lock` + pub cache, `node_modules` (hoặc `package-lock.json`), `Podfile.lock` + `Pods/`, `Package.resolved` + checkout của Xcode, và thư viện trực tiếp trong file Gradle + POM trong cache Gradle. Không gọi mạng. Phân mức permissive / conditions / copyleft / unknown; `--write` ghi `release/licenses/open-source-licenses.html` và `.md` kèm toàn văn giấy phép; gợi ý cách hiện trong app theo loại dự án. Không phải tư vấn pháp lý.
 - `doctor` có mục "Open source licenses": cảnh báo package copyleft, chưa có trang licenses, hoặc trang cũ hơn file lock. Tắt bằng `--skip-licenses`.
 - `APPSHIP_JSON=1`: loại sự kiện mới `result` (`{"type":"result","command":"licenses","data":{…}}`) cho dữ liệu có cấu trúc.

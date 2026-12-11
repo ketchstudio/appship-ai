@@ -8,7 +8,7 @@ product: cli
 
 Shipping a mobile app is more than uploading a binary. There is the store listing in every language, screenshots, the age rating, privacy labels, export compliance, review contacts, test tracks and staged rollouts, across two consoles. fastlane can do most of it, but every project ends up with its own copy-pasted Fastfile.
 
-[appship](https://github.com/ketchstudio/appship-ai) is a small, MIT-licensed CLI that wraps fastlane so each project only keeps a `release/` folder: config, listing text and questionnaire answers. There is no Fastfile in your repo.
+[appship](https://github.com/W-Geeks/appship-ai) is a small, MIT-licensed CLI that wraps fastlane so each project only keeps a `release/` folder: config, listing text and questionnaire answers. There is no Fastfile in your repo.
 
 ## Install
 

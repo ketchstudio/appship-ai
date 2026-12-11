@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>appship 연동 가이드</title>
   <!-- langs:head -->
-  <link rel="canonical" href="https://appship.ketchsoft.com/ko/docs.html">
-  <link rel="alternate" hreflang="en" href="https://appship.ketchsoft.com/docs.html">
-  <link rel="alternate" hreflang="vi" href="https://appship.ketchsoft.com/vi/docs.html">
-  <link rel="alternate" hreflang="ja" href="https://appship.ketchsoft.com/ja/docs.html">
-  <link rel="alternate" hreflang="fr" href="https://appship.ketchsoft.com/fr/docs.html">
-  <link rel="alternate" hreflang="es" href="https://appship.ketchsoft.com/es/docs.html">
-  <link rel="alternate" hreflang="pt-BR" href="https://appship.ketchsoft.com/pt/docs.html">
-  <link rel="alternate" hreflang="de" href="https://appship.ketchsoft.com/de/docs.html">
-  <link rel="alternate" hreflang="ko" href="https://appship.ketchsoft.com/ko/docs.html">
-  <link rel="alternate" hreflang="x-default" href="https://appship.ketchsoft.com/docs.html">
+  <link rel="canonical" href="https://cli.bestaso.app/ko/docs.html">
+  <link rel="alternate" hreflang="en" href="https://cli.bestaso.app/docs.html">
+  <link rel="alternate" hreflang="vi" href="https://cli.bestaso.app/vi/docs.html">
+  <link rel="alternate" hreflang="ja" href="https://cli.bestaso.app/ja/docs.html">
+  <link rel="alternate" hreflang="fr" href="https://cli.bestaso.app/fr/docs.html">
+  <link rel="alternate" hreflang="es" href="https://cli.bestaso.app/es/docs.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://cli.bestaso.app/pt/docs.html">
+  <link rel="alternate" hreflang="de" href="https://cli.bestaso.app/de/docs.html">
+  <link rel="alternate" hreflang="ko" href="https://cli.bestaso.app/ko/docs.html">
+  <link rel="alternate" hreflang="x-default" href="https://cli.bestaso.app/docs.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1826">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="appship">
   <meta property="og:title" content="appship 연동 가이드">
   <meta property="og:description" content="iOS 또는 Android 프로젝트에 appship을 추가하세요. npm으로 설치하고, 스토어 키를 연결하고, release/를 설정한 뒤 내 컴퓨터나 CI에서 배포합니다.">
-  <meta property="og:url" content="https://appship.ketchsoft.com/ko/docs.html">
+  <meta property="og:url" content="https://cli.bestaso.app/ko/docs.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:image" content="https://appship.ketchsoft.com/og.png">
+  <meta property="og:image" content="https://cli.bestaso.app/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,8 +38,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="appship 연동 가이드">
   <meta name="twitter:description" content="iOS 또는 Android 프로젝트에 appship을 추가하세요. npm으로 설치하고, 스토어 키를 연결하고, release/를 설정한 뒤 내 컴퓨터나 CI에서 배포합니다.">
-  <meta name="twitter:image" content="https://appship.ketchsoft.com/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"appship 연동 가이드","url":"https://appship.ketchsoft.com/ko/docs.html","inLanguage":"ko","description":"iOS 또는 Android 프로젝트에 appship을 추가하세요. npm으로 설치하고, 스토어 키를 연결하고, release/를 설정한 뒤 내 컴퓨터나 CI에서 배포합니다.","publisher":{"@type":"Organization","name":"Ketchsoft","url":"https://ketchsoft.com"},"about":{"@type":"SoftwareApplication","name":"appship"}}</script>
+  <meta name="twitter:image" content="https://cli.bestaso.app/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"appship 연동 가이드","url":"https://cli.bestaso.app/ko/docs.html","inLanguage":"ko","description":"iOS 또는 Android 프로젝트에 appship을 추가하세요. npm으로 설치하고, 스토어 키를 연결하고, release/를 설정한 뒤 내 컴퓨터나 CI에서 배포합니다.","publisher":{"@type":"Organization","name":"W Lab","url":"https://w-lab.app"},"about":{"@type":"SoftwareApplication","name":"appship"}}</script>
   <!-- /langs:head -->
   <meta name="description" content="iOS 또는 Android 프로젝트에 appship을 추가하세요. npm으로 설치하고, 스토어 키를 연결하고, release/를 설정한 뒤 내 컴퓨터나 CI에서 배포합니다.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
@@ -138,7 +138,7 @@
       <div class="code-card prompt-card">
         <div class="code-name">prompt<button class="copy copy-sm" type="button">복사</button></div>
 <pre><code>Set up appship-ai in this project so I can release it to the App Store and Google Play.
-appship is a CLI that wraps fastlane. Guide: https://appship.ketchsoft.com/docs.html
+appship is a CLI that wraps fastlane. Guide: https://cli.bestaso.app/docs.html
 
 1. Check node (22+), fastlane and appship (`appship --version`). Tell me what is missing and ask before installing anything globally (`brew install fastlane`, `npm i -g appship-ai`).
 2. Run `appship init --yes --agents &lt;you&gt;` at the project root, where &lt;you&gt; is claude, codex or antigravity (the agent you are; use claude if none fits). Compare release/release.yml with the project (build_command, artifact paths, bundle id, package name), fix what is wrong and tell me what you changed.
@@ -159,9 +159,9 @@ Rules:
       <div class="code-card prompt-card">
         <div class="code-name">prompt<button class="copy copy-sm" type="button">복사</button></div>
 <pre><code>Set up GitHub Actions to release this project with appship-ai. The project already has release/release.yml.
-Guide: https://appship.ketchsoft.com/docs.html#ci
+Guide: https://cli.bestaso.app/docs.html#ci
 
-1. Start from https://raw.githubusercontent.com/ketchstudio/appship-ai/main/examples/github-actions.yml. Save it as .github/workflows/release.yml and adapt it to this project: platforms, toolchain setup, build steps, Android keystore, and the iOS signing method in use (fastlane match, files from the account owner with `appship signing import --keychain`, or automatic signing).
+1. Start from https://raw.githubusercontent.com/W-Geeks/appship-ai/main/examples/github-actions.yml. Save it as .github/workflows/release.yml and adapt it to this project: platforms, toolchain setup, build steps, Android keystore, and the iOS signing method in use (fastlane match, files from the account owner with `appship signing import --keychain`, or automatic signing).
 2. Keep `appship doctor` as the first appship step. Store-writing steps need --yes in CI; keep submit behind the manual `submit` input.
 3. List every secret I must add in Settings → Secrets and variables → Actions, with the command that produces each value (for example `base64 -i AuthKey_XXXX.p8 | pbcopy`). I add the secrets myself. Never read or print key files and never write a key value into a file.
 4. Creating the iOS app and uploading App Privacy need an Apple ID with 2FA and cannot run in CI. If this project still needs them, tell me to run them locally once.
@@ -191,7 +191,7 @@ Reply in the language I write in.</code></pre>
       <div class="code-card prompt-card">
         <div class="code-name">prompt<button class="copy copy-sm" type="button">복사</button></div>
 <pre><code>Set up iOS code signing for this project with appship-ai. I am not the account owner; the owner gave me a .p12 (Apple Distribution certificate) and App Store .mobileprovision files.
-Guide: https://appship.ketchsoft.com/docs.html#not-owner
+Guide: https://cli.bestaso.app/docs.html#not-owner
 
 1. Ask me where the files are. They must be inside release/keys/ (gitignored); tell me to move them there if they are not. Do not open, print or copy them yourself.
 2. Add an ios.signing block to release/release.yml (style: manual, certificate, profiles: one per bundle id, including extensions).
@@ -678,12 +678,12 @@ appship upload --ios</code></pre>
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3.2"/><rect x="1" y="14.4" width="30" height="3.2" fill="currentColor"/></svg>
-      <p>이 마크는 선박 선체에 그려 넣는 적재 한계선인 플림솔 라인입니다.<br>Powered by Ketchsoft · MIT License</p>
+      <p>이 마크는 선박 선체에 그려 넣는 적재 한계선인 플림솔 라인입니다.<br>Powered by W Lab · MIT License</p>
     </div>
     <nav class="footer-links" aria-label="푸터">
       <a href="index.html">개요</a>
       <a href="license.html">라이선스</a>
-      <a href="https://github.com/ketchstudio/appship-ai">GitHub</a>
+      <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
       <a class="kofi-link" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ko-fi로 후원하기</a>
       <a href="https://fastlane.tools">fastlane</a>
     </nav>

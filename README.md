@@ -1,6 +1,6 @@
 # appship-ai
 
-**English** · [Tiếng Việt](docs/README.vi.md) · [Website](https://appship.ketchsoft.com)
+**English** · [Tiếng Việt](docs/README.vi.md) · [Website](https://cli.bestaso.app)
 
 Release **Android (Google Play)** and **iOS (App Store)** apps from a single config file, powered by [fastlane](https://fastlane.tools).
 
@@ -64,10 +64,10 @@ appship --help
 npx appship-ai --help        # or run without installing
 
 # from GitHub
-npm i -g git+https://github.com/ketchstudio/appship-ai.git
+npm i -g git+https://github.com/W-Geeks/appship-ai.git
 
 # from source
-git clone https://github.com/ketchstudio/appship-ai.git
+git clone https://github.com/W-Geeks/appship-ai.git
 cd appship-ai && npm install && npm link
 ```
 
@@ -104,7 +104,7 @@ Paste this into an AI coding agent (Claude Code, Codex, Antigravity, Cursor…) 
 
 ```text
 Set up appship-ai in this project so I can release it to the App Store and Google Play.
-appship is a CLI that wraps fastlane. Guide: https://appship.ketchsoft.com/docs.html
+appship is a CLI that wraps fastlane. Guide: https://cli.bestaso.app/docs.html
 
 1. Check node (22+), fastlane and appship (`appship --version`). Tell me what is missing and ask before installing anything globally (`brew install fastlane`, `npm i -g appship-ai`).
 2. Run `appship init --yes --agents <you>` at the project root, where <you> is claude, codex or antigravity (the agent you are; use claude if none fits). Compare release/release.yml with the project (build_command, artifact paths, bundle id, package name), fix what is wrong and tell me what you changed.
@@ -120,7 +120,7 @@ Rules:
 - Reply in the language I write in.
 ```
 
-More ready-made prompts (CI, every release, iOS signing without owner access) are in [docs/prompts.md](docs/prompts.md) (explanations in Vietnamese, prompts in English) and on the [website](https://appship.ketchsoft.com/docs.html#ai-prompts).
+More ready-made prompts (CI, every release, iOS signing without owner access) are in [docs/prompts.md](docs/prompts.md) (explanations in Vietnamese, prompts in English) and on the [website](https://cli.bestaso.app/docs.html#ai-prompts).
 
 ## Project layout
 
@@ -267,7 +267,7 @@ The detailed guides are currently in Vietnamese:
 
 ## Contributing
 
-Issues and pull requests are welcome at [ketchstudio/appship-ai](https://github.com/ketchstudio/appship-ai/issues).
+Issues and pull requests are welcome at [W-Geeks/appship-ai](https://github.com/W-Geeks/appship-ai/issues).
 
 ```bash
 npm install
@@ -280,4 +280,4 @@ appship is free and MIT-licensed. If it saves you time, you can [buy the maintai
 
 ## License
 
-[MIT](LICENSE) © Ketchsoft. appship is a product powered by Ketchsoft.
+[MIT](LICENSE) © W Lab. appship is a product powered by W Lab.
