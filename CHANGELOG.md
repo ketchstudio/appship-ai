@@ -2,7 +2,7 @@
 
 ## Chưa phát hành
 
-(chưa có)
+- Website: trang `/blog/` có nút sang blog AppShip Studio (`https://bestaso.app/blog/`); JSON-LD `Blog` gắn với site và app CLI (`isPartOf`, `about`) và `relatedLink` tới blog Studio. Phía bestaso.app: nav có link CLI, và các trang Studio đã dịch trỏ tới trang CLI cùng ngôn ngữ. CLI không đổi.
 
 ## 1.0.0 — 2026-12-11
 

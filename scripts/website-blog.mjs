@@ -320,13 +320,16 @@ function indexPage(posts) {
     url,
     inLanguage: 'en',
     publisher: PUBLISHER,
+    isPartOf: { '@id': `${BASE}/#site` },
+    about: { '@id': `${BASE}/#app` },
+    relatedLink: 'https://bestaso.app/blog/',
     blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${url}${p.slug}/`, datePublished: p.date })),
   };
   const body = `<section class="blog-hero wrap">
   <p class="kicker">Blog</p>
   <h1>Ship apps, not paperwork.</h1>
   <p class="post-lede">${esc(BLOG_DESC)}</p>
-  <p><a class="btn btn-soft btn-sm" href="feed.xml">${RSS_ICON}Subscribe with RSS</a></p>
+  <p><a class="btn btn-soft btn-sm" href="feed.xml">${RSS_ICON}Subscribe with RSS</a> <a class="btn btn-soft btn-sm" href="https://bestaso.app/blog/">More on the AppShip Studio blog →</a></p>
 </section>
 <section class="wrap blog-index">
   <div class="post-list">${posts.map((p) => card(p, '')).join('')}</div>
