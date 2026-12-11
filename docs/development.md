@@ -96,6 +96,12 @@ npm i -g git+https://github.com/W-Geeks/appship-ai.git#v1.0.0
 - `appship-ai@0.1.0`, ngày 2026-10-01, tag git `v0.1.0`.
 - `appship-ai@0.2.0`, ngày 2026-10-01, tag git `v0.2.0`. Dùng Granular Access Token có Bypass 2FA; xoá khỏi máy ngay sau khi publish. Token lần này bị dán vào chat; đã revoke trên npmjs.com ngay sau đó.
 - `appship-ai@0.3.0`, ngày 2026-10-16, tag git `v0.3.0`. Granular Access Token chỉ cho gói `appship-ai`, truyền qua file `--userconfig` tạm (không ghi vào `~/.npmrc`) và xoá ngay sau khi publish. Token lại bị dán vào chat nên phải revoke trên npmjs.com.
+- `appship-ai@1.0.0`, ngày 2026-12-11, tag git `v1.0.0`. Token không còn bỏ qua được 2FA (npm hạn chế từ 2026): `npm publish` trả `E_STAGE_REQUIRED`. Cách đã dùng, với npm 12 (`npx -y npm@12 …`, npm 11 chưa có lệnh `stage`):
+  1. Đóng gói từ commit sạch: `git archive HEAD | tar -x -C <thư mục tạm>` (tránh file đang sửa dở lọt vào gói).
+  2. `npm stage publish --access public --auth-type=web --userconfig <file tạm>` trong thư mục đó; npm trả `stage id`.
+  3. Chờ `npm stage view <id>` chuyển từ `validating` sang `staged` (khoảng 2 phút).
+  4. `npm stage approve <id> --auth-type=web`: mở link `npmjs.com/auth/cli/…` để xác nhận 2FA trên trình duyệt. Lệnh cần TTY để chờ xác nhận.
+  Token lại bị dán vào chat nên phải revoke trên npmjs.com.
 
 Sau khi publish, registry có thể vẫn trả version cũ vài phút (cache). Kiểm tra bằng `curl -s https://registry.npmjs.org/appship-ai` thay vì chỉ `npm view`.
 

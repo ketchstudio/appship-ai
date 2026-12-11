@@ -78,7 +78,7 @@ Cập nhật lần cuối: 2026-12-11
 - [x] Đã publish `appship-ai@0.3.0` lên npm (2026-10-16, tag `latest`, tag git `v0.3.0`): lệnh `appship header`; website đã deploy `v0.3.0`.
 - [x] Đã publish `appship-ai@0.2.0` lên npm (2026-10-01, tag `latest`, tag git `v0.2.0`): skill `store-screenshots`, `app-content`, lệnh `appship skills`, hỗ trợ Codex/Antigravity; website đã deploy `v0.2.0`.
 - [x] Đã publish `appship-ai@0.1.0` lên npm (2026-10-01, tài khoản `jackty`) và gắn tag `v0.1.0`; các bước và lưu ý về 2FA/token ở `docs/development.md`. Publish diễn ra trước khi chạy thật với store, nên gói còn ở trạng thái thử nghiệm; cân nhắc `npm deprecate` hoặc dist-tag `beta` nếu phát hiện lỗi lớn khi chạy thật.
-- [ ] Publish `appship-ai@1.0.0` lên npm (tag git `v1.0.0`): tên hiển thị AppShip CLI, metadata trỏ `cli.bestaso.app` và `W-Geeks/appship-ai`, README giới thiệu AppShip Studio. Website đã deploy cùng ngày (2026-12-11).
+- [x] Đã publish `appship-ai@1.0.0` lên npm (2026-12-11, tag `latest`, tag git `v1.0.0`, qua `npm stage`): tên hiển thị AppShip CLI, metadata trỏ `cli.bestaso.app` và `W-Geeks/appship-ai`, README giới thiệu AppShip Studio. Website đã deploy cùng ngày (2026-12-11).
 - [ ] Chuyển tài khoản/org npm sang tên W Lab (hiện đứng tên cá nhân `jackty`), thu hồi các access token đã dùng để publish (token publish `0.2.0` đã revoke; token publish `0.3.0` cũng bị dán vào chat, phải revoke).
 - Dịch các tài liệu chính (`getting-started`, `credentials`) sang tiếng Anh nếu có người dùng nước ngoài.
 - Homebrew tap (tuỳ chọn).
