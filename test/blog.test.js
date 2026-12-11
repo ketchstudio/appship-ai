@@ -31,7 +31,7 @@ test('buildBlog: pages, feed, drafts and removed posts', () => {
   const posts = buildBlog({ srcDir: src, siteDir: site });
   assert.deepEqual(posts.map((p) => p.slug), ['newer', 'older']);
   const page = fs.readFileSync(path.join(site, 'blog/newer/index.html'), 'utf8');
-  assert.match(page, /<title>Newer &amp; better · appship blog<\/title>/);
+  assert.match(page, /<title>Newer &amp; better · AppShip blog<\/title>/);
   assert.match(page, /"@type":"BlogPosting"/);
   assert.match(page, /<meta property="article:modified_time" content="2026-03-01">/);
   assert.match(page, /<link rel="canonical" href="https:\/\/cli.bestaso.app\/blog\/newer\/">/);

@@ -18,7 +18,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1826">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="appship">
+  <meta property="og:site_name" content="AppShip CLI">
   <meta property="og:title" content="Guide d’intégration appship">
   <meta property="og:description" content="Ajoutez appship à un projet iOS ou Android : installation depuis npm, connexion des clés des stores, configuration de release/ et publication depuis votre machine ou la CI.">
   <meta property="og:url" content="https://cli.bestaso.app/fr/docs.html">
@@ -34,12 +34,12 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="appship — release iOS and Android apps from one config file">
+  <meta property="og:image:alt" content="AppShip CLI — release iOS and Android apps from one config file">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Guide d’intégration appship">
   <meta name="twitter:description" content="Ajoutez appship à un projet iOS ou Android : installation depuis npm, connexion des clés des stores, configuration de release/ et publication depuis votre machine ou la CI.">
   <meta name="twitter:image" content="https://cli.bestaso.app/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Guide d’intégration appship","url":"https://cli.bestaso.app/fr/docs.html","inLanguage":"fr","description":"Ajoutez appship à un projet iOS ou Android : installation depuis npm, connexion des clés des stores, configuration de release/ et publication depuis votre machine ou la CI.","publisher":{"@type":"Organization","name":"W Lab","url":"https://w-lab.app"},"about":{"@type":"SoftwareApplication","name":"appship"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://cli.bestaso.app/fr/docs.html#page","url":"https://cli.bestaso.app/fr/docs.html","headline":"Guide d’intégration appship","inLanguage":"fr","description":"Ajoutez appship à un projet iOS ou Android : installation depuis npm, connexion des clés des stores, configuration de release/ et publication depuis votre machine ou la CI.","isPartOf":{"@type":"WebSite","@id":"https://cli.bestaso.app/#site","name":"AppShip CLI","url":"https://cli.bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},"about":{"@id":"https://cli.bestaso.app/#app"},"mentions":{"@id":"https://bestaso.app/#app"},"relatedLink":"https://bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://cli.bestaso.app/#app","name":"AppShip CLI","alternateName":["appship","appship-ai"],"url":"https://cli.bestaso.app/","description":"Release iOS and Android apps to the App Store and Google Play from one config file. A small open-source CLI on top of fastlane.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","downloadUrl":"https://www.npmjs.com/package/appship-ai","installUrl":"https://www.npmjs.com/package/appship-ai","sameAs":["https://github.com/W-Geeks/appship-ai","https://www.npmjs.com/package/appship-ai"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://bestaso.app/#app","name":"AppShip Studio","url":"https://bestaso.app/","applicationCategory":"DeveloperApplication","isBasedOn":{"@id":"https://cli.bestaso.app/#app"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"Organization","@id":"https://w-lab.app/#org","name":"W Lab","url":"https://w-lab.app","sameAs":["https://github.com/W-Geeks"]}]}</script>
   <!-- /langs:head -->
   <meta name="description" content="Ajoutez appship à un projet iOS ou Android : installation depuis npm, connexion des clés des stores, configuration de release/ et publication depuis votre machine ou la CI.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
@@ -59,6 +59,7 @@
     <nav class="nav-links" aria-label="Site">
       <a href="index.html">Présentation</a>
       <a href="docs.html" aria-current="page">Guide</a>
+      <a href="https://bestaso.app/fr/">Studio</a>
       <!-- langs:nav -->
       <details class="lang-menu">
         <summary aria-label="Language"><span lang="fr">Français</span></summary>
@@ -80,7 +81,7 @@
 
 <section class="doc-hero">
   <div class="wrap">
-    <p class="badge"><span class="badge-dot"></span>Guide d’intégration · v0.3.0</p>
+    <p class="badge"><span class="badge-dot"></span>Guide d’intégration · v1.0.0</p>
     <h1 class="h1-doc">Ajoutez appship à votre projet</h1>
     <p class="lede">
       D’une app qui n’a jamais été sur les stores à un build en App Review. Comptez environ une heure la première fois,
@@ -118,7 +119,7 @@
   <article class="doc">
 
     <div class="callout">
-      <strong>Version préliminaire.</strong> La v0.3.0 est couverte par des tests et des dry-runs, mais n’a pas encore été exécutée sur les vrais stores.
+      <strong>Remarque.</strong> La v1.0.0 est couverte par des tests et des dry-runs, mais n’a pas encore été exécutée sur les vrais stores.
       Chaque commande qui écrit sur un store accepte <code>--dry-run</code> ; commencez par des commandes en lecture seule comme <code>appship status</code>.
     </div>
 
@@ -682,6 +683,7 @@ appship upload --ios</code></pre>
     </div>
     <nav class="footer-links" aria-label="Pied de page">
       <a href="index.html">Présentation</a>
+      <a href="https://bestaso.app/fr/">AppShip Studio</a>
       <a href="license.html">Licence</a>
       <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
       <a class="kofi-link" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Soutenir sur Ko-fi</a>

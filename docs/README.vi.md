@@ -1,10 +1,12 @@
-# appship-ai (tiếng Việt)
+# AppShip CLI (appship-ai), tiếng Việt
 
-[English](../README.md) · **Tiếng Việt** · [Website](https://cli.bestaso.app/vi/)
+[English](../README.md) · **Tiếng Việt** · [Website](https://cli.bestaso.app/vi/) · [AppShip Studio](https://bestaso.app/vi/)
 
 Tự động release app **Android (Google Play)** và **iOS (App Store)** từ một file config, chạy trên nền [fastlane](https://fastlane.tools).
 
 Mỗi dự án chỉ cần thư mục `release/` (config, metadata, câu trả lời cho store). Toàn bộ logic nằm trong tool, nên khi cập nhật tool thì mọi dự án đều được cập nhật.
+
+Thích app desktop hơn? **[AppShip Studio](https://bestaso.app/vi/)** là app desktop và web xây trên CLI này: sáu bước có hướng dẫn từ dự án lên App Store và Google Play, công cụ làm screenshot store, video App Preview và một hộp thư chung cho review của cả hai store. Miễn phí cho app đầu tiên. Mọi bản release Studio gửi đi đều chạy qua appship-ai, và không tính năng nào của CLI bị khoá sau Studio.
 
 ▶ [Xem video giới thiệu 30 giây trên YouTube](https://www.youtube.com/watch?v=2xf084XyVv0) (video tiếng Anh)
 

@@ -1,10 +1,12 @@
-# appship-ai
+# AppShip CLI (appship-ai)
 
-**English** · [Tiếng Việt](docs/README.vi.md) · [Website](https://cli.bestaso.app)
+**English** · [Tiếng Việt](docs/README.vi.md) · [Website](https://cli.bestaso.app) · [AppShip Studio](https://bestaso.app/)
 
 Release **Android (Google Play)** and **iOS (App Store)** apps from a single config file, powered by [fastlane](https://fastlane.tools).
 
 Each project only gets a `release/` folder with its config, store listing and questionnaire answers. All release logic lives in the tool, so updating appship updates every project that uses it.
+
+Prefer a desktop app? **[AppShip Studio](https://bestaso.app/)** is the desktop and web app built on this CLI: six guided steps from your project to the App Store and Google Play, a store screenshot maker, App Preview videos and one inbox for reviews from both stores. Free for your first app. Every release Studio sends goes through appship-ai, and no CLI feature will ever be locked behind Studio.
 
 ▶ [Watch the 30-second intro on YouTube](https://www.youtube.com/watch?v=2xf084XyVv0)
 
@@ -19,7 +21,7 @@ appship upload --build  # build, then push to TestFlight / a Google Play track
 appship submit          # iOS: send for App Review · Android: promote to production
 ```
 
-> **Status: v0.3.0, early.** The code is covered by tests and dry-runs, but it has not yet been run against the live stores. Try `--dry-run` and read-only commands such as `appship status` first. See the [roadmap](docs/roadmap.md) (Vietnamese).
+> **Status: v1.0.0.** The code is covered by tests and dry-runs, but it has not yet been run against the live stores. Try `--dry-run` and read-only commands such as `appship status` first. See the [roadmap](docs/roadmap.md) (Vietnamese).
 
 ## Why
 

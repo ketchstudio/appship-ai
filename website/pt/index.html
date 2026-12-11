@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>appship — Publique apps iOS e Android com um só arquivo</title>
+  <title>AppShip CLI — Publique apps iOS e Android com um só arquivo</title>
   <!-- langs:head -->
   <link rel="canonical" href="https://cli.bestaso.app/pt/">
   <link rel="alternate" hreflang="en" href="https://cli.bestaso.app/">
@@ -18,8 +18,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1826">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="appship">
-  <meta property="og:title" content="appship — Publique apps iOS e Android com um só arquivo">
+  <meta property="og:site_name" content="AppShip CLI">
+  <meta property="og:title" content="AppShip CLI — Publique apps iOS e Android com um só arquivo">
   <meta property="og:description" content="Publique apps iOS e Android na App Store e no Google Play a partir de um único arquivo de configuração. Uma CLI pequena sobre o fastlane.">
   <meta property="og:url" content="https://cli.bestaso.app/pt/">
   <meta property="og:locale" content="pt_BR">
@@ -34,12 +34,12 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="appship — release iOS and Android apps from one config file">
+  <meta property="og:image:alt" content="AppShip CLI — release iOS and Android apps from one config file">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="appship — Publique apps iOS e Android com um só arquivo">
+  <meta name="twitter:title" content="AppShip CLI — Publique apps iOS e Android com um só arquivo">
   <meta name="twitter:description" content="Publique apps iOS e Android na App Store e no Google Play a partir de um único arquivo de configuração. Uma CLI pequena sobre o fastlane.">
   <meta name="twitter:image" content="https://cli.bestaso.app/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"appship","url":"https://cli.bestaso.app/pt/","inLanguage":"pt-BR","description":"Publique apps iOS e Android na App Store e no Google Play a partir de um único arquivo de configuração. Uma CLI pequena sobre o fastlane.","publisher":{"@type":"Organization","name":"W Lab","url":"https://w-lab.app"},"applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cli.bestaso.app/pt/#page","url":"https://cli.bestaso.app/pt/","name":"AppShip CLI — Publique apps iOS e Android com um só arquivo","inLanguage":"pt-BR","description":"Publique apps iOS e Android na App Store e no Google Play a partir de um único arquivo de configuração. Uma CLI pequena sobre o fastlane.","isPartOf":{"@type":"WebSite","@id":"https://cli.bestaso.app/#site","name":"AppShip CLI","url":"https://cli.bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},"about":{"@id":"https://cli.bestaso.app/#app"},"mentions":{"@id":"https://bestaso.app/#app"},"relatedLink":"https://bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://cli.bestaso.app/#app","name":"AppShip CLI","alternateName":["appship","appship-ai"],"url":"https://cli.bestaso.app/","description":"Release iOS and Android apps to the App Store and Google Play from one config file. A small open-source CLI on top of fastlane.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","downloadUrl":"https://www.npmjs.com/package/appship-ai","installUrl":"https://www.npmjs.com/package/appship-ai","sameAs":["https://github.com/W-Geeks/appship-ai","https://www.npmjs.com/package/appship-ai"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://bestaso.app/#app","name":"AppShip Studio","url":"https://bestaso.app/","applicationCategory":"DeveloperApplication","isBasedOn":{"@id":"https://cli.bestaso.app/#app"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"Organization","@id":"https://w-lab.app/#org","name":"W Lab","url":"https://w-lab.app","sameAs":["https://github.com/W-Geeks"]}]}</script>
   <!-- /langs:head -->
   <meta name="description" content="Publique apps iOS e Android na App Store e no Google Play a partir de um único arquivo de configuração. Uma CLI pequena sobre o fastlane.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
@@ -61,6 +61,7 @@
       <a href="#stores">O que é automatizado</a>
       <a href="#features">Recursos</a>
       <a href="docs.html">Guia</a>
+      <a href="https://bestaso.app/pt/">Studio</a>
       <!-- langs:nav -->
       <details class="lang-menu">
         <summary aria-label="Language"><span lang="pt-BR">Português (Brasil)</span></summary>
@@ -86,7 +87,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="badge"><span class="badge-dot"></span>v0.3.0 · versão preliminar</p>
+        <p class="badge"><span class="badge-dot"></span>v1.0.0 · grátis e de código aberto</p>
         <h1 class="display">Um arquivo.<br>Duas lojas.<br><span class="hl">Publique.</span></h1>
         <p class="lede">
           O appship publica seu app iOS e Android na App Store e no Google Play a partir de uma única pasta
@@ -447,6 +448,29 @@ Rules:
     </div>
   </section>
 
+  <!-- Studio -->
+  <section class="section" id="studio">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">AppShip Studio</p>
+        <h2 class="h2">Prefere um app de desktop? Mesmo motor, sem terminal.</h2>
+        <p class="section-lede">O AppShip Studio é o app de desktop e web construído sobre este CLI. Ele leva seu app do projeto à App Store e ao Google Play em seis etapas guiadas, e suas chaves das lojas ficam no seu computador.</p>
+      </header>
+      <div class="studio-pair reveal" role="list" aria-label="AppShip CLI e AppShip Studio">
+        <div class="studio-card" role="listitem">
+          <h3 class="h3">AppShip CLI</h3>
+          <p>Grátis e com licença MIT. Para o terminal, CI e agentes de IA, com um <code>release.yml</code> por projeto.</p>
+        </div>
+        <div class="studio-card studio-card-app" role="listitem">
+          <h3 class="h3">AppShip Studio</h3>
+          <p>Seis etapas guiadas, um criador de capturas de tela para as lojas, vídeos App Preview e uma caixa de entrada única para avaliações das duas lojas. Grátis para o seu primeiro app.</p>
+          <a class="btn btn-signal" href="https://bestaso.app/pt/">Conhecer o AppShip Studio →</a>
+        </div>
+      </div>
+      <p class="studio-note reveal">Todo release que o Studio envia passa pelo appship-ai. Nenhum recurso do CLI será bloqueado atrás do Studio.</p>
+    </div>
+  </section>
+
   <!-- Closing -->
   <section class="closing">
     <div class="wrap closing-inner reveal">
@@ -464,7 +488,7 @@ Rules:
         <a class="btn btn-kofi" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Pague um café</a>
       </div>
       <p class="status-note">
-        A v0.3.0 é coberta por testes e dry-runs, mas ainda não foi executada nas lojas reais.
+        A v1.0.0 é coberta por testes e dry-runs, mas ainda não foi executada nas lojas reais.
         Comece com <code>--dry-run</code> e comandos somente leitura, como <code>appship status</code>.
       </p>
     </div>
@@ -479,6 +503,7 @@ Rules:
     </div>
     <nav class="footer-links" aria-label="Rodapé">
       <a href="docs.html">Guia de integração</a>
+      <a href="https://bestaso.app/pt/">AppShip Studio</a>
       <a href="license.html">Licença</a>
       <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
       <a class="kofi-link" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Apoiar no Ko-fi</a>

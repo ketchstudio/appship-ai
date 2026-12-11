@@ -88,7 +88,7 @@ Thông tin package:
 **Cài từ git** (một phiên bản cụ thể theo tag):
 
 ```bash
-npm i -g git+https://github.com/W-Geeks/appship-ai.git#v0.3.0
+npm i -g git+https://github.com/W-Geeks/appship-ai.git#v1.0.0
 ```
 
 **Đã publish** (tài khoản npm `jackty`, tài khoản cá nhân; chưa kèm bước "chạy thật với store", xem `roadmap.md`):

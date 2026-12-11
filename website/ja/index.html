@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>appship — 1つの設定ファイルで iOS/Android アプリをリリース</title>
+  <title>AppShip CLI — 1つの設定ファイルで iOS/Android アプリをリリース</title>
   <!-- langs:head -->
   <link rel="canonical" href="https://cli.bestaso.app/ja/">
   <link rel="alternate" hreflang="en" href="https://cli.bestaso.app/">
@@ -18,8 +18,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1826">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="appship">
-  <meta property="og:title" content="appship — 1つの設定ファイルで iOS/Android アプリをリリース">
+  <meta property="og:site_name" content="AppShip CLI">
+  <meta property="og:title" content="AppShip CLI — 1つの設定ファイルで iOS/Android アプリをリリース">
   <meta property="og:description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
   <meta property="og:url" content="https://cli.bestaso.app/ja/">
   <meta property="og:locale" content="ja_JP">
@@ -34,12 +34,12 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="appship — release iOS and Android apps from one config file">
+  <meta property="og:image:alt" content="AppShip CLI — release iOS and Android apps from one config file">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="appship — 1つの設定ファイルで iOS/Android アプリをリリース">
+  <meta name="twitter:title" content="AppShip CLI — 1つの設定ファイルで iOS/Android アプリをリリース">
   <meta name="twitter:description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
   <meta name="twitter:image" content="https://cli.bestaso.app/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"appship","url":"https://cli.bestaso.app/ja/","inLanguage":"ja","description":"1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。","publisher":{"@type":"Organization","name":"W Lab","url":"https://w-lab.app"},"applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cli.bestaso.app/ja/#page","url":"https://cli.bestaso.app/ja/","name":"AppShip CLI — 1つの設定ファイルで iOS/Android アプリをリリース","inLanguage":"ja","description":"1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。","isPartOf":{"@type":"WebSite","@id":"https://cli.bestaso.app/#site","name":"AppShip CLI","url":"https://cli.bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},"about":{"@id":"https://cli.bestaso.app/#app"},"mentions":{"@id":"https://bestaso.app/#app"},"relatedLink":"https://bestaso.app/","publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://cli.bestaso.app/#app","name":"AppShip CLI","alternateName":["appship","appship-ai"],"url":"https://cli.bestaso.app/","description":"Release iOS and Android apps to the App Store and Google Play from one config file. A small open-source CLI on top of fastlane.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","downloadUrl":"https://www.npmjs.com/package/appship-ai","installUrl":"https://www.npmjs.com/package/appship-ai","sameAs":["https://github.com/W-Geeks/appship-ai","https://www.npmjs.com/package/appship-ai"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"SoftwareApplication","@id":"https://bestaso.app/#app","name":"AppShip Studio","url":"https://bestaso.app/","applicationCategory":"DeveloperApplication","isBasedOn":{"@id":"https://cli.bestaso.app/#app"},"publisher":{"@id":"https://w-lab.app/#org"}},{"@type":"Organization","@id":"https://w-lab.app/#org","name":"W Lab","url":"https://w-lab.app","sameAs":["https://github.com/W-Geeks"]}]}</script>
   <!-- /langs:head -->
   <meta name="description" content="1つの設定ファイルから、iOS と Android アプリを App Store と Google Play にリリース。fastlane 上で動く小さな CLI です。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%230D1B2A' stroke-width='3.2'/%3E%3Crect x='1' y='14.4' width='30' height='3.2' fill='%230D1B2A'/%3E%3C/svg%3E">
@@ -61,6 +61,7 @@
       <a href="#stores">自動化の範囲</a>
       <a href="#features">機能</a>
       <a href="docs.html">ガイド</a>
+      <a href="https://bestaso.app/ja/">Studio</a>
       <!-- langs:nav -->
       <details class="lang-menu">
         <summary aria-label="Language"><span lang="ja">日本語</span></summary>
@@ -86,7 +87,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="badge"><span class="badge-dot"></span>v0.3.0 · 初期リリース</p>
+        <p class="badge"><span class="badge-dot"></span>v1.0.0 · 無料・オープンソース</p>
         <h1 class="display">1つのファイルで。<br>2つのストアへ。<br><span class="hl">Ship.</span></h1>
         <p class="lede">
           appship は、iOS と Android のアプリを 1 つの
@@ -447,6 +448,29 @@ Rules:
     </div>
   </section>
 
+  <!-- Studio -->
+  <section class="section" id="studio">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">AppShip Studio</p>
+        <h2 class="h2">デスクトップアプリがいい？ 同じエンジンで、ターミナル不要。</h2>
+        <p class="section-lede">AppShip Studio は、この CLI の上に作られたデスクトップ／Web アプリです。6 つのガイド付きステップで、プロジェクトから App Store と Google Play まで届けます。ストアのキーはあなたのコンピューターから出ません。</p>
+      </header>
+      <div class="studio-pair reveal" role="list" aria-label="AppShip CLI と AppShip Studio">
+        <div class="studio-card" role="listitem">
+          <h3 class="h3">AppShip CLI</h3>
+          <p>無料、MIT ライセンス。ターミナル、CI、AI エージェント向け。プロジェクトごとに <code>release.yml</code> 1 つ。</p>
+        </div>
+        <div class="studio-card studio-card-app" role="listitem">
+          <h3 class="h3">AppShip Studio</h3>
+          <p>6 つのガイド付きステップ、ストア用スクリーンショット作成、App Preview 動画、両ストアのレビューをまとめた受信箱。最初のアプリは無料。</p>
+          <a class="btn btn-signal" href="https://bestaso.app/ja/">AppShip Studio を見る →</a>
+        </div>
+      </div>
+      <p class="studio-note reveal">Studio が送るリリースはすべて appship-ai を通ります。CLI の機能が Studio 専用になることはありません。</p>
+    </div>
+  </section>
+
   <!-- Closing -->
   <section class="closing">
     <div class="wrap closing-inner reveal">
@@ -464,7 +488,7 @@ Rules:
         <a class="btn btn-kofi" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>コーヒーをおごる</a>
       </div>
       <p class="status-note">
-        v0.3.0 はテストとドライランで検証済みですが、実際のストアではまだ実行されていません。
+        v1.0.0 はテストとドライランで検証済みですが、実際のストアではまだ実行されていません。
         まずは <code>--dry-run</code> と、<code>appship status</code> のような読み取り専用のコマンドから始めてください。
       </p>
     </div>
@@ -479,6 +503,7 @@ Rules:
     </div>
     <nav class="footer-links" aria-label="フッター">
       <a href="docs.html">導入ガイド</a>
+      <a href="https://bestaso.app/ja/">AppShip Studio</a>
       <a href="license.html">ライセンス</a>
       <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
       <a class="kofi-link" href="https://ko-fi.com/jackty101" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3.5v2M11.5 3.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ko-fi で支援</a>

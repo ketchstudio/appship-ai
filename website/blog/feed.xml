@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>appship blog</title>
+    <title>AppShip blog</title>
     <link>https://cli.bestaso.app/blog/</link>
     <description>Guides for releasing iOS and Android apps: App Store and Google Play rules, screenshots, preview videos, store questions, and news about appship and AppShip Studio.</description>
     <language>en</language>
@@ -106,7 +106,7 @@ appship doctor --skip-artifacts</code></pre>
 <p>The screenshot maker turns plain captures into store images at the exact sizes each store accepts, with a headline per screen and per language, and no transparency. The Preview video tab checks App Preview videos against Apple's rules before you publish (see <a href="https://cli.bestaso.app/blog/app-store-app-preview-video-rules/">the rules</a>).</p>
 <h2 id="the-cli-stays-free">The CLI stays free</h2>
 <p>Everything Studio sends to the stores goes through <a href="https://github.com/W-Geeks/appship-ai" rel="noopener">appship-ai</a>, which stays MIT-licensed. No CLI feature will be locked behind Studio, and both write the same <code>release/</code> folder.</p>
-<p><a href="https://cli.bestaso.app/studio/">See AppShip Studio</a> for the full feature list and plans.</p>]]></content:encoded>
+<p><a href="https://bestaso.app/" rel="noopener">See AppShip Studio</a> for the full feature list and plans.</p>]]></content:encoded>
     </item>
     <item>
       <title>Release a Flutter or React Native app to both stores from one config file</title>

@@ -11,19 +11,26 @@ import { fileURLToPath } from 'node:url';
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website');
 const PAGES = ['index.html', 'docs.html', 'license.html'];
 // English-only pages with a hand-written <head>: listed in the sitemap, not rewritten.
-const SINGLE_PAGES = ['studio/'];
+// (/studio/ is not listed: nginx sends it to https://bestaso.app/, the Studio site.)
+const SINGLE_PAGES = [];
 export const BASE = 'https://cli.bestaso.app';
 const OG_IMAGE = `${BASE}/og.png`;
 const THEME_COLOR = '#0b1826';
+const VERSION = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'package.json'), 'utf8')).version;
+// Shared entity ids: the Studio site (bestaso.app) uses the same @id values, so search engines join the
+// CLI, AppShip Studio and W Lab into one graph. Keep them in sync with studio/site/src/index.html.
+const ORG = { '@type': 'Organization', '@id': 'https://w-lab.app/#org', name: 'W Lab', url: 'https://w-lab.app', sameAs: ['https://github.com/W-Geeks'] };
+const CLI_ID = `${BASE}/#app`;
+const STUDIO = { '@type': 'SoftwareApplication', '@id': 'https://bestaso.app/#app', name: 'AppShip Studio', url: 'https://bestaso.app/', applicationCategory: 'DeveloperApplication', isBasedOn: { '@id': CLI_ID }, publisher: { '@id': ORG['@id'] } };
 export const LANGS = [
-  { dir: '', html: 'en', og: 'en_US', label: 'English', title: 'appship — Release iOS and Android apps from one config file' },
-  { dir: 'vi', html: 'vi', og: 'vi_VN', label: 'Tiếng Việt', title: 'appship — Release app iOS và Android từ một file config' },
-  { dir: 'ja', html: 'ja', og: 'ja_JP', label: '日本語', title: 'appship — 1つの設定ファイルで iOS/Android アプリをリリース' },
-  { dir: 'fr', html: 'fr', og: 'fr_FR', label: 'Français', title: 'appship — Publiez vos apps iOS et Android depuis un fichier' },
-  { dir: 'es', html: 'es', og: 'es_ES', label: 'Español', title: 'appship — Publica apps iOS y Android desde un archivo' },
-  { dir: 'pt', html: 'pt-BR', og: 'pt_BR', label: 'Português (Brasil)', title: 'appship — Publique apps iOS e Android com um só arquivo' },
-  { dir: 'de', html: 'de', og: 'de_DE', label: 'Deutsch', title: 'appship — iOS- und Android-Apps aus einer Datei veröffentlichen' },
-  { dir: 'ko', html: 'ko', og: 'ko_KR', label: '한국어', title: 'appship — 설정 파일 하나로 iOS·Android 앱 릴리스' },
+  { dir: '', html: 'en', og: 'en_US', label: 'English', title: 'AppShip CLI — Release iOS and Android apps from one config file' },
+  { dir: 'vi', html: 'vi', og: 'vi_VN', label: 'Tiếng Việt', title: 'AppShip CLI — Release app iOS và Android từ một file config' },
+  { dir: 'ja', html: 'ja', og: 'ja_JP', label: '日本語', title: 'AppShip CLI — 1つの設定ファイルで iOS/Android アプリをリリース' },
+  { dir: 'fr', html: 'fr', og: 'fr_FR', label: 'Français', title: 'AppShip CLI — Publiez vos apps iOS et Android depuis un fichier' },
+  { dir: 'es', html: 'es', og: 'es_ES', label: 'Español', title: 'AppShip CLI — Publica apps iOS y Android desde un archivo' },
+  { dir: 'pt', html: 'pt-BR', og: 'pt_BR', label: 'Português (Brasil)', title: 'AppShip CLI — Publique apps iOS e Android com um só arquivo' },
+  { dir: 'de', html: 'de', og: 'de_DE', label: 'Deutsch', title: 'AppShip CLI — iOS- und Android-Apps aus einer Datei veröffentlichen' },
+  { dir: 'ko', html: 'ko', og: 'ko_KR', label: '한국어', title: 'AppShip CLI — 설정 파일 하나로 iOS·Android 앱 릴리스' },
 ];
 
 const HEAD = ['<!-- langs:head -->', '<!-- /langs:head -->'];
@@ -51,26 +58,39 @@ function readMeta(text, file) {
 }
 
 function jsonLd(lang, page, { title, desc }) {
-  const publisher = { '@type': 'Organization', name: 'W Lab', url: 'https://w-lab.app' };
-  const inPage = { url: absUrl(lang, page), inLanguage: lang.html, description: unesc(desc), publisher };
-  const app = { '@type': 'SoftwareApplication', name: 'appship' };
-  let data;
-  if (page === 'index.html') {
-    data = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'appship',
-      ...inPage,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'macOS, Linux',
-      license: 'https://opensource.org/licenses/MIT',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    };
-  } else if (page === 'license.html') {
-    data = { '@context': 'https://schema.org', '@type': 'WebPage', name: unesc(title), ...inPage, about: { ...app, license: 'https://opensource.org/licenses/MIT' } };
-  } else {
-    data = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: unesc(title), ...inPage, about: app };
-  }
+  const url = absUrl(lang, page);
+  const cli = {
+    '@type': 'SoftwareApplication',
+    '@id': CLI_ID,
+    name: 'AppShip CLI',
+    alternateName: ['appship', 'appship-ai'],
+    url: `${BASE}/`,
+    description: 'Release iOS and Android apps to the App Store and Google Play from one config file. A small open-source CLI on top of fastlane.',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'macOS, Linux',
+    softwareVersion: VERSION,
+    license: 'https://opensource.org/licenses/MIT',
+    downloadUrl: 'https://www.npmjs.com/package/appship-ai',
+    installUrl: 'https://www.npmjs.com/package/appship-ai',
+    sameAs: ['https://github.com/W-Geeks/appship-ai', 'https://www.npmjs.com/package/appship-ai'],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': ORG['@id'] },
+  };
+  const type = page === 'index.html' ? 'WebPage' : page === 'license.html' ? 'WebPage' : 'TechArticle';
+  const webPage = {
+    '@type': type,
+    '@id': `${url}#page`,
+    url,
+    [type === 'TechArticle' ? 'headline' : 'name']: unesc(title),
+    inLanguage: lang.html,
+    description: unesc(desc),
+    isPartOf: { '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'AppShip CLI', url: `${BASE}/`, publisher: { '@id': ORG['@id'] } },
+    about: { '@id': CLI_ID },
+    mentions: { '@id': STUDIO['@id'] },
+    relatedLink: STUDIO.url,
+    publisher: { '@id': ORG['@id'] },
+  };
+  const data = { '@context': 'https://schema.org', '@graph': [webPage, cli, STUDIO, ORG] };
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
@@ -83,7 +103,7 @@ function headBlock(from, page, meta) {
     '<meta name="robots" content="index, follow, max-image-preview:large">',
     `<meta name="theme-color" content="${THEME_COLOR}">`,
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="appship">',
+    '<meta property="og:site_name" content="AppShip CLI">',
     `<meta property="og:title" content="${meta.title}">`,
     `<meta property="og:description" content="${meta.desc}">`,
     `<meta property="og:url" content="${url}">`,
@@ -93,7 +113,7 @@ function headBlock(from, page, meta) {
     '<meta property="og:image:type" content="image/png">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="${esc('appship — release iOS and Android apps from one config file')}">`,
+    `<meta property="og:image:alt" content="${esc('AppShip CLI — release iOS and Android apps from one config file')}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${meta.title}">`,
     `<meta name="twitter:description" content="${meta.desc}">`,

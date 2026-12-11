@@ -14,7 +14,7 @@ import YAML from 'yaml';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BASE = 'https://cli.bestaso.app';
 const GENERATOR = 'appship-blog';
-const BLOG_TITLE = 'appship blog';
+const BLOG_TITLE = 'AppShip blog';
 const BLOG_DESC = 'Guides for releasing iOS and Android apps: App Store and Google Play rules, screenshots, preview videos, store questions, and news about appship and AppShip Studio.';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
@@ -169,7 +169,7 @@ const human = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { ye
 const rfc822 = (d) => new Date(`${d}T08:00:00Z`).toUTCString();
 const abs = (u) => (u.startsWith('/') ? `${BASE}${u}` : u);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const PUBLISHER = { '@type': 'Organization', name: 'W Lab', url: 'https://w-lab.app' };
+const PUBLISHER = { '@type': 'Organization', '@id': 'https://w-lab.app/#org', name: 'W Lab', url: 'https://w-lab.app', sameAs: ['https://github.com/W-Geeks'] };
 
 const FONTS =
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@500;600;700&display=swap">';
@@ -194,7 +194,7 @@ function page({ title, desc, url, type, image, imageAlt, ld, extraHead = '', bod
   <meta name="theme-color" content="#5b4bf5">
   <link rel="alternate" type="application/rss+xml" title="${BLOG_TITLE}" href="${BASE}/blog/feed.xml">
   <meta property="og:type" content="${type}">
-  <meta property="og:site_name" content="appship">
+  <meta property="og:site_name" content="AppShip CLI">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${url}">
@@ -215,10 +215,10 @@ ${extraHead}  <script type="application/ld+json">${json(ld)}</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="${up}blog/"><span class="brand-icon">${MARK}</span>appship blog</a>
+    <a class="brand" href="${up}blog/"><span class="brand-icon">${MARK}</span>AppShip blog</a>
     <nav class="nav-links" aria-label="Site">
-      <a href="${up}">CLI (free)</a>
-      <a href="${up}studio/">Studio</a>
+      <a href="${up}">AppShip CLI</a>
+      <a href="https://bestaso.app/">Studio</a>
       <a href="${up}docs.html">Docs</a>
       <a href="${up}blog/">Blog</a>
     </nav>
@@ -230,10 +230,10 @@ ${body}
 </main>
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>appship is MIT-licensed. Powered by W Lab.</p>
+    <p>AppShip CLI (appship-ai) is MIT-licensed. Powered by W Lab.</p>
     <nav class="footer-links" aria-label="Footer">
-      <a href="${up}">appship CLI</a>
-      <a href="${up}studio/">AppShip Studio</a>
+      <a href="${up}">AppShip CLI</a>
+      <a href="https://bestaso.app/">AppShip Studio</a>
       <a href="${up}blog/feed.xml">RSS feed</a>
       <a href="https://github.com/W-Geeks/appship-ai">GitHub</a>
     </nav>
@@ -247,7 +247,7 @@ ${body}
 const tagList = (tags) => (tags.length ? `<ul class="tags">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 
 const CTA = {
-  studio: `<aside class="post-cta"><p class="kicker">AppShip Studio</p><h2>Release without the terminal.</h2><p>Six guided steps from your project to the App Store and Google Play, with a screenshot maker and preview video checks. Your store keys stay on your computer.</p><a class="btn btn-primary" href="../../studio/">See AppShip Studio</a></aside>`,
+  studio: `<aside class="post-cta"><p class="kicker">AppShip Studio</p><h2>Release without the terminal.</h2><p>Six guided steps from your project to the App Store and Google Play, with a screenshot maker and preview video checks. Your store keys stay on your computer.</p><a class="btn btn-primary" href="https://bestaso.app/">See AppShip Studio</a></aside>`,
   cli: `<aside class="post-cta"><p class="kicker">appship CLI · free, MIT</p><h2>Release both stores from one config file.</h2><p>Store listing, screenshots, questionnaires, builds and review from your terminal or CI.</p><pre><code>npm i -g appship-ai\nappship init</code></pre><a class="btn btn-primary" href="../../">Get started</a></aside>`,
 };
 
@@ -274,7 +274,7 @@ function postPage(p, all) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'appship', item: `${BASE}/` },
+      { '@type': 'ListItem', position: 1, name: 'AppShip CLI', item: `${BASE}/` },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog/` },
       { '@type': 'ListItem', position: 3, name: p.title, item: url },
     ],
@@ -303,7 +303,7 @@ ${p.html}
   ${CTA[p.product] ?? ''}
   ${others.length ? `<section class="more"><h2>More from the blog</h2><div class="post-list">${others.map((o) => card(o, '../')).join('')}</div></section>` : ''}
 </article>`;
-  return page({ title: `${p.title} · appship blog`, desc: p.description, url, type: 'article', image: p.image, imageAlt: p.imageAlt, ld, extraHead, body, depth: 2 });
+  return page({ title: `${p.title} · AppShip blog`, desc: p.description, url, type: 'article', image: p.image, imageAlt: p.imageAlt, ld, extraHead, body, depth: 2 });
 }
 
 function card(p, prefix) {
@@ -331,7 +331,7 @@ function indexPage(posts) {
 <section class="wrap blog-index">
   <div class="post-list">${posts.map((p) => card(p, '')).join('')}</div>
 </section>`;
-  return page({ title: 'appship blog: releasing iOS and Android apps', desc: BLOG_DESC, url, type: 'website', ld, body, depth: 1 });
+  return page({ title: 'AppShip blog: releasing iOS and Android apps', desc: BLOG_DESC, url, type: 'website', ld, body, depth: 1 });
 }
 
 function feed(posts) {

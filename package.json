@@ -1,7 +1,7 @@
 {
   "name": "appship-ai",
-  "version": "0.3.0",
-  "description": "Release Android & iOS apps to Google Play and the App Store from a single config, powered by fastlane.",
+  "version": "1.0.0",
+  "description": "AppShip CLI: release iOS and Android apps to the App Store and Google Play from one config file, powered by fastlane. Open-source engine of AppShip Studio.",
   "type": "module",
   "bin": {
     "appship": "bin/appship.js",
@@ -28,7 +28,16 @@
     "google-play",
     "release",
     "cli",
-    "deploy"
+    "deploy",
+    "ios",
+    "android",
+    "app-store-connect",
+    "google-play-console",
+    "mobile-release",
+    "release-automation",
+    "aso",
+    "appship",
+    "appship-studio"
   ],
   "license": "MIT",
   "author": "W Lab",

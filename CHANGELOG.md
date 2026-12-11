@@ -2,6 +2,19 @@
 
 ## Chưa phát hành
 
+(chưa có)
+
+## 1.0.0 — 2026-12-11
+
+- Phiên bản 1.0.0, gồm mọi thay đổi từ sau 0.3.0 liệt kê bên dưới (lệnh `licenses`, video App Preview, `APPSHIP_JSON=1`, website và blog…) và việc đổi chủ sở hữu sang W Lab. Việc chạy thật với store vẫn theo dõi ở `docs/roadmap.md`.
+- Tên hiển thị **AppShip CLI** (gói npm và lệnh vẫn là `appship-ai` / `appship`), cho khớp với AppShip Studio: tiêu đề trang, `og:site_name`, blog, README EN/VI, `description` và `keywords` trong `package.json`.
+- Website (SEO, liên kết với AppShip Studio):
+  - JSON-LD mọi trang là một `@graph`: `WebPage`/`TechArticle`, `SoftwareApplication` AppShip CLI (`@id` `https://cli.bestaso.app/#app`, `softwareVersion` đọc từ `package.json`, `downloadUrl` npm, `sameAs` GitHub và npm), AppShip Studio (`@id` `https://bestaso.app/#app`, `isBasedOn` CLI) và tổ chức W Lab (`@id` `https://w-lab.app/#org`). Site Studio dùng cùng các `@id` này.
+  - Trang chủ 8 ngôn ngữ có mục `#studio` so sánh CLI và Studio, link sang `https://bestaso.app/<ngôn ngữ>/`; nav và footer của trang chủ, docs, license (8 ngôn ngữ) và blog có link Studio.
+  - Bỏ trang trùng `/studio/` (nội dung đã có ở bestaso.app); nginx chuyển `/studio/` sang `https://bestaso.app/` bằng 301, ảnh và CSS trong `website/studio/` giữ lại cho blog. Sitemap không còn `/studio/`.
+  - Nhãn phiên bản trên website: `v1.0.0 · free & open source` (8 ngôn ngữ).
+- README EN/VI có đoạn giới thiệu AppShip Studio và link bestaso.app.
+
 - Đổi chủ sở hữu và địa chỉ: repo chuyển về `W-Geeks/appship-ai`; website chuyển từ `appship.ketchsoft.com` sang https://cli.bestaso.app (VPS của W Lab); thương hiệu và bản quyền đổi từ Ketchsoft sang W Lab (`LICENSE`, `author` trong `package.json`, footer và JSON-LD của website, README EN/VI, tài liệu). `scripts/deploy-website.sh` và `deploy/nginx/cli.bestaso.app.conf` dùng VPS mới. Trang npm cập nhật ở lần publish sau. CLI không đổi.
 
 - Lệnh mới `appship licenses [--write] [--out <thư mục>] [--dir <dự án>]`: liệt kê thư viện mã nguồn mở app mang theo và giấy phép của từng cái, đọc từ `pubspec.lock` + pub cache, `node_modules` (hoặc `package-lock.json`), `Podfile.lock` + `Pods/`, `Package.resolved` + checkout của Xcode, và thư viện trực tiếp trong file Gradle + POM trong cache Gradle. Không gọi mạng. Phân mức permissive / conditions / copyleft / unknown; `--write` ghi `release/licenses/open-source-licenses.html` và `.md` kèm toàn văn giấy phép; gợi ý cách hiện trong app theo loại dự án. Không phải tư vấn pháp lý.
